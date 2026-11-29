@@ -1,0 +1,30 @@
+% Tangente hiperbólica
+% Autor original: Janosh Riebesell, https://tikz.net/tanh/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Gráfico da tangente hiperbólica. tanh(x) tende a +/- 1 quando x tende a +\- infinito e é aproximadamente linear para abs(x) < 1.
+% Aparece em muitos lugares da física, por exemplo na magnetização de um paramagneto ideal de spins independentes.
+
+\documentclass{standalone}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+      xlabel = $x$,
+      ylabel = $\tanh(x)$,
+      ymin = -1.25,ymax = 1.25,
+      domain = -2:2,
+      smooth,thick,
+      axis lines = center,
+      every tick/.style = {thick}]
+
+    \addplot[color=blue]{tanh(x)};
+    \addplot[color=blue,dashed,domain=-1:1,thin]{x};
+
+  \end{axis}
+\end{tikzpicture}
+\end{document}

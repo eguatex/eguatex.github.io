@@ -1,0 +1,204 @@
+% Regiões de controle
+% Autor original: Izaak Neutelings (junho de 2017), https://tikz.net/control_region/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Izaak Neutelings (June 2017)
+\documentclass{article}
+\usepackage{amsmath} % para \text
+\usepackage{tikz}
+\tikzset{>=latex} % ponta de seta do LaTeX
+\usetikzlibrary{patterns} % para áreas hachuradas
+
+% cores
+\definecolor{mylightred}{RGB}{255,200,200}
+\definecolor{mylightblue}{RGB}{172,188,63}
+\definecolor{mylightgreen}{RGB}{150,220,150}
+
+% separa as figuras em páginas
+\usepackage[active,tightpage]{preview}
+\PreviewEnvironment{tikzpicture}
+\setlength\PreviewBorder{1pt}%
+
+\def\tick#1#2{\draw[thick] (#1) ++ (#2:0.015) --++ (#2-180:0.03)}
+%\def\square#1#2{
+%  \draw[thick,blue!80,fill=blue!40,line width=1.1]
+%    (\ex+#1+\ey) rectangle ++(1-2*\ex,1-2*\ey)
+%    node[black,midway,scale=0.8] {#2};
+%}
+%\def\rectangle#1#2#3{
+%  \draw[thick,blue!80,fill=blue!40,line width=1.1]
+%    (\ex+#1+\ey) rectangle ++(-2*\ex+#2-2*\ey)
+%    node[black,midway,scale=0.8] {#3};
+%}
+
+\begin{document}
+
+
+% REGIÕES DE ISOLAMENTO 1
+\begin{tikzpicture}[scale=6]
+  
+  % definições fáceis de mudar 
+  \def\isolep{0.15}
+  \def\isotau{0.30}
+  \def\isotauM{0.10} % ponto de trabalho medium
+  \def\isotauM{0.10} % ponto de trabalho loose
+  \def\isoSB{0.50}
+  \def\isomax{0.60}
+  
+  % eixos
+  \draw[->,thick]
+    (0,0) -- (0,\isomax)
+    node[at end,left=25pt,rotate=90] {Isolamento tight do $\tau_h$, $I_{\tau_h}$};
+  \draw[->,thick]
+    (0,0) -- (\isomax,0)
+    node[at end,below=16pt,left] {Isolamento do lépton $\ell$, $I_\ell$};
+  
+  % caixas
+  \draw[thick,fill=mylightgreen]
+    (\isolep,\isotau) rectangle (\isoSB,\isoSB)
+    node[anchor=north east] {SB};
+  \draw[thick,fill=mylightred]
+    (0,\isotau) rectangle (\isolep,\isoSB)
+    node[anchor=north east] {SR};
+  
+  % rótulos
+  \draw
+    (0,\isotau/2) node[anchor=east]  {\scriptsize falha}
+    (0,{\isotau+(\isoSB-\isotau)/2}) node[anchor=east]  {\scriptsize passa};
+  \tick{0,\isotau}{0};
+  \tick{\isolep,0}{90} node[below=-1] {\scriptsize$\isolep$};
+  \tick{\isoSB,0}{90} node[below=-1] {\scriptsize$\isoSB$};
+  
+\end{tikzpicture}
+
+
+
+% REGIÕES DE ISOLAMENTO 2
+\begin{tikzpicture}[scale=6]
+  
+  % definições fáceis de mudar 
+  \def\isoe{0.15}
+  \def\isomu{0.20}
+  \def\isoSB{0.50}
+  \def\isomax{0.60}
+  
+  % eixos
+  \draw[->,thick]
+    (0,0) -- (0,\isomax)
+    node[at end,left=24pt,rotate=90] {Isolamento do múon, $I_\mu$};
+  \draw[->,thick]
+    (0,0) -- (\isomax,0)
+    node[at end,below=16pt,left] {Isolamento do elétron, $I_\text{e}$};
+  
+  % caixas
+  \draw[thick,fill=mylightgreen]
+    (0,0) rectangle (\isoSB,\isoSB)
+    %(0,\isomu) rectangle (\isoSB,\isoSB)
+    node[anchor=north east] {SB de isolamento};
+  \draw[thick,fill=mylightred]
+    (0,0) rectangle (\isoe,\isomu)
+    node[anchor=north east] {SR};
+  
+  % rótulos
+  \tick{0,\isomu}{0} node[left=-2] {\scriptsize$\isomu$};
+  \tick{0,\isoSB}{0} node[left=-2] {\scriptsize$\isoSB$};
+  \tick{\isoe,0}{90} node[below=-1] {\scriptsize$\isoe$};
+  \tick{\isoSB,0}{90} node[below=-1] {\scriptsize$\isoSB$};
+  
+\end{tikzpicture}
+
+
+
+% REGIÕES DE CONTROLE 3
+\begin{tikzpicture}[scale=4]
+  
+  \def\mx{0.45} %meio
+  
+  % caixas
+  \fill [mylightred] % SR
+    (0,0) rectangle (\mx,1);
+  \fill [mylightgreen] % SB
+    (\mx,0) rectangle (1,1);
+  \draw[thick]
+    (0,0) rectangle (1,1);
+  
+  % linhas tracejadas
+  \draw[dashed,thick]
+    (\mx,-0.1) -- (\mx,1);
+  \draw[dashed,thick]
+    (-0.1,0.5) -- (1,0.5);
+  
+  % rótulos
+  \draw
+    (0,0.75) node[anchor=east]  {OS}
+    (0,0.25) node[anchor=east]  {SS}
+    (\mx/2,0) node[anchor=north] {SR}
+    (0.5+\mx/2,0) node[anchor=north] {SB}
+    (0,0.50) node[rotate=90,above=16pt] {Cargas dos léptons}
+    (0.50,0) node[below=10pt] {Isolamento dos léptons};
+  \node[align=center,scale=1,inner sep=3] (SB) at (\mx/2,0.25) {QCD\\\small forma};
+  \node[align=center,scale=1,inner sep=3] (SR) at (\mx/2,0.75) {QCD};
+  
+  % setas
+  \draw[->,thick] % SB: SS -> OS
+    (SB) -- (SR);
+  \draw[->,thick] % SB: SS -> OS
+    (1.2*\mx,0.38) --++ (0,0.3)
+    node[pos=0.8,right=-1,scale=1.2]{$\left(\frac{\text{OS}}{\text{SS}}\right)^\text{\tiny SB}_\text{\tiny dados}$};
+  
+\end{tikzpicture}
+
+
+
+% REGIÕES DE CONTROLE 4
+\begin{tikzpicture}[scale=4]
+  
+  \def\mx{0.45} %meio
+  
+  % caixas
+  \fill [mylightred] % SR
+    (0,0) rectangle (\mx,1);
+  \fill [mylightgreen] % SB
+    (\mx,0) rectangle (1,1);
+  \draw[thick]
+    (0,0) rectangle (1,1);
+  
+  % linhas tracejadas
+  \draw[dashed,thick]
+    (\mx,-0.1) -- (\mx,1);
+  \draw[dashed,thick]
+    (-0.1,0.5) -- (1,0.5);
+  
+  % rótulos
+  \draw
+    (0,0.75) node[anchor=east]  {OS}
+    (0,0.25) node[anchor=east]  {SS}
+    (\mx/2,0) node[anchor=north] {SR}
+    (0.5+\mx/2,0) node[anchor=north] {SB}
+    (0,0.50) node[rotate=90,above=16pt] {Cargas dos léptons}
+    (0.50,0) node[below=10pt] {Isolamento dos léptons};
+  \draw
+    (\mx/2,0.78) node {QCD}
+    (0.5+\mx/2,0.25) node[align=center] {QCD\\forma} %{$\text{QCD}^\text{SS,SB}_\text{data}$};
+    (\mx/2,0.25) node[align=center,scale=0.80] {QCD\\\small normalização};
+  
+  % setas
+  \draw[->,thick] % SR: SS -> OS
+    (\mx+0.1,0.30) -- (\mx-0.1,0.30);
+    %node[midway,above=8pt,right=-2pt,scale=0.70]{};
+  \draw[->,thick] % SB: SS -> OS
+    (0.95,0.35) -- (0.95,0.7)
+    node[midway,above=8pt,left=-2pt,scale=0.70]{$\left(\frac{\text{OS}}{\text{SS}}\right)^\text{\tiny SB}_\text{\tiny dados}$};
+  
+  \begin{scope}[shift={(\mx+0.02,0.54)},scale=0.35]
+    \draw[->,thick]
+      (0.40,-0.5) -- (-0.45,0.5);
+      %node[midway,above=5pt,right=0pt,scale=0.8]{ $F^{\tiny \text{e}\mu}_\text{\tiny sim}$};
+  \end{scope}
+  
+\end{tikzpicture}
+
+
+
+\end{document}

@@ -1,0 +1,60 @@
+% Pêndulo simples com as forças e o arco percorrido
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% A componente P sen(theta) puxa a massa de volta ao ponto mais baixo.
+% Para ângulos pequenos, sen(theta) ~ theta e o período é
+% T = 2 pi sqrt(L/g), sem depender da massa nem da amplitude.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc, angles, quotes, patterns.meta}
+
+\colorlet{corPeso}{red!75!black}
+\colorlet{corTracao}{blue!75!black}
+\colorlet{corArco}{green!45!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth,
+  forca/.style={->, line width=1.3pt},
+  comp/.style={->, line width=0.9pt, dashed}]
+
+% Mude estes números e o desenho acompanha.
+\def\L{5}      % comprimento do fio, em cm
+\def\ang{32}   % ângulo com a vertical, em graus
+\def\peso{2}   % tamanho da seta do peso, em cm
+\def\tr{2.3}   % tamanho da seta da tração, em cm
+
+% suporte
+\fill[pattern={Lines[angle=45, distance=4pt, line width=0.4pt]}, pattern color=black!40] (-1.4,0) rectangle (1.4,0.3);
+\draw[line width=0.9pt] (-1.4,0) -- (1.4,0);
+\coordinate (O) at (0,0);
+\coordinate (V) at (0,-1);
+
+% vertical, arco e posição de equilíbrio
+\draw[black!45, dashed] (O) -- (0,{-\L-0.3});
+\draw[corArco, line width=0.9pt, <->] (0,-\L) arc[start angle=-90, end angle={-90+\ang}, radius=\L];
+\node[corArco, font=\small] at ({(\L+0.45)*sin(\ang/3)},{-(\L+0.45)*cos(\ang/3)}) {$s=L\theta$};
+
+% fio e massa
+\coordinate (M) at ({\L*sin(\ang)},{-\L*cos(\ang)});
+\draw[line width=0.9pt] (O) -- node[above right, font=\small, pos=0.25] {$L$} (M);
+\pic[draw, "$\theta$", angle eccentricity=1.35, angle radius=1.1cm, font=\small] {angle=V--O--M};
+
+% forças
+\draw[forca, corTracao] (M) -- ($(M)!\tr cm!(O)$) node[left, font=\small] {$\vec{T}$};
+\coordinate (P) at ($(M)+(0,-\peso)$);
+\coordinate (Pr) at ($(M)+({\peso*cos(\ang)*sin(\ang)},{-\peso*cos(\ang)*cos(\ang)})$);
+\coordinate (Pt) at ($(M)+({-\peso*sin(\ang)*cos(\ang)},{-\peso*sin(\ang)*sin(\ang)})$);
+\draw[black!35] (P) -- (Pr) (P) -- (Pt);
+\draw[comp, corPeso] (M) -- (Pr) node[right, font=\small] {$P\cos\theta$};
+\draw[comp, corPeso] (M) -- (Pt) node[above left, font=\small] {$P\,\mathrm{sen}\,\theta$};
+\draw[forca, corPeso] (M) -- (P) node[below, font=\small] {$\vec{P}=m\vec{g}$};
+
+\shade[ball color=blue!45] (M) circle[radius=0.28];
+\end{tikzpicture}
+\end{document}

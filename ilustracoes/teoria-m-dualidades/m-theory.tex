@@ -1,0 +1,45 @@
+% Teoria M
+% Autor original: Janosh Riebesell, https://tikz.net/m-theory/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[tikz,svgnames]{standalone}
+
+\begin{document}
+
+\begin{tikzpicture}
+
+  \node (so32) [align=center] at (-5,-1) {heterótica\\$SO(32)$};
+  \node (e8e8) [align=center] at (-3,4) {heterótica\\$E(8) \times E(8)$};
+  \node (tiia) [align=center] at (4,3) {Tipo II A};
+  \node (tiib) [align=center] at (5,-2) {Tipo II B};
+  \node (ti) [align=center] at (0,-5) {Tipo I};
+
+  \draw[bend left,<->] (so32) to node [below right,align=center] {compacti-\\ficação} (e8e8);
+  \draw[bend left,<->] (e8e8) to node [below left] {teoria M} (tiia);
+  \draw[bend left,<->] (tiia) to node [below left] {dualidade T} (tiib);
+  \draw[bend left,<->] (tiib) to node [above left,align=center] {ação de\\orientifold $\Omega$} (ti);
+  \draw[bend left,<->] (ti) to node [above right] {dualidade S} (so32);
+
+  \begin{scope}
+    \clip[bend right]
+    (so32.east)
+    to (e8e8.south)
+    to (tiia.south)
+    to (tiib.west)
+    to (ti.north)
+    to (so32.east);
+    \foreach \c in {so32.east,e8e8.south,tiia.south,tiib.west,ti.north,so32.east}{%
+        \foreach \r in {1,...,6}{%
+            \draw[DarkBlue] (\c) circle (\r*0.15cm);
+          }
+      }
+  \end{scope}
+
+  \draw[bend right,very thick,gray,fill,fill opacity=0.3] (so32.east) to (e8e8.south) to (tiia.south) to (tiib.west) to (ti.north) to (so32.east);
+
+  \node (mth) [align=center] at (0,0) {espaço de parâmetros da\\[2ex]{\Large \textbf{Teoria M}}};
+
+\end{tikzpicture}
+
+\end{document}

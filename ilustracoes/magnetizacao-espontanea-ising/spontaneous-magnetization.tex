@@ -1,0 +1,37 @@
+% Magnetização espontânea
+% Autor original: Janosh Riebesell, https://tikz.net/spontaneous-magnetization/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% A magnetização espontânea m num ferromagneto de Ising aparece abaixo da temperatura crítica T_c.
+% A derivada de m diverge no limite $T \to T_c^-$.
+
+\documentclass{standalone}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+\begin{document}
+\begin{tikzpicture}[
+    declare function={
+        % arcsinh
+        arcsinh(\x) = ln(\x + sqrt(\x^2+1));
+        % magnetização
+        m(\x) = and(\x>=0,\x<1) * (1 - (sinh(arcsinh(1)/x))^(-4))^(1/8) + or(\x<0,\x>=1) * (0);
+      }]
+
+  \begin{axis}[
+      xlabel = {$T/T_c$},
+      ylabel = {$m(0,T)$},
+      smooth,thick,
+      domain=0:1.8,
+      ymax=1.6,
+      axis lines = center,
+      every tick/.style = {thick}]
+
+    \addplot[color=blue,very thick,samples=300]{m(x)};
+    \addplot[color=black,dashed,domain=0:1]{x};
+
+  \end{axis}
+\end{tikzpicture}
+\end{document}

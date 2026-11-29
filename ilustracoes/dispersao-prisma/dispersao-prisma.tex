@@ -1,0 +1,53 @@
+% Dispersão da luz branca num prisma
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% O índice de refração do vidro cresce do vermelho para o violeta,
+% então o violeta desvia mais nas duas faces e as cores se separam.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\lado{4}     % lado do prisma, em cm
+\def\abre{7}     % abertura do leque de cores na saída, em graus
+\def\longe{4.2}  % comprimento dos raios que saem, em cm
+
+% prisma equilátero com a base no chão
+\coordinate (A) at (0,0);
+\coordinate (B) at (\lado,0);
+\coordinate (C) at ({\lado/2},{\lado*sqrt(3)/2});
+\fill[cyan!8] (A) -- (B) -- (C) -- cycle;
+\draw[line width=1pt, cyan!40!black] (A) -- (B) -- (C) -- cycle;
+
+% pontos de entrada e saída nas faces laterais
+\coordinate (E) at ($(A)!0.5!(C)$);
+\coordinate (S) at ($(B)!0.55!(C)$);
+
+% raio branco que chega
+\draw[line width=2.2pt, black!25] ($(E)+(-3.4,-0.9)$) -- (E);
+\draw[line width=0.8pt, black!70] ($(E)+(-3.4,-0.9)$) -- (E);
+\node[font=\small, anchor=south east] at ($(E)+(-2.2,-0.55)$) {luz branca};
+
+% cores, do vermelho (desvia menos) ao violeta (desvia mais)
+\foreach \cor [count=\i from 0] in {red, orange, yellow!85!black, green!60!black, blue, violet} {
+  \pgfmathsetmacro{\ang}{-14-\i*\abre/5*1.0}
+  \pgfmathsetmacro{\desl}{\i*0.06}
+  \draw[\cor, line width=0.9pt] (E) -- ($(S)+(0,-\desl)$);
+  \draw[\cor, line width=1.3pt] ($(S)+(0,-\desl)$) -- ++(\ang-\i*\abre/5:\longe);
+}
+\node[font=\small, red!80!black, anchor=west] at ($(S)+(-14:\longe)+(0.1,0)$) {vermelho};
+\node[font=\small, violet, anchor=west] at ($(S)+(-14-2*\abre:\longe)+(0.1,-0.4)$) {violeta};
+
+% normais nas faces, tracejadas
+\draw[black!45, dashed] ($(E)!1.2cm!90:(C)$) -- ($(E)!-1.2cm!90:(C)$);
+\draw[black!45, dashed] ($(S)!1.2cm!-90:(C)$) -- ($(S)!-1.2cm!-90:(C)$);
+\end{tikzpicture}
+\end{document}

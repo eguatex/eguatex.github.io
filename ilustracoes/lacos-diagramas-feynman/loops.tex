@@ -1,0 +1,26 @@
+% Laços
+% Autor original: Janosh Riebesell, https://tikz.net/loops/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass{standalone}
+
+\usepackage{tikz-feynman}
+
+\begin{document}
+$\displaystyle\partial_t \frac{\partial^2 V}{\partial^2 \chi}
+  = \raisebox{0.5ex}{\feynmandiagram [inline=(a.base)] {
+  a [dot] -- [charged boson, quarter left, edge label=$q$] b
+  -- [photon, quarter left] c [dot]
+  -- [charged boson, quarter left, edge label=$q$] d [crossed dot]
+  -- [charged boson, quarter left, edge label=$q$] a,
+  f1 -- c,
+  i1 -- a,
+  };}
+  \enskip+\enskip
+  \raisebox{0.5ex}{\feynmandiagram [inline=(a.base)] {
+  {i1, i2} -- a [dot]
+  -- [charged boson, half left, edge label=$q$] b [crossed dot]
+  -- [charged boson, half left, edge label=$q$] a,
+  };}$
+\end{document}

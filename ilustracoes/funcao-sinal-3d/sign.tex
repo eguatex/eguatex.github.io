@@ -1,0 +1,60 @@
+% Função sinal em 3D
+% Autor original: Janosh Riebesell, https://tikz.net/sign/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Gráfico de superfície 3D da função sinal sobre o plano complexo.
+
+\documentclass{standalone}
+
+\usepackage{mathtools,pgfplots}
+\pgfplotsset{compat=newest}
+
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\let\Re\relax
+\DeclareMathOperator{\Re}{Re}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+      xlabel=$\Re(p_0)$,
+      ylabel=$\Im(p_0)$,
+      zlabel=$s(p_0)$,
+      domain=-1:1, surf, shader=flat,
+      xtick distance=1,
+      ytick distance=1,
+      ztick distance=1,
+      tickwidth=0,
+    ]
+
+    \addplot3[blue!30] coordinates {
+        (-1, 1, -1) (0, 1, -1)
+
+        (-1, 0, -1) (0, 0, -1)
+      };
+
+    \addplot3[blue!30] coordinates {
+        (1, -1, -1) (0, -1, -1)
+
+        (1, 0, -1) (0, 0, -1)
+      };
+
+    % Plano zero
+    \addplot3[gray, opacity=0.1, samples=2]{0};
+
+    \addplot3[orange!80] coordinates {
+        (0, 0, 1) (1, 0, 1)
+
+        (0, 1, 1) (1, 1, 1)
+      };
+
+    \addplot3[orange!80] coordinates {
+        (0, 0, 1) (-1, 0, 1)
+
+        (0, -1, 1) (-1, -1, 1)
+      };
+
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+% Solenoide
+% Autor original: Izaak Neutelings (junho de 2018), https://tikz.net/solenoid/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Izaak Neutelings (June 2018)
+\documentclass[border=3pt,tikz]{standalone}
+\tikzset{>=latex} % ponta de seta do LaTeX
+\usetikzlibrary{calc} 
+\usetikzlibrary{patterns,snakes}
+
+\begin{document}
+\begin{tikzpicture}[scale=1]
+  \def\R{0.8}
+  \def\A{11}   % amplitude
+  \def\s{6}    % comprimento de cada segmento da bobina
+  \def\L{8}    % comprimento da bobina
+  \def\a{0.5}  % aspecto do segmento da bobina
+  \def\dy{0.9} % deslocamento vertical
+  \def\dx{0.2} % deslocamento horizontal
+  \draw[snake=coil,thick,segment amplitude=2*\A,segment length=\s,segment aspect=\a]
+    (0,0) -- (\L,0);
+  \draw[<->,shorten >=5]
+    (0,\dy) -- (\L,\dy) node[midway,above] {comprimento $\ell$};
+  \draw[snake=brace,mirror snake,segment amplitude=3]
+    (0,-\dy) -- (\L,-\dy) node[midway,below=1] {$N$ espiras};
+  \draw[-,thick]
+    (\L,0) -- (1.01*\L,0); % prolongamento da bobina
+  \draw[<->]
+    (-\dx,0) -- (-\dx,\R) node[midway,left=6] {$R$};
+\end{tikzpicture}
+\end{document}

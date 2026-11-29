@@ -1,0 +1,69 @@
+% Aberração cromática de uma lente
+% Autor original: Alexandros Tsagkaropoulos, https://tikz.net/lens-colors/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[border=2pt]{standalone}
+
+%Desenho
+\usepackage{tikz}
+\tikzset{>=latex}
+\usetikzlibrary{calc, decorations.markings}
+
+%Estilos
+%%Seta no meio
+\tikzset{arrow inside/.style = {postaction=decorate,decoration={markings,mark=at position 0.52 with \arrow{stealth}}}}
+
+% Cores
+\definecolor{glass}{cmyk}{0.2,0,0,0}
+
+% Novo comando
+%% Rótulo no meio da linha
+\newcommand{\midlabelline}[3]{
+   \node (midlabel) at ($ (#1)!.5!(#2) $) {#3};
+   \draw[<-] (#1) --  (midlabel);
+   \draw[->] (midlabel) -- (#2);
+}
+
+\begin{document}
+	
+	\begin{tikzpicture}[scale=2]
+		% Grade
+%		\draw[help lines] (-1,-2) grid (4,2);
+%		\foreach \i in {0,0.5,1,1.5,...,5}
+%		{
+%			\node at (\i,-2ex) {$\i$};
+%		}
+		
+		% Lente
+		\path[fill=glass, draw=black, line width = 0.6] (1,-2) .. controls (0.8,0) .. (1,2) .. controls (1.2,0) .. (1,-2);
+		
+		% Raios
+		\draw[black!40, line width = 0.6, arrow inside] (0,1.25) -- (1,1.25) node[above, pos=0.5, black] {\small raio de luz};
+		%
+		\draw[red, line width = 0.6, arrow inside] (1,1.25) -- (3.7,-0.3);	
+		\draw[green, line width = 0.6, arrow inside] (1,1.25) -- (3,-0.3);	
+		\draw[blue, line width = 0.6, arrow inside] (1,1.25) -- (2.3,-0.3);	
+		%
+		\draw[black!40, line width = 0.6, arrow inside] (0,-1.25) -- (1,-1.25) node[above, pos=0.5, black] {\small raio de luz};
+		%
+		\draw[red, line width = 0.6, arrow inside] (1,-1.25) -- (3.7,0.3);	
+		\draw[green, line width = 0.6, arrow inside] (1,-1.25) -- (3,0.3);	
+		\draw[blue, line width = 0.6, arrow inside] (1,-1.25) -- (2.3,+0.3);	
+		
+		% Eixo
+		\draw[dashed, black!60] (1,-2) -- +(0,4);
+		\draw[dashed, black!60] (-0.5,0) -- (4.3,0);
+		
+		% Focos
+		\midlabelline{1,-1.7}{2.615,-1.7}{$f_\mathrm{verde}$}
+		\draw[dashed] (2.615,-1.7) -- (2.615,0);
+		%
+		\midlabelline{1,-2}{3.185,-2}{$f_\mathrm{vermelho}$}
+		\draw[dashed] (3.185,0) -- (3.185,-2);
+		%
+		\midlabelline{1,-1.4}{2.049,-1.4}{$f_\mathrm{azul}$}
+		\draw[dashed] (2.049,-1.4) -- (2.049,0);
+	\end{tikzpicture}
+	
+\end{document}

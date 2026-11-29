@@ -1,0 +1,73 @@
+% Domínios da física
+% Autor original: Erno Pentzin (2013), https://tikz.net/scheme/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Erno Pentzin (2013)
+% Comportamento da tensão do estator e do valor RMS do fluxo
+% do estator em função da velocidade no controle escalar.
+\documentclass{article}
+\usepackage{amsmath} % para \text
+\usepackage{tikz}
+\tikzset{>=latex} % para a ponta de seta do LaTeX
+\definecolor{mylightyellow}{RGB}{255,250,160}
+\definecolor{mylightblue}{RGB}{210,230,250}
+\definecolor{myblue}{RGB}{180,200,250}
+\definecolor{mylightgreen}{RGB}{190,240,190}
+\definecolor{mygreen}{RGB}{150,230,150}
+\definecolor{mylightred}{RGB}{255,200,200}
+
+% separa as figuras em páginas
+\usepackage[active,tightpage]{preview}
+\PreviewEnvironment{tikzpicture}
+\setlength\PreviewBorder{1pt}%
+
+\begin{document}
+
+
+
+\begin{tikzpicture}[scale=1]
+
+  \def\height{-1.4}
+  \def\width{3.5}
+  
+  % eixos
+  \draw[->,thick,xshift=-8pt]
+    (0,3*\height/2) -- (0,\height/2)
+    node[left=10pt,rotate=90] {comprimento};
+  \draw[->,thick,yshift=8pt]
+    (0.5*\width,0) -- (1.4*\width,0)
+    node[above=0pt,midway] {velocidade};
+  \draw[->,thick,yshift=8pt,scale=1]
+    (1.5*\width,0) -- (2.4*\width,0)
+    node[above=0pt,above right,pos=0.] {campos gravitacionais intensos};
+    
+  % caixas
+  \draw[thick] % ,fill=mylightgreen
+    (0,0) rectangle (3*\width,2*\height);
+  \draw[thick,fill=mylightyellow]
+    (0,0) rectangle (\width,\height)
+    node[pos=.5,align=center] {mecânica\\clássica};
+  \draw[thick,fill=mylightgreen]
+    (0,\height) rectangle (\width,2*\height)
+    node[pos=.5,align=center] {mecânica\\quântica};
+  \draw[thick,fill=mygreen]
+    (\width,\height) rectangle (2*\width,2*\height)
+    node[pos=.5,align=center] {teoria quântica\\de campos};
+  \draw[thick,fill=mylightred]
+    (2*\width,\height) rectangle (3*\width,2*\height)
+    node[pos=.5,align=center] {gravitação\\quântica};
+  \draw[thick,fill=mylightblue]
+    (\width,0) rectangle (2*\width,\height)
+    node[pos=.5,align=center] {relatividade\\restrita};
+  \draw[thick,fill=myblue]
+    (2*\width,0) rectangle (3*\width,\height)
+    node[pos=.5,align=center] {relatividade\\geral};
+    
+    
+    
+\end{tikzpicture}
+
+
+
+\end{document}

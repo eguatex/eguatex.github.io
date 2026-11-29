@@ -1,0 +1,30 @@
+% Energia do oscilador harmônico em função da frequência angular
+% Autor original: Janosh Riebesell, https://tikz.net/harm-osc-energy-freq/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% energia do oscilador harmônico em função da frequência angular omega
+
+\documentclass{standalone}
+
+\usepackage{pgfplots,mathtools}
+\pgfplotsset{compat=newest}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+      xlabel = $\omega$,
+      ylabel = $\langle E\rangle/k_\text{B} T$,
+      domain = 0.01:11,
+      ymin = 0,
+      smooth,thick,
+      axis lines = center,
+      every tick/.style = thick]
+
+    \def\h{1}\def\b{1}
+    \def\eev{1/2*\h*x*(1 + 4/(e^(\b*\h*x) - 1))}
+    \addplot[color=blue]{\eev};
+
+  \end{axis}
+\end{tikzpicture}
+\end{document}

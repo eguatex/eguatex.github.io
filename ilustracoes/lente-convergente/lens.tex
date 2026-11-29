@@ -1,0 +1,60 @@
+% Lente
+% Autor original: Alexandros Tsagkaropoulos, https://tikz.net/lens/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[border=2pt]{standalone}
+
+% Desenho
+\usepackage{tikz}
+
+\tikzset{>=latex}
+\usetikzlibrary{decorations.markings, calc}
+
+% Novo comando
+%% Rótulo no meio da linha
+\newcommand{\midlabelline}[3]{
+   \node (midlabel) at ($ (#1)!.5!(#2) $) {#3};
+   \draw[<-] (#1) --  (midlabel);
+   \draw[->] (midlabel) -- (#2);
+}
+%% Ponto
+\newcommand{\point}[3]{
+\draw[fill=black] (#1) circle (1pt) node[#3] {#2};
+}
+
+% Estilos
+%% Seta no meio
+\tikzset{arrow inside/.style = {postaction=decorate,decoration={markings,mark=at position 0.52 with \arrow{stealth}}}}
+
+% Define a cor
+\definecolor{glass}{cmyk}{0.2,0,0,0}
+
+\begin{document}
+	
+	\begin{tikzpicture}[scale=1.5]
+		% Grade
+%		\draw[help lines] (-3,-3) grid (6,6);
+
+		% Lente		
+		\path[fill=glass, draw=black, line width = 0.6] (1,-2) .. controls (0.8,0) .. (1,2) .. controls (1.2,0) .. (1,-2);
+		
+		% Eixos
+		\draw[dashed, black!60] (1,-1.9) -- (1,1.9);
+		\draw[dashed, black!60] (-2.5,0) -- (3.5,0);
+		
+		% Raio
+		\draw[red, line width = 0.6, arrow inside] (-2,0) -- (0.88,0.7);	
+		\draw[red, line width = 0.6] (0.88,0.7) -- (1.12,0.67);
+		\draw[red, line width = 0.6, arrow inside] (1.12,0.67) -- (3.,0);
+		
+		%Pontos
+		\draw[fill=red] (-2,0) circle (1pt) node[below] {$A$};
+		\draw[fill=red] (3,0) circle (1pt) node[below] {$B$};
+		
+		% Distâncias
+		\midlabelline{-2,-0.75}{1,-0.75}{$\alpha$}
+		\midlabelline{1,-0.75}{3,-0.75}{$\beta$}
+	\end{tikzpicture}
+	
+\end{document}

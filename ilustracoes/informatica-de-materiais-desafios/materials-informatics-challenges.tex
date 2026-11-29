@@ -1,0 +1,59 @@
+% Desafios da informática de materiais
+% Autor original: Janosh Riebesell, https://tikz.net/materials-informatics-challenges/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Inspirado em https://tex.stackexchange.com/a/387466.
+
+\documentclass[tikz]{standalone}
+
+\def\circRad{4em}
+
+\begin{document}
+\begin{tikzpicture}[
+    line cap=round, thick,
+    stage/.style={shape=circle, draw, font=\bfseries, minimum width=2*\circRad},
+    challenge/.style={draw, very thin, inner sep=2, rounded corners=2},
+    every node/.style={align=center},
+  ]
+
+  \begin{scope}[local bounding box=challenges]
+    % Dados
+    \node [stage, fill=orange!40] (data) {Desafios\\dos dados};
+    \foreach \itm [count=\i, evaluate={\a=\i*15+120;}] in
+      {volume, velocidade, variedade, veracidade, visualização, armazenamento de longo prazo, padronização} {
+        \node[challenge] at (\a:\circRad + 2mm) [rotate=\a+180, anchor=east] {\itm};
+        \draw (\a:\circRad + 2mm) -- (\a:\circRad);
+      }
+
+    % Descritor
+    \begin{scope}[xshift=6cm]
+      \node [stage, fill=yellow!40] (descriptor) {Desafios\\do descritor};
+      \foreach \itm [count=\i, evaluate={\a=\i*15+140;}] in
+        {invariância por simetria, translação, rotação, permutação} {
+          \node[challenge] at (\a:\circRad + 2mm) [rotate=\a+180, anchor=east] {\itm};
+          \draw (\a:\circRad + 2mm) -- (\a:\circRad);
+        }
+      \foreach \itm [count=\i, evaluate={\a=30-\i*15;}] in
+        {eficiência, rapidez, compacidade} {
+          \node[challenge] at (\a:\circRad + 2mm) [rotate=\a, anchor=west] {\itm};
+          \draw (\a:\circRad + 2mm) -- (\a:\circRad);
+        }
+    \end{scope}
+
+    % Modelo
+    \begin{scope}[xshift=12cm]
+      \node [stage, fill=blue!20] (model) {Desafios\\do modelo};
+      \foreach \itm [count=\i, evaluate={\a=70-\i*16;}] in
+        {reprodutibilidade, avaliação comparativa, aprendizado por transferência, extrapolação, {compartilhar modelo+resultados}, custo computacional, incorporar a física} {
+          \node[challenge] at (\a:\circRad + 2mm) [rotate=\a, anchor=west] {\itm};
+          \draw (\a:\circRad + 2mm) -- (\a:\circRad);
+        }
+    \end{scope}
+  \end{scope}
+
+  \draw[ultra thick,->] (data.-70) to [bend right] (descriptor.-110);
+  \draw[ultra thick,->] (descriptor.70) to [bend left] (model.110);
+
+\end{tikzpicture}
+\end{document}

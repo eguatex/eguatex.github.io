@@ -1,0 +1,125 @@
+% Estações do ano
+% Autor original: Izaak Neutelings (janeiro de 2024), https://tikz.net/astronomy_seasons/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Izaak Neutelings (January 2024)
+\documentclass[border=3pt,tikz]{standalone}
+\usetikzlibrary{arrows.meta,bending} % para o tamanho da ponta da seta
+\usetikzlibrary{calc} % para calcular coordenadas
+\usetikzlibrary{decorations.pathmorphing} % para passos aleatórios
+\usetikzlibrary{fpu} % para mais precisão em "random steps"
+
+% ESMAECIMENTOS
+\usetikzlibrary{fadings}
+\begin{tikzfadingfrompicture}[name=halo]
+  \shade[inner color=transparent!0,outer color=transparent!100] (0,0) circle (0.9);
+\end{tikzfadingfrompicture}
+%\begin{tikzfadingfrompicture}[name=bright spot]
+%  \shade[inner color=transparent!50,outer color=transparent!100] (0,0) circle (0.6);
+%\end{tikzfadingfrompicture}
+
+% CORES
+\usepackage{xcolor}
+\colorlet{water}{blue!70!cyan!80}
+\colorlet{grass}{green!70!teal!90!black}
+\colorlet{sand}{yellow!70!brown!90!black}
+\colorlet{shadow}{water!60!black}
+
+% ESTILOS E MACROS
+\def\angE{23} % inclinação do eixo da Terra
+\def\RE{0.4} % raio da Terra
+\def\ROx{3.0} % raio horizontal da órbita
+\def\ROy{0.9} % raio vertical da órbita
+\def\drawmap{ % mapa da Terra 
+  \fill[land=grass,rotate=-2] % continentes
+    (-30:0.36*\RE) ellipse({0.22*\RE} and {0.50*\RE}) % sul da África
+    (45:0.17*\RE) ellipse({0.39*\RE} and {0.21*\RE}) % norte da África
+    {[rotate=22] (31:0.83*\RE) ellipse({0.45*\RE} and {0.28*\RE})} % Ásia
+    {[rotate=38] (54:0.55*\RE) ellipse({0.33*\RE} and {0.09*\RE})} % Europa ocidental
+    {[rotate=22] (65:0.79*\RE) ellipse({0.19*\RE} and {0.04*\RE})} % norte da Europa
+    {[rotate=-10] (216:1.10*\RE) ellipse({0.22*\RE} and {0.40*\RE})} % América do Sul
+  ;
+  \fill[land=sand] % Saara
+    (46:0.18*\RE) ellipse({0.35*\RE} and {0.16*\RE});
+  \fill[land=sand,rotate=22] % Oriente Médio
+    (24:0.69*\RE) ellipse({0.26*\RE} and {0.07*\RE});
+  \fill[land=white,rotate=-65] (186:0.95*\RE) ellipse({0.08*\RE} and {0.20*\RE}); % Groenlândia
+  \fill[land=white] (88:\RE) ellipse({0.4*\RE} and {0.13*\RE}); % calota polar norte
+  \fill[land=white] (-96:\RE) ellipse({0.4*\RE} and {0.1*\RE}); % calota polar sul
+}
+\tikzset{
+  >=latex, % para a ponta de seta do LaTeX
+  /pgf/fpu/install only={reciprocal}, % para mais precisão em "random steps"
+  orbit/.style={-{latex[scale=0.8,bend]},black!75}, %dashed
+  altitude/.style={ultra thin,dash pattern=on 2pt off 1pt,opacity=0.8}, %dashed
+  note/.style={red!90!black,align=center,scale=0.5},
+  wrinkle/.style={rounded corners=0.2pt,decorate,decoration={random steps,segment length=1pt,amplitude=0.2pt}},
+  land/.style={ultra thin,draw=#1!40!black,rotate=-\angE,postaction={fill=#1},wrinkle},
+  mysmallarrow/.style={-{Latex[length=3,width=2,bend]},red,line width=0.4,line cap=round},
+  pics/earth/.style={ % Terra em órbita (argumento #1 = ângulo polar)
+    code={
+      \message{^^JEarth polar angle=#1}
+      \coordinate (-O) at (#1:{\ROx} and {\ROy});
+        \begin{scope}[shift={(-O)}]
+        \draw[black!80,line cap=round] % eixo inclinado
+          (0,0)++(90-\angE:1.24*\RE) coordinate(-N) % norte
+          --++ (-90-\angE:2.40*\RE) coordinate (-S); % sul
+        \fill[water] (0,0) circle(\RE); % preenchimento da Terra (uniforme)
+        \begin{scope} % recorte
+          \clip (0,0) circle(\RE);
+          \drawmap
+          \fill[path fading=halo,white,opacity=0.42] % mancha clara deslocada na direção do Sol
+            (#1-180:{0.7*\RE} and {0.2*\RE}) circle(1.2*\RE);
+        \end{scope}
+        \fill[shadow,rotate=0,opacity=0.9] % sombra da Terra
+          \ifnum #1=0 (90:\RE) arc(90:-90:\RE) \fi % sombra à direita
+          \ifnum #1=180 (90:\RE) arc(90:270:\RE) \fi % sombra à esquerda
+          \ifnum #1=270 (0,0) circle(\RE) \fi; % sombra completa
+        \draw[rotate=-\angE,altitude,solid] % equador
+          (-\RE,0) to[out=-12,in=-168] (\RE,0);
+        \foreach \i [evaluate={\y=0.35*\i*\RE;\x=sqrt(\RE*\RE-\y*\y);}] in {1,2}{
+          \draw[rotate=-\angE,altitude] % linhas de latitude
+            (-\x,\y) to[out=-12,in=-168] (\x,\y)
+            (-\x,-\y) to[out=-12,in=-168] (\x,-\y);
+        }
+        \draw[black,very thin] (0,0) circle(\RE); % contorno da Terra
+        \draw[mysmallarrow] % indica a rotação
+          (90-\angE:1.24*\RE)++(180:{0.14} and {0.1}) arc(180:330:{0.15} and {0.1});
+      \end{scope}
+    }
+  }
+}
+
+\begin{document}
+
+% TERRA em órbita
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \coordinate (S) at (0.02*\ROx,0); % Sol (um pouco deslocado para o foco, excentricidade ~ 0,02)
+  
+  % SOL
+  \pic (E90) at (O) {earth=90}; % desenha a Terra atrás do Sol (março)
+  \fill[path fading=halo,orange!80!yellow!80] % halo e coroa solar
+    (S) circle (2.2*\RE);
+  \draw[very thin,orange!80!yellow!80,fill=orange!50!yellow!40] % Sol
+    (S) circle (1.5*\RE);
+  
+  % TERRAS
+  \foreach \ang in {0,180,270}{
+    \pic (E\ang) at (O) {earth=\ang}; % desenha na frente do Sol
+  }
+  \node[note,above=3pt] at (E180-N) {21 de junho\\A};
+  \node[note,below=2pt] at (E270-S) {B\\22 de setembro};
+  \node[note,above=3pt] at (E0-N) {21 de dezembro\\C};
+  \node[note,above=3pt] at (E90-N) {21 de março\\D};
+  
+  % RÓTULOS
+  \foreach \i [evaluate={\anga=(\i-1)*90+(mod(\i,2)==0?15:35)}] in {1,...,4}{
+    \draw[orbit] % órbita
+      (\anga:{\ROx} and {\ROy}) arc(\anga:\anga+40:{\ROx} and {\ROy});
+  }
+
+\end{tikzpicture}
+
+\end{document}
