@@ -1,0 +1,56 @@
+% Níveis de energia do oscilador harmônico quântico
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% No potencial V(x) = m omega^2 x^2 / 2 os níveis são E_n = (n + 1/2) hbar omega:
+% igualmente espaçados, e o mais baixo não é zero (energia de ponto zero).
+% Esse espaçamento uniforme é a base dos modos vibracionais vistos no
+% espectro Raman e no infravermelho.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corPot}{black!75}
+\colorlet{corNivel}{blue!70!black}
+\colorlet{corFuncao}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth, x=1cm, y=1cm]
+
+% Mude estes números e o desenho acompanha.
+\def\nmax{4}     % último nível desenhado
+\def\hw{1}       % espaçamento hbar*omega, em cm
+\def\k{0.5}      % curvatura da parábola (V = k x^2)
+\def\amp{0.42}   % altura da função de onda do nível 0, em cm
+
+% eixos
+\draw[->] (-4,0) -- (4.2,0) node[below, font=\small] {$x$};
+\draw[->] (0,0) -- (0,\nmax*\hw+1.7) node[left, font=\small] {$E$};
+
+% potencial
+\pgfmathsetmacro{\xm}{sqrt((\nmax*\hw+1.2)/\k)}
+\draw[corPot, line width=1.1pt, domain=-\xm:\xm, samples=100] plot (\x,{\k*\x*\x});
+\node[font=\small, anchor=west] at (\xm-0.2,{\k*\xm*\xm}) {$V(x)$};
+
+% níveis e as funções de onda psi_n = N_n H_n(xi) exp(-xi^2/2),
+% com os polinômios de Hermite H_n. Com hbar*omega = 1 e k = 0.5,
+% a coordenada xi coincide com x do desenho.
+\foreach \n/\H/\N in {0/{1}/0.7511, 1/{2*\x}/0.5311, 2/{4*\x*\x-2}/0.2656,
+                      3/{8*\x*\x*\x-12*\x}/0.1084, 4/{16*\x*\x*\x*\x-48*\x*\x+12}/0.03833} {
+  \pgfmathsetmacro{\E}{(\n+0.5)*\hw}
+  \pgfmathsetmacro{\xt}{sqrt(\E/\k)}
+  \draw[corNivel, line width=0.9pt] (-\xt,\E) -- (\xt,\E);
+  \draw[corFuncao, line width=0.7pt, domain={-\xt-1.2}:{\xt+1.2}, samples=150]
+    plot (\x,{\E+\amp*\N/0.7511*(\H)*exp(-\x*\x/2)});
+  \node[font=\small, anchor=west, corNivel] at (\xm+0.9,\E) {$E_{\n}=\left(\n+\tfrac12\right)\hbar\omega$};
+}
+
+% espaçamento
+\draw[<->] (-3.4,{0.5*\hw}) -- node[left, font=\small] {$\hbar\omega$} (-3.4,{1.5*\hw});
+\draw[black!40] (-3.55,{0.5*\hw}) -- (-1.4,{0.5*\hw}) (-3.55,{1.5*\hw}) -- (-2.4,{1.5*\hw});
+\end{tikzpicture}
+\end{document}

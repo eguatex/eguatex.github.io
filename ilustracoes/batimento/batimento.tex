@@ -1,0 +1,54 @@
+% Batimento: soma de duas ondas de frequências próximas
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% y1 + y2 = 2A cos(pi (f1 - f2) t) sen(pi (f1 + f2) t). A envoltória
+% oscila devagar e o som fica forte e fraco f1 - f2 vezes por segundo.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corUm}{blue!70!black}
+\colorlet{corDois}{orange!85!black}
+\colorlet{corSoma}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\fum{11}    % frequência da onda 1, em ciclos na largura do desenho
+\def\fdois{13}  % frequência da onda 2 (próxima da 1)
+\def\larg{10}   % largura do desenho, em cm
+\def\A{0.5}     % amplitude de cada onda, em cm
+
+\pgfmathsetmacro{\fm}{(\fum+\fdois)/2}
+\pgfmathsetmacro{\fd}{(\fdois-\fum)/2}
+
+% onda 1
+\draw[black!40] (0,3) -- (\larg,3);
+\draw[corUm, line width=0.8pt, domain=0:\larg, samples=400] plot (\x,{3+\A*sin(360*mod(\fum*\x/\larg,1))});
+\node[anchor=east, font=\small, corUm] at (-0.2,3) {$y_1$};
+
+% onda 2
+\draw[black!40] (0,1.6) -- (\larg,1.6);
+\draw[corDois, line width=0.8pt, domain=0:\larg, samples=400] plot (\x,{1.6+\A*sin(360*mod(\fdois*\x/\larg,1))});
+\node[anchor=east, font=\small, corDois] at (-0.2,1.6) {$y_2$};
+
+% soma e envoltória
+\draw[black!40] (0,0) -- (\larg,0);
+\draw[black!50, dashed, domain=0:\larg, samples=200] plot (\x,{2*\A*cos(360*\fd*\x/\larg)});
+\draw[black!50, dashed, domain=0:\larg, samples=200] plot (\x,{-2*\A*cos(360*\fd*\x/\larg)});
+\draw[corSoma, line width=0.9pt, domain=0:\larg, samples=600]
+  plot (\x,{\A*sin(360*mod(\fum*\x/\larg,1))+\A*sin(360*mod(\fdois*\x/\larg,1))});
+\node[anchor=east, font=\small, corSoma] at (-0.2,0) {$y_1+y_2$};
+
+% período do batimento: entre dois máximos da envoltória
+\pgfmathsetmacro{\Tb}{\larg/(2*\fd)}
+\draw[<->] (0,-1.45) -- node[below, font=\small] {$T_{\mathrm{bat}}=\dfrac{1}{|f_1-f_2|}$} (\Tb,-1.45);
+\draw[black!40] (0,-1.1) -- (0,-1.6) (\Tb,-1.1) -- (\Tb,-1.6);
+\end{tikzpicture}
+\end{document}

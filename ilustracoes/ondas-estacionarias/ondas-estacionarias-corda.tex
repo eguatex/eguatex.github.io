@@ -1,0 +1,52 @@
+% Ondas estacionárias numa corda presa nas duas pontas
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% No harmônico n, a corda de comprimento L tem n ventres e n+1 nós,
+% com comprimento de onda lambda_n = 2L/n e frequência f_n = n v/(2L).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corCorda}{blue!70!black}
+\colorlet{corOposta}{blue!70!black!35}
+\colorlet{corNo}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\L{6}       % comprimento da corda, em cm
+\def\A{0.55}    % amplitude do ventre, em cm
+\def\nmax{4}    % quantos harmônicos desenhar
+\def\passo{1.7} % distância vertical entre os harmônicos, em cm
+
+\foreach \n in {1,...,\nmax} {
+  \pgfmathsetmacro{\y}{-(\n-1)*\passo}
+  \begin{scope}[yshift=\y cm]
+    % suportes nas pontas
+    \foreach \x in {0,\L} \fill[black!70] (\x-0.08,-0.75) rectangle (\x+0.08,0.75);
+    % corda nos dois extremos da oscilação
+    \draw[corOposta, line width=0.9pt, dashed, domain=0:\L, samples=120]
+      plot (\x,{-\A*sin(180*\n*\x/\L)});
+    \draw[corCorda, line width=1.2pt, domain=0:\L, samples=120]
+      plot (\x,{\A*sin(180*\n*\x/\L)});
+    % nós
+    \foreach \k in {0,...,\n} \fill[corNo] ({\k*\L/\n},0) circle[radius=1.8pt];
+    % rótulos
+    \node[anchor=east, font=\small] at (-0.3,0) {$n=\n$};
+    \node[anchor=west, font=\small] at (\L+0.3,0)
+      {$\lambda_{\n}=\ifcase\n\or 2L\or L\or \tfrac{2L}{3}\or \tfrac{L}{2}\else \tfrac{2L}{\n}\fi$};
+  \end{scope}
+}
+
+% comprimento L
+\pgfmathsetmacro{\yb}{-(\nmax-1)*\passo-1.05}
+\draw[<->] (0,\yb) -- node[below, font=\small] {$L$} (\L,\yb);
+\node[font=\small, corNo, anchor=west] at (0,0.95) {$\bullet$ nós};
+\end{tikzpicture}
+\end{document}

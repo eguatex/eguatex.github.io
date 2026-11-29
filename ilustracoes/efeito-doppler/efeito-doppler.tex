@@ -1,0 +1,45 @@
+% Efeito Doppler: frentes de onda de uma fonte em movimento
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Cada círculo foi emitido quando a fonte estava no centro dele.
+% À frente da fonte as frentes se juntam (comprimento de onda menor,
+% som mais agudo); atrás elas se afastam (som mais grave).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\colorlet{corFrente}{blue!70!black}
+\colorlet{corFonte}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\N{6}       % número de frentes de onda
+\def\v{0.45}    % razão entre a velocidade da fonte e a do som (menor que 1)
+\def\dr{0.75}   % quanto cada frente cresce por período, em cm
+
+% frente k emitida há k períodos: raio k*dr, centro deslocado para trás
+\foreach \k in {1,...,\N} {
+  \pgfmathsetmacro{\r}{\k*\dr}
+  \pgfmathsetmacro{\c}{-\k*\dr*\v}
+  \draw[corFrente, line width=0.8pt] (\c,0) circle[radius=\r];
+  \fill[corFonte!40] (\c,0) circle[radius=1pt];
+}
+
+% fonte e sua velocidade
+\fill[corFonte] (0,0) circle[radius=3pt];
+\draw[->, line width=1.3pt, corFonte] (0.15,0) -- (1.3,0) node[above, font=\small] {$\vec{v}_{\mathrm{f}}$};
+
+% observadores
+\pgfmathsetmacro{\R}{\N*\dr}
+\fill ({\R*(1-\v)+0.6},0) circle[radius=2pt]
+  node[right=4pt, font=\small, align=left] {observador à frente\\$\lambda$ menor, mais agudo};
+\fill ({-\R*(1+\v)-0.6},0) circle[radius=2pt]
+  node[left=4pt, font=\small, align=right] {observador atrás\\$\lambda$ maior, mais grave};
+\end{tikzpicture}
+\end{document}

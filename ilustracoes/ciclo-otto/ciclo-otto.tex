@@ -1,0 +1,70 @@
+% Ciclo de Otto no diagrama p-V
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% 1 -> 2 compressão adiabática, 2 -> 3 aquecimento a volume constante,
+% 3 -> 4 expansão adiabática, 4 -> 1 resfriamento a volume constante.
+% As adiabáticas seguem p V^gamma = constante.
+% Rendimento: eta = 1 - r^(1 - gamma), com r = V1/V2.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{decorations.markings}
+
+\colorlet{corCiclo}{blue!70!black}
+\colorlet{corQuente}{red!75!black}
+\colorlet{corFrio}{cyan!60!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round, >=stealth,
+  ciclo/.style={corCiclo, line width=1.2pt,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{>}}}}}]
+
+% Mude estes números e o desenho acompanha.
+\def\Vum{6}     % volume máximo V1, em cm do eixo
+\def\Vdois{1.5} % volume mínimo V2
+\def\g{1.4}     % gama do gás (1.4 para o ar)
+\def\pum{0.6}   % pressão no estado 1, em cm do eixo
+\def\salto{2.2} % razão p3/p2 do aquecimento
+
+\pgfmathsetmacro{\pdois}{\pum*(\Vum/\Vdois)^\g}
+\pgfmathsetmacro{\ptres}{\pdois*\salto}
+\pgfmathsetmacro{\pquatro}{\pum*\salto}
+
+% eixos
+\draw[->] (0,0) -- (\Vum+1,0) node[below, font=\small] {$V$};
+\draw[->] (0,0) -- (0,\ptres+0.6) node[left, font=\small] {$p$};
+
+% área do trabalho
+\fill[corCiclo!10, domain=\Vdois:\Vum, samples=80]
+  plot (\x,{\pdois*\salto*(\Vdois/\x)^\g}) -- plot[domain=\Vum:\Vdois] (\x,{\pum*(\Vum/\x)^\g}) -- cycle;
+\node[corCiclo, font=\small] at ({(\Vdois+\Vum)/2-0.4},{\pquatro+0.5}) {$W$};
+
+% as quatro etapas
+\draw[ciclo, domain=\Vum:\Vdois, samples=80] plot (\x,{\pum*(\Vum/\x)^\g});
+\draw[ciclo] (\Vdois,\pdois) -- (\Vdois,\ptres);
+\draw[ciclo, domain=\Vdois:\Vum, samples=80] plot (\x,{\pdois*\salto*(\Vdois/\x)^\g});
+\draw[ciclo] (\Vum,\pquatro) -- (\Vum,\pum);
+
+% estados
+\foreach \V/\p/\n/\pos in {\Vum/\pum/1/below right, \Vdois/\pdois/2/left, \Vdois/\ptres/3/above left, \Vum/\pquatro/4/right} {
+  \fill (\V,\p) circle[radius=1.8pt];
+  \node[\pos, font=\small] at (\V,\p) {\n};
+}
+
+% calor que entra e que sai
+\draw[->, line width=1.3pt, corQuente] (\Vdois-1.1,{(\pdois+\ptres)/2}) -- (\Vdois-0.15,{(\pdois+\ptres)/2})
+  node[pos=0, left, font=\small] {$Q_{\mathrm{q}}$};
+\draw[->, line width=1.3pt, corFrio] (\Vum+0.15,{(\pum+\pquatro)/2}) -- (\Vum+1.1,{(\pum+\pquatro)/2})
+  node[right, font=\small] {$Q_{\mathrm{f}}$};
+
+% volumes
+\draw[black!40, dashed] (\Vdois,0) -- (\Vdois,\pdois) (\Vum,0) -- (\Vum,\pum);
+\node[below, font=\small] at (\Vdois,0) {$V_2$};
+\node[below, font=\small] at (\Vum,0) {$V_1$};
+\end{tikzpicture}
+\end{document}

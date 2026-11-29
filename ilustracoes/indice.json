@@ -2066,6 +2066,328 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ondas-estacionarias",
+      "publicado": true,
+      "nome": "Ondas estacionárias numa corda",
+      "descricao": "Os quatro primeiros harmônicos de uma corda presa nas pontas.",
+      "texto": "Cada harmônico n tem n ventres e n+1 nós, com comprimento de onda 2L/n. Mude o comprimento, a amplitude e quantos harmônicos aparecem.",
+      "areas": [
+        "fisica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "onda estacionaria corda harmonico no ventre ressonancia acustica musica violao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Ondas estacionárias numa corda",
+          "alt": "Quatro harmônicos de uma corda com os nós marcados em vermelho",
+          "tex": "ilustracoes/ondas-estacionarias/ondas-estacionarias-corda.tex",
+          "pdf": "ilustracoes/ondas-estacionarias/ondas-estacionarias-corda.pdf",
+          "imagem": "ilustracoes/ondas-estacionarias/ondas-estacionarias-corda.webp",
+          "dimensoes": [
+            808,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dispersao-prisma",
+      "publicado": true,
+      "nome": "Dispersão num prisma",
+      "descricao": "A luz branca se abre nas cores ao atravessar um prisma.",
+      "texto": "O índice de refração do vidro cresce do vermelho para o violeta, então o violeta desvia mais. As normais das duas faces aparecem tracejadas.",
+      "areas": [
+        "fisica",
+        "optica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz, com a biblioteca calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "prisma dispersao refracao luz branca arco-iris cores newton optica",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Dispersão num prisma",
+          "alt": "Prisma triangular separando a luz branca do vermelho ao violeta",
+          "tex": "ilustracoes/dispersao-prisma/dispersao-prisma.tex",
+          "pdf": "ilustracoes/dispersao-prisma/dispersao-prisma.pdf",
+          "imagem": "ilustracoes/dispersao-prisma/dispersao-prisma.webp",
+          "dimensoes": [
+            1024,
+            387
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efeito-doppler",
+      "publicado": true,
+      "nome": "Efeito Doppler",
+      "descricao": "Frentes de onda de uma fonte em movimento.",
+      "texto": "As frentes se juntam à frente da fonte e se afastam atrás dela. Mude a razão entre a velocidade da fonte e a do som.",
+      "areas": [
+        "fisica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "doppler som frequencia fonte movimento onda agudo grave acustica",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Efeito Doppler",
+          "alt": "Círculos de frentes de onda deslocados na direção do movimento da fonte",
+          "tex": "ilustracoes/efeito-doppler/efeito-doppler.tex",
+          "pdf": "ilustracoes/efeito-doppler/efeito-doppler.pdf",
+          "imagem": "ilustracoes/efeito-doppler/efeito-doppler.webp",
+          "dimensoes": [
+            1480,
+            808
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campo-fio-retilineo",
+      "publicado": true,
+      "nome": "Campo magnético de um fio",
+      "descricao": "Linhas de campo circulares em volta de um fio com corrente.",
+      "texto": "O sentido das linhas segue a regra da mão direita e a intensidade cai com a distância, B = μ₀I/(2πr).",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca decorations.markings",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "campo magnetico fio corrente ampere biot savart mao direita eletromagnetismo",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Campo magnético de um fio",
+          "alt": "Fio vertical com corrente e três linhas de campo circulares em perspectiva",
+          "tex": "ilustracoes/campo-fio-retilineo/campo-fio-retilineo.tex",
+          "pdf": "ilustracoes/campo-fio-retilineo/campo-fio-retilineo.pdf",
+          "imagem": "ilustracoes/campo-fio-retilineo/campo-fio-retilineo.webp",
+          "dimensoes": [
+            593,
+            548
+          ]
+        }
+      ]
+    },
+    {
+      "id": "massa-mola",
+      "publicado": true,
+      "nome": "Sistema massa-mola",
+      "descricao": "Bloco preso a uma mola, em equilíbrio e deslocado.",
+      "texto": "Deslocado de x, o bloco sente a força restauradora F = −kx da lei de Hooke e oscila em movimento harmônico simples.",
+      "areas": [
+        "fisica",
+        "mecanica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas decorations.pathmorphing e patterns.meta",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "massa mola hooke oscilador harmonico simples mhs forca restauradora",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Sistema massa-mola",
+          "alt": "Bloco preso a uma mola, parado no equilíbrio e depois deslocado de x",
+          "tex": "ilustracoes/massa-mola/massa-mola.tex",
+          "pdf": "ilustracoes/massa-mola/massa-mola.pdf",
+          "imagem": "ilustracoes/massa-mola/massa-mola.webp",
+          "dimensoes": [
+            707,
+            446
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batimento",
+      "publicado": true,
+      "nome": "Batimento",
+      "descricao": "Soma de duas ondas de frequências próximas.",
+      "texto": "A soma oscila dentro de uma envoltória lenta, e o som fica forte e fraco |f₁ − f₂| vezes por segundo.",
+      "areas": [
+        "fisica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "batimento ondas superposicao frequencia envoltoria som acustica afinacao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Batimento",
+          "alt": "Duas senoides de frequências próximas e a soma delas com a envoltória tracejada",
+          "tex": "ilustracoes/batimento/batimento.tex",
+          "pdf": "ilustracoes/batimento/batimento.pdf",
+          "imagem": "ilustracoes/batimento/batimento.webp",
+          "dimensoes": [
+            1019,
+            537
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fenda-dupla",
+      "publicado": true,
+      "nome": "Fenda dupla de Young",
+      "descricao": "Diferença de caminho e franjas de interferência na tela.",
+      "texto": "Os raios das duas fendas até P diferem de d sen θ. À direita, a intensidade na tela com as franjas claras e escuras.",
+      "areas": [
+        "fisica",
+        "optica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, angles e quotes",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "fenda dupla young interferencia franjas diferenca de caminho optica onda luz",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Fenda dupla de Young",
+          "alt": "Duas fendas, raios até um ponto P da tela e a curva de intensidade",
+          "tex": "ilustracoes/fenda-dupla/fenda-dupla.tex",
+          "pdf": "ilustracoes/fenda-dupla/fenda-dupla.pdf",
+          "imagem": "ilustracoes/fenda-dupla/fenda-dupla.webp",
+          "dimensoes": [
+            790,
+            515
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oscilador-quantico",
+      "publicado": true,
+      "nome": "Oscilador harmônico quântico",
+      "descricao": "Níveis de energia igualmente espaçados e funções de onda.",
+      "texto": "Os níveis En = (n + ½)ħω ficam no potencial parabólico, cada um com sua função de onda de Hermite. É a base dos modos vibracionais do Raman e do infravermelho.",
+      "areas": [
+        "fisica",
+        "quantica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "oscilador harmonico quantico niveis energia hermite funcao de onda ponto zero raman vibracao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Oscilador harmônico quântico",
+          "alt": "Parábola do potencial com cinco níveis de energia e as funções de onda",
+          "tex": "ilustracoes/oscilador-quantico/oscilador-quantico-niveis.tex",
+          "pdf": "ilustracoes/oscilador-quantico/oscilador-quantico-niveis.pdf",
+          "imagem": "ilustracoes/oscilador-quantico/oscilador-quantico-niveis.webp",
+          "dimensoes": [
+            974,
+            571
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciclo-otto",
+      "publicado": true,
+      "nome": "Ciclo de Otto",
+      "descricao": "As quatro etapas do motor a gasolina no diagrama p-V.",
+      "texto": "Duas adiabáticas e duas isocóricas, com o calor que entra e o que sai. A área pintada é o trabalho do ciclo.",
+      "areas": [
+        "fisica",
+        "termodinamica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca decorations.markings",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "ciclo otto motor termodinamica diagrama pv adiabatica isocorica rendimento",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Ciclo de Otto",
+          "alt": "Ciclo de Otto no plano pressão por volume com a área do trabalho pintada",
+          "tex": "ilustracoes/ciclo-otto/ciclo-otto.tex",
+          "pdf": "ilustracoes/ciclo-otto/ciclo-otto.pdf",
+          "imagem": "ilustracoes/ciclo-otto/ciclo-otto.webp",
+          "dimensoes": [
+            730,
+            936
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pendulo-simples",
+      "publicado": true,
+      "nome": "Pêndulo simples",
+      "descricao": "Forças no pêndulo e o arco percorrido.",
+      "texto": "O peso se divide em P sen θ, que puxa de volta, e P cos θ, que a tração equilibra. Para ângulos pequenos, T = 2π√(L/g).",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, angles, quotes e patterns.meta",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "pendulo simples forcas tracao peso periodo oscilacao mhs",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Pêndulo simples",
+          "alt": "Pêndulo afastado da vertical com tração, peso e as componentes do peso",
+          "tex": "ilustracoes/pendulo-simples/pendulo-simples.tex",
+          "pdf": "ilustracoes/pendulo-simples/pendulo-simples.pdf",
+          "imagem": "ilustracoes/pendulo-simples/pendulo-simples.webp",
+          "dimensoes": [
+            560,
+            646
+          ]
+        }
+      ]
     }
   ]
 }
