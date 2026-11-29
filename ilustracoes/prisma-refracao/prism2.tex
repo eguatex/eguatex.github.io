@@ -1,0 +1,84 @@
+% Prisma
+% Autor original: Alexandros Tsagkaropoulos, https://tikz.net/prism2/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[border=2pt]{standalone}
+
+% Desenho
+\usepackage{tikz}
+\tikzset{>=latex}
+\usetikzlibrary{angles, quotes, shapes, decorations.markings, calc}
+
+\tikzstyle{ray} = [postaction=decorate,decoration={markings,mark=at position .52 with \arrow{>}}, red, line width=1.5]
+
+\newcommand{\point}[4]{
+\draw[fill=#4] (#1) circle (2pt) node[#3] {#2};
+}
+
+\begin{document}
+	
+	\begin{tikzpicture}
+		% Eixos e grade
+%		\foreach \i in {-5,...,1,...,5}
+%		{
+%			\node at (\i,0) {\i};
+%			\node at (0,\i) {\i};
+%		}
+		
+		% Coordenadas
+		\coordinate (A) at (0,6);
+		\coordinate (B) at (-3,0);
+		\coordinate (C) at (3,0);
+		\coordinate (D) at (-2,6.5);
+		\coordinate (E) at (-2,2.05);
+		\coordinate (H) at (-4,0.5);
+		\coordinate (D') at (2,6.5);
+		\coordinate (E') at (2,2.05);
+		\coordinate (H') at (4,0.5);
+		\coordinate (F) at (-3.8,2.95);
+		\coordinate (F') at (3.8,2.95);
+		
+		% Ângulos
+		 \pic[draw=red, fill=red!20, line width=1, "$\varphi_1$", angle eccentricity=1.6] {angle = D--E--F};
+		 \pic[draw=red, fill=red!20, line width=1, "$\varphi_2$", angle eccentricity=1.6] {angle = F--E--H};
+		 \pic[draw=green, fill=green!20, line width=1, "$\theta$", angle eccentricity=1.8] {angle = H--E--B};
+		 \pic[draw=red, fill=red!20, line width=1, "$\varphi'_1$", angle eccentricity=1.6] {angle = F'--E'--D'};
+		 \pic[draw=red, fill=red!20, line width=1, "$\varphi'_2$", angle eccentricity=1.6] {angle = H'--E'--F'};
+		 \pic[draw=green, fill=green!20, line width=1, "$\theta'$", angle eccentricity=1.8] {angle = C--E'--H'};
+			
+		% Prisma
+		\path[draw=blue, fill=blue!15, line width = 1.5] (B) -- (A) -- (C) -- (B);
+		\pic[draw=blue, fill=blue!30, line width=1.5, angle eccentricity=1.5] {angle = B--A--C};
+		\draw[blue, line width = 1.5] (B) -- (A) -- (C) -- (B);
+		
+		% Linhas verticais
+		\draw[line width = 1, dashed, black!50] (E) -- (F);
+		\draw[line width = 1, dashed, black!50] (E') -- (F');
+		
+		% Raios
+		\draw[ray] (D) -- (E);
+		\draw[ray] (E) -- (H);
+		%
+		\draw[ray] (D') -- (E');
+		\draw[ray] (E') -- (H');
+		
+		% Pontos
+		%% Prismaa
+		\point{B}{$B$}{left}{blue}
+		\point{A}{$A$}{above}{blue}
+		\point{C}{$C$}{right}{blue}
+		%% Cinza
+		\point{F}{$F$}{left}{black!50}
+		\point{F'}{$F'$}{right}{black!50}
+		%% Raios à esquerda
+		\point{D}{$D$}{above}{red}
+		\point{E}{$E$}{right}{red}
+		\point{H}{$H$}{left}{red}
+		%% Raios à direita
+		\point{D'}{$D'$}{above}{red}
+		\point{E'}{$E'$}{left}{red}
+		\point{H'}{$H'$}{right}{red}
+	\end{tikzpicture}
+	
+\end{document}

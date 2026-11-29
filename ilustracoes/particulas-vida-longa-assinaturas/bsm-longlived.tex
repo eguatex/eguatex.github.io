@@ -1,0 +1,454 @@
+% Assinaturas de partículas de vida longa
+% Autor original: Izaak Neutelings (fevereiro de 2023), https://tikz.net/bsm_longlived/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Izaak Neutelings (February 2023)
+% Descrição: assinaturas de partículas de vida longa
+% Inspirado em J. Antonelli no ICHEP 2016
+%   https://indico.cern.ch/event/432527/contributions/1072042/attachments/1321320/1981614/Antonelli_ICHEP2016_CMSLLP.pdf
+%   https://twiki.cern.ch/twiki/bin/view/CMS/ExoticaLongLived (interno do CMS)
+% Fontes:
+%   Detector de silício do CMS: https://cms.cern/detector/identifying-tracks/silicon-strips
+%   LLPs: https://royalsocietypublishing.org/doi/10.1098/rsta.2019.0047
+%   LLPs: https://hrussell.web.cern.ch/hrussell/graphics.html
+%   LLPs: https://indico.cern.ch/event/607314/contributions/2542309/attachments/1447873/2231444/20170424_LLPs.pdf
+\documentclass[border=3pt,tikz]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+\usetikzlibrary{math} % para \tikzmath
+\usetikzlibrary{decorations.pathmorphing} % para snake, coil, zigzag
+\tikzset{>=latex} % ponta de seta padrão latex
+
+% CORES
+\colorlet{leptoncol}{green!70!black}
+\colorlet{quarkcol}{blue!85!cyan!80!black}
+\colorlet{photoncol}{yellow!80!orange!90!black}
+\colorlet{exocol}{red!80!black}
+\colorlet{anycol}{blue!80!cyan!60!red!95!black!90}
+
+% ESTILOS
+\tikzstyle{label}=[align=center,rounded corners=3pt] %fill=blue!60!cyan!80!black!15,
+\tikzstyle{legend}=[draw=black,thick,rounded corners=3pt] %,fill=blue!60!cyan!80!black!15
+\tikzstyle{entry}=[right=1pt,inner sep=4pt]
+\tikzstyle{particle}=[anycol,very thick,line cap=round]
+\tikzstyle{lepton}=[particle,leptoncol]
+\tikzstyle{quark}=[particle,quarkcol]
+\tikzstyle{track}=[quark,thick]
+\tikzstyle{photon}=[particle,photoncol,decorate,decoration={
+  snake,amplitude=.4mm,segment length=2.5mm,post length=1mm}]
+\tikzstyle{charged exo}=[particle,exocol]
+\tikzstyle{neutral exo}=[charged exo,dashed]
+
+% CONE DO JATO
+\newcommand\jetcone[6][quarkcol]{{
+  \pgfmathanglebetweenpoints{\pgfpointanchor{#2}{center}}{\pgfpointanchor{#3}{center}}
+  \pgfmathsetmacro\oang{#4/2} % semiabertura do cone
+  \edef\e{#5} % razão a/b ("excentricidade") do topo do cone
+  \def\tmpL{tmpL-#2-#3} % nome único da coordenada
+  \edef\vang{\pgfmathresult} % ângulo do vetor OV
+  \tikzmath{
+    coordinate \C;
+    \C = (#2)-(#3); % vetor OV
+    \x = veclen(\Cx,\Cy)*\e*sin(\oang)^2; % coordenada x de P
+    \y = tan(\oang)*(veclen(\Cx,\Cy)-\x); % coordenada y de P
+    \a = veclen(\Cx,\Cy)*sqrt(\e)*sin(\oang); % raio vertical
+    \b = veclen(\Cx,\Cy)*tan(\oang)*sqrt(1-\e*sin(\oang)^2); % raio horizontal
+    \angb = acos(sqrt(\e)*sin(\oang)); % ângulo de P na elipse
+  }
+  \coordinate (#2-v) at ($(#2)+(\vang:1pt)$); % desloca o vértice
+  \coordinate (\tmpL) at ($(#3)-(\vang:\x pt)+(\vang+90:\y pt)$); % tangência
+  \draw[thin,#1!50!black,fill=#1!80!black!50,line cap=round,rotate=\vang] % fundo do cone
+    (#2) -- (\tmpL) arc(180-\angb:180+\angb:{\a pt} and {\b pt}) -- (#2); %-- cycle;
+  \draw[thin,#1!50!black,rotate=\vang, % interior do cone
+        top color=#1!60!black!60,bottom color=#1!50!black!75,shading angle=\vang]
+    (#3) ellipse({\a pt} and {\b pt});
+  #6 % traços extras
+  \draw[thin,#1!50!black,rotate=\vang,fill opacity=0.80, % frente do cone
+        top color=#1!90!black!20,bottom color=#1!50!black!50,line cap=round,shading angle=\vang]
+    (#2) -- (\tmpL) arc(180-\angb:180+\angb:{\a pt} and {\b pt}) -- (#2); %-- cycle;
+}}
+
+% DETECTOR
+\def\scale{1.6} % escala dos diagramas
+\def\keepseg#1#2{% % devolve um booleano se o segmento do detector cai fora da máscara
+  (\mask==0 || (#2>\angmin-4 && #1<\angmax+4) || (#2>\angmin+356 && #1<\angmax+364))
+}
+\tikzset{
+  pics/detector/.style args={#1:#2}{
+    code={
+  
+  % MÁSCARA exceto o segmento
+  \pgfmathsetmacro\mask{#1!=#2}
+  \pgfmathsetmacro\angmin{#1>=0 ? #1 : 360+#1}
+  \pgfmathsetmacro\angmax{#2>=0 ? #2 : 360+#2}
+  \message{^^JDetector: 1=#1, 2=#2, angmin=\angmin, angmax=\angmax, mask=\mask}
+  \begin{scope}[pic actions]
+  
+  % RECORTE
+  \ifnum\mask=1 % recorta o segmento do detector
+    %\draw[thick,black] (0,0) -- (#1:2.3) arc(#1:#2:2.3) -- cycle;
+    %\clip (0,0) -- (\angmin:2.3) arc(\angmin:\angmax:2.3) -- cycle;
+    \clip (0,0) -- (#1:2.3) arc(#1:#2:2.3) -- cycle;
+  \fi
+  
+  % DETECTOR DE TRAÇOS DE PIXEL (PBIX)
+  \foreach \Rlay in {0.09,0.13,0.17,0.21}{
+    \message{^^JPixel tracker: Rlay=\Rlay}
+    \draw[line width=0.1] (0,0) circle(\Rlay);
+  }
+  
+  % DETECTOR DE TRAÇOS INTERNO DE SILÍCIO (TIB)
+  \def\h{0.12}
+  \def\w{0.010}
+  \def\d{0.028}
+  \foreach \Rlay/\Nlay in {0.40/30,0.55/38,0.70/46,0.85/52}{
+    \message{^^JInner tracker: Rlay=\Rlay, Nlay=\Nlay}
+    \foreach \i [
+      evaluate={\ang=\i*(360/\Nlay);\keep=\keepseg{\ang}{\ang};}
+    ] in {1,...,\Nlay}{
+      \ifnum\keep=1
+        \fill[rotate around={\ang+10:(\ang:\Rlay-\d)},rounded corners=0.05pt]
+          (\ang:\Rlay-\d)++(-\w/2,-\h/2) rectangle++(\w,\h);
+        \fill[rotate around={\ang+10:(\ang:\Rlay+\d)},rounded corners=0.05pt]
+          (\ang:\Rlay+\d)++(-\w/2,-\h/2) rectangle++(\w,\h);
+      \fi
+    }
+  }
+  
+  % DETECTOR DE TRAÇOS EXTERNO (TOB)
+  \def\h{0.18}
+  \def\w{0.011}
+  \def\d{0.021}
+  \foreach \Rlay/\Nlay in {1.00/21,1.12/24,1.24/27,1.36/30,1.48/33,1.64/37}{
+    \message{^^JOuter tracker: Rlay=\Rlay, Nlay=\Nlay}
+    \foreach \i [
+      evaluate={\anga=(\i-1)*360/\Nlay;\angb=(\i-0.5)*360/\Nlay;
+                \keep=\keepseg{\anga}{\angb};}
+    ] in {1,...,\Nlay}{
+      \ifnum\keep=1
+        \fill[rotate={\anga},rounded corners=0.05pt]
+          (0:\Rlay-\d-0.55*\w)++(-\w/2,-\h/2) rectangle++(\w,\h)
+          (0:\Rlay-\d+0.55*\w)++(-\w/2,-\h/2) rectangle++(\w,\h);
+        \fill[rotate={\angb},rounded corners=0.1pt]
+          (0:\Rlay+\d-0.55*\w)++(-\w/2,-\h/2) rectangle++(\w,\h)
+          (0:\Rlay+\d+0.55*\w)++(-\w/2,-\h/2) rectangle++(\w,\h);
+      \fi
+    }
+  }
+  
+  % ECAL
+  \def\Ntow{18}
+  \def\Rin{1.85} % raio interno
+  \def\Rout{2.24} % raio externo
+  \message{^^JECAL: Ntow=\Ntow}
+  \foreach \i [
+      evaluate={\anga=(\i-1.5)*360/\Ntow;\angb=(\i-0.5)*360/\Ntow;
+                \keep=\keepseg{\anga}{\angb};}
+    ] in {1,...,\Ntow}{
+      \ifnum\keep=1
+        \draw (\anga:\Rin) -- (\anga:\Rout) --
+              (\angb:\Rout) -- (\angb:\Rin) -- cycle;
+      \fi
+  }
+  
+  %% HCAL
+  %\def\Rin{2.28} % raio interno
+  %\def\Rout{3.8} % raio externo
+  %\message{^^JHCAL: Ntow=\Ntow}
+  %\foreach \i [
+  %    evaluate={\anga=(\i-1.5)*360/\Ntow;\angb=(\i-0.5)*360/\Ntow;}
+  %  ] in {1,...,\Ntow}{
+  %  \draw
+  %    (\anga:\Rin) -- (\anga:\Rout) --
+  %    (\angb:\Rout) -- (\angb:\Rin) -- cycle;
+  %}
+  
+  \end{scope}
+  \ifnum\mask=1
+    \draw[black!30] (\angmax:2.5) -- (0,0) -- (\angmin:2.5);
+  \fi
+    
+    }
+  },
+  pics/detector/.default={0:0}
+}
+
+\begin{document}
+
+
+% ASSINATURAS DE LLP no detector CMS
+\begin{tikzpicture}[scale=\scale]
+  %\def\R{2} % raio externo do detector de traços
+  %\def\dang{4} % granularidade angular dos depósitos no calorímetro, CMS: 0.0175*180/pi = 1
+  %% GRADE DE AJUDA
+  %\draw[black!20,opacity=0.2,very thin]
+  %  \foreach \r in {0.2,0.4,...,4.4}{(0,0) circle(\r)}
+  %  \foreach \a in {0,10,...,350}{(0,0) -- (\a:4.4)};
+  %\draw[black!40,opacity=0.2,thin]
+  %  \foreach \r in {1,...,4}{(0,0) circle(\r)}
+  %  \foreach \a in {0,30,...,330}{(0,0) -- (\a:4.4)};
+  
+  % DETECTOR
+  \pic[black!15,scale=\scale] {detector};
+  
+  % LÉPTON DESLOCADO
+  \message{^^JParticles}
+  \draw[charged exo] (0,0) -- (22:0.90) coordinate (V);
+  \draw[->,lepton] (V) to[bend left=16] (7:2.3);
+  \draw[->,particle] (V) -- (38:2.3);
+  
+  % DILÉPTON DESLOCADO
+  \draw[neutral exo] (0,0) -- (67:0.90) coordinate (V);
+  \draw[->,lepton] (V) to[bend left=16] (53:2.2);
+  \draw[->,lepton] (V) to[bend right=16] (79:2.2);
+  
+  % HSCP
+  \draw[->,charged exo] (0,0) to[bend right=18] (120:2.4);
+  
+  % TRAÇO QUE DESAPARECE
+  \draw[charged exo] (0,0) to[bend right=17] (158:1.1) coordinate (V);
+  \draw[->,neutral exo] (V) -- (167:2.45);
+  \draw[particle] (V) arc(80:300:0.11);
+  
+  % JATO DESLOCADO
+  \draw[neutral exo] (0,0) -- (-160:0.90) coordinate (V);
+  %\draw[->,quark] (V) to[bend left=16] (-172:2.45);
+  %\draw[->,quark] (V) to[bend right=16] (-148:2.45);
+  \coordinate (J1) at (-168:2.34); % vetor do jato 1
+  \coordinate (J2) at (-146:2.34); % vetor do jato 2
+  \jetcone[quarkcol]{V}{J1}{23}{0.12}{ % jato 1
+    \draw[->,track] (V-v) to[bend left=12] (-175:2.62);
+    \draw[->,track] (V-v) to[bend right=11] (-163:2.60);
+    \draw[->,track,dashed] (V-v) -- (-169:2.63);
+  }
+  \jetcone[quarkcol]{V}{J2}{23}{0.12}{ % jato 2
+    \draw[->,track] (V-v) to[bend right=12] (-140:2.60);
+    \draw[->,track] (V-v) to[bend left=10] (-146:2.58);
+    \draw[->,track] (V-v) to[bend left=12] (-151:2.62);
+  }
+  
+  % VÉRTICE DESLOCADO
+  \draw[neutral exo] (0,0) -- (-115:0.90) coordinate (V);
+  \draw[->,particle] (V) to[bend left=18] (-130:2.4);
+  \draw[->,particle] (V) to[bend right=18] (-120:2.3);
+  \draw[->,particle] (V) to[bend right=14] (-106:2.25);
+  \draw[->,particle] (V) to[bend left=15] (-95:2.3);
+  
+  % CONVERSÃO DESLOCADA
+  \draw[->,neutral exo]
+    (0,0) -- (-68:0.88) coordinate (V) -- (-82:2.45);
+  \draw[photon] (V) -- (-60:1.59) coordinate (P);
+  \draw[->,lepton] (P) to[bend right=10] (-52:2.27);
+  \draw[->,lepton] (P) to[bend left=10] (-62:2.33);
+  
+  % FÓTON DESLOCADO
+  \draw[->,neutral exo]
+    (0,0) -- (-27:0.90) coordinate (V) -- (-38:2.3);
+  \draw[->,photon] (V) -- (-7:2.22);
+  
+  % LEGENDA DA CARGA
+  \def\lw{0.28} % comprimento da legenda
+  \def\lh{0.24} % espaçamento entre as linhas da legenda
+  \begin{scope}[shift={(-3.1,2.7)},every node/.style={scale=0.87,thick}]
+    \draw[particle,black]
+      (0,0) -- (\lw,0) node[entry] (A) {carregada}; %partícula
+    \draw[particle,densely dashed,black]
+      (0,-\lh) -- (\lw,-\lh) node[yshift=1pt,entry] (B) {neutra}; %partícula
+    \draw[legend] (B.south west)++(-1.38*\lw,0) rectangle (A.north east);
+  \end{scope}
+  
+  % LEGENDA DAS CORES
+  \begin{scope}[shift={(2.2,2.7)},every node/.style={scale=0.87}]
+    \coordinate (JA) at (0,-2*\lh);
+    \coordinate (JB) at (\lw,-2*\lh);
+    \draw[charged exo] (0,0) -- (\lw,0) node[entry] (A) {BSM};
+    \draw[lepton] (0,-\lh) -- (\lw,-\lh) node[entry] {lépton};
+    %\draw[quark] (0,-2*\lh) -- (\lw,-2*\lh) node[entry] {quark};
+    \jetcone[quarkcol]{JA}{JB}{23}{0.15}{}
+    \node[entry,quarkcol] at (JB) {jato de quark};
+    \draw[photon,decoration={segment length=1.6mm,post length=0mm}]
+      (0,-3*\lh) -- (\lw,-3*\lh) node[right=1pt] {fóton};
+    \draw[particle] (0,-4*\lh) -- (\lw,-4*\lh) node[entry] (B) {qualquer};
+    \draw[legend] (A.north west)++(-1.38*\lw,0) rectangle (B.south east);
+  \end{scope}
+  
+  % RÓTULOS
+  \def\Nlab{8}
+  \def\Rlab{2.3}
+  \draw[black!30] \foreach \a in {0,45,...,360}{(0,0) -- (\a:2.5)};
+  %\node[align=center] at (112.5:\Rlab) {HSCP};
+  %\node[align=center] at (67.5:\Rlab) {displaced\\dilepton};
+  \foreach \lab [%
+    count=\i,evaluate={\ang=(\i-0.5)*360/8;}
+  ] in {%
+    lépton\\deslocado,dilépton\\deslocado,HSCP\\[-5pt],
+    traço que\\desaparece,dijato\hspace*{7pt}\\deslocado,vértice\\deslocado,
+    conversão\\deslocada,fóton\\deslocado%
+  }{
+    \node[label,anchor={\ang+180}] %,font=\bf]
+      at (\ang:\Rlab) {\lab};
+  }
+  
+\end{tikzpicture}
+
+
+%% ASSINATURA DE LLP: LÉPTON DESLOCADO
+%\begin{tikzpicture}[scale=\scale,rotate=180]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[charged exo] (0,0) -- (22:0.90) coordinate (V);
+%  \draw[->,lepton] (V) to[bend left=16] (7:2.3);
+%  \draw[->,particle] (V) -- (38:2.3);
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: DILÉPTON DESLOCADO
+%\begin{tikzpicture}[scale=\scale,rotate=135]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[neutral exo] (0,0) -- (67:0.90) coordinate (V);
+%  \draw[->,lepton] (V) to[bend left=16] (53:2.2);
+%  \draw[->,lepton] (V) to[bend right=16] (79:2.2);
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: HSCP
+%\begin{tikzpicture}[scale=\scale,rotate=90]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[->,charged exo] (0,0) to[bend right=18] (120:2.4);
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: TRAÇO QUE DESAPARECE
+%\begin{tikzpicture}[scale=\scale,rotate=45]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[charged exo] (0,0) to[bend right=17] (158:1.1) coordinate (V);
+%  \draw[->,neutral exo] (V) -- (167:2.45);
+%  \draw[lepton] (V) arc(80:300:0.11);
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: JATOS DESLOCADOS
+%\begin{tikzpicture}[scale=\scale,rotate=0]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[neutral exo] (0,0) -- (-160:0.90) coordinate (V);
+%  %\draw[->,quark] (V) to[bend left=16] (-172:2.45);
+%  %\draw[->,quark] (V) to[bend right=16] (-148:2.45);
+%  \coordinate (J1) at (-168:2.34); % vetor do jato 1
+%  \coordinate (J2) at (-146:2.34); % vetor do jato 2
+%  \jetcone[quarkcol]{V}{J1}{23}{0.12}{ % jato 1
+%    \draw[->,track] (V-v) to[bend left=12] (-175:2.62);
+%    \draw[->,track] (V-v) to[bend right=11] (-163:2.60);
+%    \draw[->,track,dashed] (V-v) -- (-169:2.63);
+%  }
+%  \jetcone[quarkcol]{V}{J2}{23}{0.12}{ % jato 2
+%    \draw[->,track] (V-v) to[bend right=12] (-140:2.60);
+%    \draw[->,track] (V-v) to[bend left=10] (-146:2.58);
+%    \draw[->,track] (V-v) to[bend left=12] (-151:2.62);
+%  }
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: VÉRTICE DESLOCADO
+%\begin{tikzpicture}[scale=\scale,rotate=-45]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[neutral exo] (0,0) -- (-115:0.90) coordinate (V);
+%  \draw[->,particle] (V) to[bend left=18] (-130:2.4);
+%  \draw[->,particle] (V) to[bend right=18] (-120:2.3);
+%  \draw[->,particle] (V) to[bend right=14] (-106:2.25);
+%  \draw[->,particle] (V) to[bend left=15] (-95:2.3);
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: CONVERSÃO DESLOCADA
+%\begin{tikzpicture}[scale=\scale,rotate=-90]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[->,neutral exo]
+%    (0,0) -- (-68:0.88) coordinate (V) -- (-82:2.45);
+%  \draw[photon] (V) -- (-60:1.59) coordinate (P);
+%  \draw[->,lepton] (P) to[bend right=10] (-52:2.27);
+%  \draw[->,lepton] (P) to[bend left=10] (-62:2.33);
+%\end{tikzpicture}
+%
+%
+%% ASSINATURA DE LLP: FÓTON DESLOCADO
+%\begin{tikzpicture}[scale=\scale,rotate=-135]
+%  \draw pic[black!15,scale=\scale] {detector={180:225}};
+%  \draw[->,neutral exo]
+%    (0,0) -- (-27:0.90) coordinate (V) -- (-38:2.3);
+%  \draw[->,photon] (V) -- (-7:2.22);
+%\end{tikzpicture}
+%
+%
+%% LAÇO FOR: diagramas de HNL com um quarto e com o detector de traços inteiro
+%\foreach \dang [evaluate={\lang=(\dang>200?-102:-23);}] in {270,180}{
+%
+%% ASSINATURA DE LLP: DILÉPTON DESLOCADO + LÉPTON IMEDIATO
+%% Por exemplo, um lépton neutro pesado (HNL)
+%\begin{tikzpicture}[scale=\scale,rotate=0]
+%  \def\angN{-164} % ângulo do HNL
+%  \draw pic[black!15,scale=\scale] {detector={180:\dang}};
+%  \coordinate (PV) at (0,0); % vértice primário
+%  \draw[neutral exo] (PV) -- (\angN:0.90) coordinate (V)
+%    node[pos=0.7,above=0pt] {N};
+%  \coordinate (L1) at (\lang:2.50); % lépton imediato
+%  \coordinate (L2) at (\angN+20:2.42); % lépton deslocado 1
+%  \coordinate (L3) at (\angN-9:2.42); % lépton deslocado 2
+%  \coordinate (N) at (\angN+4:2.42); % neutrino deslocado
+%  \draw[->,lepton] (PV) to[bend right=11] (L1) % lépton imediato
+%    node[anchor=172+\lang,inner sep=1pt] {$\ell_1$};
+%  \draw[->,lepton] (V) to[bend right=16] (L2) % lépton deslocado 1
+%    node[anchor=40,inner sep=1pt] {$\ell_2$};
+%  \draw[->,lepton] (V) to[bend left=16] (L3) % lépton deslocado 2
+%    node[anchor=20,inner sep=1pt] {$\ell_3$};
+%  \draw[->,lepton,dashed] (V) -- (N) % neutrino deslocado
+%    node[anchor=40,inner sep=1pt] {$\nu$};
+%\end{tikzpicture}
+%
+%% ASSINATURA DE LLP: JATO DESLOCADO + LÉPTON IMEDIATO
+%% Por exemplo, um lépton neutro pesado (HNL)
+%\begin{tikzpicture}[scale=\scale,rotate=0]
+%  \def\angN{-162} % ângulo do HNL
+%  \draw pic[black!15,scale=\scale] {detector={180:\dang}};
+%  \coordinate (PV) at (0,0); % vértice primário
+%  \draw[neutral exo] (PV) -- (\angN:0.90) coordinate (V)
+%    node[pos=0.7,above=0pt] {N};
+%  \coordinate (J) at (\angN-2:2.34); % vetor do jato deslocado
+%  \coordinate (L1) at (\lang:2.50); % lépton imediato
+%  \coordinate (L2) at (\angN+19:2.42); % lépton deslocado
+%  \draw[->,lepton] (PV) to[bend right=11] (L1) % lépton imediato
+%    node[anchor=172+\lang,inner sep=1pt] {$\ell_1$};
+%  \draw[->,lepton] (V) to[bend left=16] (L2) % lépton deslocado
+%    node[anchor=40,inner sep=1pt] {$\ell_2$};
+%  \jetcone[quarkcol]{V}{J}{23}{0.12}{ % jato deslocado
+%    \draw[->,track] (V-v) to[bend left=12] (\angN-9:2.62);
+%    \draw[->,track] (V-v) to[bend right=11] (\angN+4:2.60);
+%    \draw[->,track,dashed] (V-v) -- (\angN-3:2.63);
+%  }
+%\end{tikzpicture}
+%
+%% ASSINATURA DE LLP: JATO DESLOCADO + LÉPTON IMEDIATO (com boost)
+%% Por exemplo, um lépton neutro pesado (HNL), com boost, N -> lqq'
+%\begin{tikzpicture}[scale=\scale,rotate=0]
+%  \def\angN{-162} % ângulo do HNL
+%  \draw pic[black!15,scale=\scale] {detector={180:\dang}};
+%  \coordinate (PV) at (0,0); % vértice primário
+%  \draw[neutral exo] (PV) -- (\angN:0.90) coordinate (V)
+%    node[pos=0.7,above=0pt] {N};
+%  \coordinate (J) at (\angN-2:2.34); % vetor do jato deslocado
+%  \coordinate (L1) at (\lang:2.50); % lépton imediato
+%  \coordinate (L2) at (\angN+5:2.69); % lépton deslocado
+%  \draw[->,lepton] (PV) to[bend right=13] (L1) % lépton imediato
+%    node[anchor=172+\lang,inner sep=1pt] {$\ell_1$};
+%  \jetcone[quarkcol]{V}{J}{23}{0.12}{ % jato deslocado
+%    \draw[->,track] (V-v) to[bend left=12] (\angN-9:2.62);
+%    \draw[->,track] (V-v) to[bend right=11] (\angN+1:2.60);
+%    \draw[->,track,dashed] (V-v) -- (\angN-3:2.63);
+%    \draw[->,lepton] (V-v) to[bend right=14] (L2) % lépton deslocado
+%      node[anchor=40,inner sep=0pt] {$\ell_2$};
+%  }
+%\end{tikzpicture}
+%
+%} % fim do \foreach
+
+
+\end{document}

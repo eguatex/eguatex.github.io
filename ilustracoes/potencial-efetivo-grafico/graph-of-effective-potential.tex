@@ -1,0 +1,48 @@
+% Gráfico do potencial efetivo
+% Autor original: Alexandros Tsagkaropoulos, https://tikz.net/graph-of-effective-potential/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[border=2pt]{standalone}
+
+% Desenho
+\usepackage{tikz}
+
+% Notação
+\usepackage{amsmath}
+
+\begin{document}
+	
+	\begin{tikzpicture}[line cap=round]
+%		%Grade
+%		\draw[thin, dotted] (0,0) grid (8,8);
+%		\foreach \i in {1,...,8}
+%		{
+%			\node at (\i,-2ex) {\i};	
+%		}
+%		\foreach \i in {1,...,8}
+%		{
+%			\node at (-2ex,\i) {\i};	
+%		}
+%		\node at (-2ex,-2ex) {0};
+		
+		% Eixos
+		\draw[thick, -latex] (-2ex,0) -- (8,0) node[below] {$r$};
+		\draw[thick, -latex] (0,-2.5) -- (0,5) node[left] {$V_\text{eff}$};	
+		
+		% Gráfico da função
+		\draw[domain=0.177:7.5, samples=400, variable=\r, very thick] plot ({\r},{0.3/(\r*\r)-0.9/\r});
+		\draw[domain=0.6:7.5, samples=300, variable=\r, thick, dashed, red] plot ({\r},{1/(\r*\r)});
+		\draw[domain=0.46:7.5, samples=300, variable=\r, thick, dashed, blue] plot ({\r},{-1/(\r)});
+		
+		% Tracejado
+		\draw[dashed] (2/3,0) -- +(0,-0.65) node[pos=0, above] {$r_o$};
+		\draw[dashed] (2/3,-0.68) -- (0,-0.68);		
+		
+		% Nós
+		\node at (0.6,3.5) {$V_\text{eff}$};
+		\node[red] at (1.3,1.5) {$1/r^2$};
+		\node[blue] at (1.4,-1.5) {$-1/r$};
+	\end{tikzpicture}
+	
+\end{document}

@@ -1,0 +1,34 @@
+% Partículas carregadas
+% Autor original: Izaak Neutelings, https://tikz.net/charged_particles/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[border=3pt,tikz]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, thick]
+  
+  % Volume
+  \fill[bottom color=red!40,top color=blue!50!cyan!30,middle color=blue!50!cyan!20]
+    (0,0) rectangle (6,3);
+  
+  % Superfície plana
+  \draw (0,0) -- (6,0);
+  \draw[densely dashed] (0,0.2) -- (6,0.2); % indicando a superfície
+  
+  % Seta do calor
+  \draw[->, red] (3,-1) -- (3,-0.2) node[midway, right] {Calor};
+  
+  % Setas de convecção
+  \draw[->, red] (1,0.5) to[out=0,in=-60] (2.75,2.5);
+  \draw[->, red] (5,0.5) to[out=180,in=-120] (3.25,2.5);
+  \draw[->, blue] (2,3) to[out=180,in=-240] (0,1);
+  \draw[->, blue] (4,3) to[out=0,in=-300] (6,1);
+  
+  % Rótulos
+  \node at (3,-1.2) {\tiny Fonte de calor};
+  \node at (1.5,1.7) {\tiny Corrente de convecção};
+  %\node at (4.5,1.7) {Convection};
+  
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,35 @@
+% Custo e precisão em simulações de mecânica quântica
+% Autor original: Janosh Riebesell, https://tikz.net/qm-cost-vs-acc/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Compromisso entre custo e precisão para diferentes aproximações da mecânica quântica. $N$ é o tamanho do sistema, em geral o número de elétrons.
+% Fonte: Frank Noe
+% https://chemistryworld.com/news/quantum-chemistry-simulations-offers-beguiling-possibility-of-solving-chemistry/4011541.article
+
+\documentclass[tikz]{standalone}
+
+\def\range{9}
+\def\xyRatio{2/3}
+\def\circSize{1mm}
+
+\begin{document}
+\begin{tikzpicture}[->, very thick, align=center, scale=1.25]
+
+  \draw (0,-0.5) -- (0,\range*\xyRatio) node[below right] {precisão};
+  \draw (-0.5,0) -- (\range,0) node[above] {complexidade\\computacional};
+  \foreach \n in {1,...,8}
+  \node[below] at (\n,0) {$N^\n$};
+
+  \draw[dashed, gray, shorten <=5] (0,0) -- (\range,\range*\xyRatio);
+
+  \foreach \n/\name/\abbr in {2/semiempírico/SE, 4/Hartree-Fock/HF, 5/Moller-Plesset de 2ª ordem (MP2)/MP2, 6/Interação de configurações (CISD)/CISD, 7/Coupled Cluster (CCSD(T))/CCSD(T)}
+  \fill[blue!60!black] (\n,\xyRatio*\n) circle (\circSize) node[right=1ex, black] (\abbr) {\name};
+
+  \draw[red, thick] (HF) -- (SE);
+
+  \fill[blue!60!black] (3,5*\xyRatio) circle (\circSize) node[left=1ex, black] {DFT};
+  \fill[blue!60!black] (4.5,6.5*\xyRatio) circle (\circSize) node[left=1ex, black] {Deep QMC};
+
+\end{tikzpicture}
+\end{document}

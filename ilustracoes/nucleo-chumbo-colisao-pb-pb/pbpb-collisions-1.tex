@@ -1,0 +1,187 @@
+% Núcleo de chumbo
+% Autor original: Izaak Neutelings (março de 2024), https://tikz.net/pbpb_collisions/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Izaak Neutelings (March 2024)
+% Descrição: colisões chumbo-chumbo
+\documentclass[border=3pt,tikz]{standalone}
+\usepackage{amsmath}
+\usepackage{listofitems} % para criar vetores com \readlist
+\usepackage{ifthen} % para \whiledo
+%\usetikzlibrary{arrows.meta} % para o tamanho da seta
+
+% CORES
+\colorlet{myred}{red!75!black}
+\colorlet{myblue}{blue!70!black}
+
+% ESTILOS
+\tikzset{
+  >=latex, % ponta de seta do LaTeX
+  ball/.style={ultra thin,draw=black,fill=\getcol{#1},
+               circle,inner sep=1pt,minimum size=15pt,scale=0.8},
+  ball/.default=1,
+}
+\def\getcol#1{\ifodd#1 blue!20 \else red!20 \fi}
+\def\drawgrid#1{
+  \pgfmathsetmacro\xmax{ceil(#1)+0.6}
+  \pgfmathsetmacro\xmin{0.3-\xmax}
+  \draw[black!20] (\xmin,\xmin) grid (\xmax,\xmax);
+  \draw[thick,->] (\xmin,0) -- (\xmax,0);
+  \draw[thick,->] (0,\xmin) -- (0,\xmax);
+  \draw[black!20] (0,0) circle(#1);
+}
+
+\begin{document}
+
+
+% NÚCLEO - raio e ângulo aleatórios
+\def\R{2.0}
+\def\Nlay{5} % número de anéis/camadas
+\def\N{100}
+\begin{tikzpicture}
+  \drawgrid{\R}
+  
+  % NÚCLEO
+  \foreach \i [evaluate={
+    \r=\R*sqrt((rand+1)/2); % raio da bola
+    \a=180*rand % ângulo da bola
+  }] in {1,...,\N}{
+    \node[ball=\i] at (\a:\r) {\i};
+  }
+  
+\end{tikzpicture}
+
+
+% NÚCLEO - anéis uniformes
+\begin{tikzpicture}
+  \message{^^JNucleus with uniform rings}
+  \drawgrid{\R}
+  
+  % NÚCLEO
+  \foreach \lay [evaluate={
+    \r=\R*\lay/\Nlay; % raio do anel
+    \Nring=int(round(2*\lay*\N/(\Nlay*(\Nlay+1)))) % número de bolas por anel
+  }] in {\Nlay,...,1}{
+    \message{^^J N=\N, Nlay=\Nlay, Nring=\Nring, r=\r}
+    \foreach \i [evaluate={
+      \a=360*(\i/\Nring); % ângulo da bola
+    }] in {1,...,\Nring}{
+      \node[ball=\i] at (\a:\r) {\i};
+    }
+  }
+  
+\end{tikzpicture}
+
+
+% NÚCLEO - anéis uniformes + deslocamento aleatório
+\begin{tikzpicture}
+  \message{^^JNucleus with uniform rings + random offset}
+  %\def\R{1.8}
+  \drawgrid{\R}
+  
+  % NÚCLEO
+  \foreach \lay [evaluate={
+    \r=\R*(\lay-0.1)/\Nlay; % raio do anel
+    \aR=3*rand; % deslocamento angular
+    \Nring=int(round(2*\lay*\N/(\Nlay*(\Nlay+1)))) % número de bolas por anel
+  }] in {\Nlay,...,1}{
+    \message{^^J N=\N, Nlay=\Nlay, Nring=\Nring, r=\r}
+    \foreach \i [evaluate={
+      \aB=\aR+360*(\i/\Nring)+2*rand/\Nring; % ângulo da bola mais deslocamento aleatório
+      \rB=\r+0.04*rand % raio da bola mais deslocamento radial aleatório
+    }] in {1,...,\Nring}{
+      \node[ball=\i] at (\aB:\rB) {\i};
+      %\fill[red] ({\aR+360*(\i/\Nring)}:\r) circle(0.5pt);
+    }
+  }
+  
+\end{tikzpicture}
+
+
+% NÚCLEO - bolas embaralhadas
+\def\shufflelist#1{
+  %\message{^^JShuffle list}
+  \pgfmathsetmacro\tmplist{random(1,#1)} % primeiro item aleatório
+  \readlist*\shuffledlist\tmplist % converte em vetor
+  \newboolean{unique}
+  \whiledo{\shuffledlistlen<#1}{ % tenta até a lista ter comprimento \N=#1
+    \pgfmathsetmacro\rx{random(1,#1)} % gera um novo item aleatório
+    \setboolean{unique}{true}
+    \foreachitem \x \in \shuffledlist{ % percorre os elementos anteriores
+      \ifnum \x=\rx % verifica se o número novo está na lista
+        \setboolean{unique}{false} % já está na lista
+        \breakforeach
+      \fi
+    }
+    \ifthenelse{\boolean{unique}}{ % achou um item único!
+      \xdef\tmplist{\tmplist,\rx} % acrescenta o novo item único
+      \readlist*\shuffledlist\tmplist % converte em vetor
+    }{}
+  }
+}
+\begin{tikzpicture}[xscale=1]
+  \message{^^JNucleus with shuffling balls}
+  %\def\R{1.8}
+  \drawgrid{\R}
+  \pgfmathsetseed{1234567890}
+  
+  % NÚCLEO
+  \foreach \lay [evaluate={
+    \r=\R*(\lay-0.1)/\Nlay; % raio do anel
+    \aR=3*rand; % deslocamento angular
+    \Nring=int(round(2*\lay*\N/(\Nlay*(\Nlay+1)))) % número de bolas por anel
+  }] in {\Nlay,...,1}{
+    \message{^^J N=\N, Nlay=\Nlay, Nring=\Nring, r=\r}
+    \shufflelist{\Nring} % obtém a lista embaralhada da sequência 1,...,\Nring
+    \foreach \i [evaluate={
+      \is=int(\shuffledlist[\i]); % índice embaralhado
+      \aB=\aR+360*(\is/\Nring)+2*rand/\Nring; % ângulo da bola mais deslocamento aleatório
+      \rB=\r+0.04*rand % raio da bola mais deslocamento radial aleatório
+    }] in {1,...,\Nring}{
+      \message{^^J is=\is, i=\i, a=\aB}
+      \node[ball=\i] at (\aB:\rB) {\i};
+      %\fill[red] ({\aR+360*(\i/\Nring)}:\r) circle(0.5pt);
+    }
+  }
+  \node[ball=\i] at (0,0) {0}; % cobre o buraco
+  
+\end{tikzpicture}
+
+
+% NÚCLEO - efeito 3D
+\begin{tikzpicture}[xscale=1]
+  \message{^^JNucleus with 3D effect}
+  %\def\R{1.8}
+  \drawgrid{\R}
+  \pgfmathsetseed{1234567890}
+  
+  % NÚCLEO
+  \pgfmathsetmacro\C{min(1/(4*\R),0.11)} % aproxima as bolas da borda para criar o efeito de esfera 3D
+  \pgfmathsetmacro\D{1-4*\C*\R} % discriminante
+  \message{^^J R=\R, C=\C, D=1-4cR=\D (must be >0)}
+  \pgfmathsetmacro\Rs{2*\R/(1+sqrt(\D)} % raio total escalado
+  \foreach \lay [evaluate={
+    \r=\Rs*(\lay-0.1)/\Nlay; % raio do anel
+    \rC=\r-\C*\r*\r; % reduz os raios externos para criar o efeito 3D
+    \aR=3*rand; % deslocamento angular
+    \Nring=int(round(2*\rC*\N/(\Rs*(\Nlay+1)*(1-\C*\Rs*(2*\Nlay+1)/(3*\Nlay))))) % número de bolas neste anel
+  }] in {\Nlay,...,1}{
+    \message{^^J N=\N, Nlay=\Nlay, Nring=\Nring, r=\r}
+    \shufflelist{\Nring} % obtém a lista embaralhada da sequência 1,...,\Nring
+    \foreach \i [evaluate={
+      \is=int(\shuffledlist[\i]); % índice embaralhado
+      \aB=\aR+360*(\is/\Nring)+2*rand/\Nring; % ângulo da bola mais deslocamento aleatório
+      \rB=\rC+0.05*rand % raio da bola mais deslocamento radial aleatório
+    }] in {1,...,\Nring}{
+      \message{^^J is=\is, i=\i, a=\aB}
+      \node[ball=\i] at (\aB:\rB) {\i};
+      %\fill[red] ({\aR+360*(\i/\Nring)}:\r) circle(0.5pt);
+    }
+  }
+  \node[ball=\i] at (0,0) {0}; % cobre o buraco
+  
+\end{tikzpicture}
+
+
+\end{document}

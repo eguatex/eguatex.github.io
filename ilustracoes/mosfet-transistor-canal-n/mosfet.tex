@@ -1,0 +1,30 @@
+% MOSFET
+% Autor original: Janosh Riebesell, https://tikz.net/mosfet/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% O transistor de efeito de campo metal-óxido-semicondutor, ou MOSFET, é o dispositivo mais fabricado da história, com cerca de 10^23 MOSFETs produzidos desde 1960. Como bloco básico de quase toda a eletrônica moderna, revolucionou a economia mundial e nos levou à era da informação.
+
+\documentclass[tikz, border=5pt]{standalone}
+
+\usetikzlibrary{patterns}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\sffamily]
+  \node[above=1ex] at (current bounding box.north) {\large MOSFET de canal $n$};
+
+  \draw[fill = teal] (0,0) rectangle (11,-0.25) node[below=1ex, midway] {placa de circuito};
+  \draw[fill=orange!50] (0,0) rectangle (11,2) node [below,midway] {semicondutor dopado tipo $p$};
+
+  \draw[pattern=bricks, pattern color=red] (4-0.2,2) rectangle (7+0.2,3) node[midway, fill=white, inner sep=2pt, draw, ultra thin, rounded corners=1] {dielétrico};
+
+  \draw[fill=blue!10] (4,3) rectangle (7,3.5) node[above=6pt, midway] {porta};
+  \draw[fill=blue!10] (1.25,2) rectangle (3,2.5) node[above=6pt, midway] {fonte};
+  \draw[fill=blue!10] (8,2) rectangle (9.75,2.5) node[above=6pt, midway] {dreno};
+
+  \foreach \x in {1,7} {
+    \filldraw[fill=green!35] (\x,1) rectangle +(3,1) node[midway, align=center] {semicondutor\\dopado tipo $n$};
+  }
+\end{tikzpicture}
+\end{document}

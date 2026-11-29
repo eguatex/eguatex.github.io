@@ -1,0 +1,64 @@
+% Espectroscópio
+% Autor original: Alexandros Tsagkaropoulos, https://tikz.net/spectroscope/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[border=2pt]{standalone}
+
+% Desenho
+\usepackage{tikz}
+
+% Biblioteca TikZ
+\usetikzlibrary{angles, quotes, decorations.markings}
+
+%Estilos
+
+%%Seta no meio
+\tikzset{midarrow1/.style = {postaction=decorate, decoration={markings,mark=at position .8 with \arrow{stealth}}}}
+\tikzset{midarrow2/.style = {postaction=decorate, decoration={markings,mark=at position .4 with \arrow{stealth}}}}
+\tikzset{midarrow/.style={midarrow1, midarrow2}}
+
+
+% Definição de cores
+\definecolor{lust}{rgb}{0.9, 0.13, 0.13}
+\definecolor{richelectricblue}{rgb}{0.03, 0.57, 0.82}
+
+\begin{document}
+	
+	\begin{tikzpicture}
+		% Grade
+%		\draw[help lines] (-2,0) grid (10,10);
+		
+		% Barreira
+		\draw[line width = 2, color = richelectricblue] (4,7.5) -- ++(0,1);
+		
+		% Raios
+		\draw[color = lust, line width = 0.7, midarrow1] (-1,8) -- (4,8);
+		\draw[color = lust, line width = 0.7, midarrow2] (4,8) -- +(3,-5) coordinate (C);
+		
+		% Guia e lente
+		%% Em cima
+		\path[fill = richelectricblue!40] (2,8.25) ..controls +(0.1,0) and +(0.1,0).. ++(0,-0.5) ;
+		\draw[line width = 0.5] (0, 8.1) -- (0,8.25) -- ++(2,0) ..controls +(0.1,0) and +(0.1,0).. ++(0,-0.5) -- ++(-2,0) -- +(0, 0.15);
+		%% Embaixo
+		\path[fill = richelectricblue!40, rotate = 121] (0.96,-7.3) ..controls +(0.1,0) and +(0.1,0).. ++(0,-0.5) ;
+		\draw[line width = 0.5, rotate = 121] (-1.04,-7.3) -- ++(2,0) ..controls +(0.1,0) and +(0.1,0).. ++(0,-0.5) -- ++(-2,0) -- +(0,0.508);
+		
+		% Fonte		
+		\draw [fill = lust, draw = lust] (-1,8) circle [radius=0.1];
+		
+		% Tracejado
+		\draw[dashed, line width = 0.5] (4,8)coordinate(A) -- ++(3,0)coordinate(B);
+		
+		% Ângulo
+		\pic[draw , "\small$\theta$", line width = 0.5, angle radius=0.5cm, angle eccentricity = 1.5] {angle=C--A--B};
+		
+		% Nós
+		\node[above] at (-1,8.2) {\scriptsize Fonte};
+		\node[above] at (1,8.5) {\scriptsize Guia};
+		\node[rotate=-60] at (7,4.3) {\scriptsize Dioptro};
+		\node at (4,9) {\scriptsize Barreira};
+		\node[rotate=32] at (7.15,2.7) {\scriptsize Observador}; 
+	\end{tikzpicture}
+	
+\end{document}

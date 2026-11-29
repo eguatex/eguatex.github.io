@@ -1,0 +1,74 @@
+% Classificação dos materiais compósitos
+% Autor original: Eya Tellili, https://tikz.net/classification/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}[
+    every node/.style = {draw, rectangle, rounded corners, align=center,
+    minimum width = 1cm, minimum height = 0.4cm,
+    font = \fontsize{6}{6}\selectfont, draw = black, fill = white}
+  ]    
+  % Raiz
+  \node (root)  {Materiais compósitos};
+  % Nível 1
+  \node (phaseContinue) at ([yshift = -1.2cm, xshift = -2.7cm] root)
+    {Fase contínua \\ (matriz)};
+  \node (phaseRenforcement) at ([yshift = -1.2cm, xshift = 2.7cm] root)
+    {Fase de reforço \\ (fibras, cargas)};
+  % Linhas horizontais e verticais
+  \draw[thick] (root.south) -- ++(0,-0.4cm) -| (phaseContinue.north);
+  \draw[thick] (root.south) -- ++(0,-0.4cm) -| (phaseRenforcement.north);
+  % Nível 2 - Fase contínua
+  \node (polymere)   at ([yshift=-1.2cm, xshift=-1.6cm] phaseContinue) {Polímero};
+  \node (metallique) at ([yshift=-1.2cm] phaseContinue) {Metálica};
+  \node (ceramique)  at ([yshift=-1.2cm, xshift=1.6cm] phaseContinue) {Cerâmica};
+  % Linhas horizontais e verticais
+  \draw[thick] (phaseContinue.south) -- ++(0,-0.4cm) -| (polymere.north);
+  \draw[thick] (phaseContinue.south) -- ++(0,-0.4cm) -| (metallique.north);
+  \draw[thick] (phaseContinue.south) -- ++(0,-0.4cm) -| (ceramique.north);    
+  \node (td) at ([yshift=-0.75cm, xshift=1.4cm] polymere) {Termofixo}; % Deslocado para a direita
+  \node (el) at ([yshift=-1.3cm,  xshift=1cm]   polymere) {Elastômero};       % Mesmo xshift
+  \node (tp) at ([yshift=-1.85cm, xshift=1.3cm] polymere) {Termoplástico}; % Mesmo xshift
+  % Conexões com traços diagonais limpos
+  \draw[thick] (polymere.east)  ++(-0.6cm,-0.25cm) |- (td.west);  % Linha em ┐
+  \draw[thick] (polymere.east)  ++(-0.6cm,-0.25cm) |- (el.west);   % Mesma conexão
+  \draw[thick] (polymere.east)  ++(-0.6cm,-0.25cm) |- (tp.west);   % Mesma conexão   
+  % Nível 2 - Fase de reforço
+  \node (architecture) at ([yshift=-1.2cm, xshift=-1.8cm] phaseRenforcement) {Arquitetura};
+  \node (nature)       at ([yshift=-1.2cm, xshift=1.8cm] phaseRenforcement) {Natureza};
+  % Linhas horizontais e verticais
+  \draw[thick] (phaseRenforcement.south) -- ++(0,-0.4cm) -| (architecture.north);
+  \draw[thick] (phaseRenforcement.south) -- ++(0,-0.4cm) -| (nature.north);
+  % Nível 3 - Arquitetura
+  \node (discontinue) at ([yshift=-1.2cm, xshift=-1cm] architecture) {Descontínua};
+  \node (continue)    at ([yshift=-1.2cm, xshift=1cm]  architecture) {Contínua};
+  % Linhas horizontais e verticais
+  \draw[thick] (architecture.south) -- ++(0,-0.4cm) -| (discontinue.north);
+  \draw[thick] (architecture.south) -- ++(0,-0.4cm) -| (continue.north);
+  % Nível 4 - Descontínua
+  \node (particules)  at ([yshift=-0.65cm, xshift=0.97cm] discontinue) {Partículas};
+  \node (fibresCours) at ([yshift=-1.3cm, xshift=0.87cm]  discontinue) {Fibras \\curtas};
+  % Linhas horizontais e verticais
+  \draw[thick] (discontinue.south) |- ++(0.3cm,-0.45cm) (particules.north);
+  \draw[thick] (discontinue.south) |- ++(0.36cm,-1.1cm) (fibresCours.north);
+  % Nível 4 - Contínua
+  \node (unidirectionnel) at ([yshift=-0.625cm, xshift=1.28cm] continue) {Unidirecional};
+  \node (textile)         at ([yshift=-1.35cm, xshift=0.907cm] continue) {Têxtil};
+  % Linhas horizontais e verticais
+  \draw[thick] (continue.south) |- ++(0.3cm,-0.4cm) (unidirectionnel.north);
+  \draw[thick] (continue.south) |- ++(0.4cm,-1.1cm) (textile.north);
+  % Nível 3 - Natureza
+  \node (metalliqueNature) at ([yshift=-0.6cm, xshift=0.995cm] nature)  {Polímero};
+  \node (ceramiqueNature)  at ([yshift=-1.3cm, xshift=0.9cm]   nature)     {Metal};
+  \node (polymereNature)   at ([yshift=-2cm,   xshift=1.05cm]  nature) {Cerâmica};
+  % Linhas horizontais e verticais
+  \draw[thick] (nature.south) |- ++(0.35cm,-0.4cm)  (metalliqueNature.north);
+  \draw[thick] (nature.south) |- ++(0.4cm,-1.1cm)   (ceramiqueNature.north);
+  \draw[thick] (nature.south) |- ++(0.33cm,-1.8cm)  (polymereNature.north);
+\end{tikzpicture}
+\end{document}

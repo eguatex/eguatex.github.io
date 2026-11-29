@@ -1,0 +1,149 @@
+% Jato do quark top
+% Autor original: Izaak Neutelings (maio de 2021), https://tikz.net/jet_top/
+% Licença: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+% Traduzido para o português pelo ÉguaTeX (eguatex.com.br), sob a mesma licença.
+%
+% Author: Izaak Neutelings (May 2021)
+% Descrição: jato hadrônico do quark top
+\documentclass[border=3pt,tikz]{standalone}
+\usepackage{amsmath}
+\usepackage{physics}
+\usepackage{xcolor}
+\usetikzlibrary{calc}
+\usetikzlibrary{math} % para \tikzmath
+\tikzset{>=latex} % para a ponta de seta do LaTeX
+\usetikzlibrary{decorations.pathreplacing} % para chaves
+
+\colorlet{myblue}{blue!70!black}
+\colorlet{mydarkblue}{blue!40!black}
+\colorlet{mygreen}{green!40!black}
+\colorlet{myred}{red!65!black}
+\tikzstyle{cone}=[thin,blue!50!black,fill=blue!50!black!30] %,fill opacity=0.8
+\tikzstyle{conebase}=[cone,fill=blue!50!black!50] %,fill opacity=0.8
+
+\newcommand\jetcone[5][blue]{{
+  \pgfmathanglebetweenpoints{\pgfpointanchor{#2}{center}}{\pgfpointanchor{#3}{center}}
+  \edef\ang{#4/2} % meio ângulo de abertura
+  \edef\e{#5} % razão a/b ("excentricidade") do topo do cone
+  \edef\vang{\pgfmathresult} % ângulo do vetor OV
+  \tikzmath{
+    coordinate \C;
+    \C = (#2)-(#3);
+    \x = veclen(\Cx,\Cy)*\e*sin(\ang)^2; % coordenada x de P
+    \y = tan(\ang)*(veclen(\Cx,\Cy)-\x); % coordenada y de P
+    \a = veclen(\Cx,\Cy)*sqrt(\e)*sin(\ang); % raio vertical
+    \b = veclen(\Cx,\Cy)*tan(\ang)*sqrt(1-\e*sin(\ang)^2); % raio horizontal
+    \angb = acos(sqrt(\e)*sin(\ang)); % ângulo de P na elipse
+  }
+  \coordinate (tmpL) at ($(#3)-(\vang:\x pt)+(\vang+90:\y pt)$); % tangência
+  \draw[thin,#1!40!black,rotate=\vang, %,fill=#1!50!black!80
+    top color=#1!50!black!80,bottom color=#1!40!black!80,shading angle=\vang]
+    (#3) ellipse({\a pt} and {\b pt});
+  \draw[thin,#1!40!black,rotate=\vang,rounded corners=0.001pt,%fill=#1!80!black!40,
+  top color=#1!90!black!20,bottom color=#1!50!black!50,shading angle=\vang]
+    (tmpL) arc(180-\angb:180+\angb:{\a pt} and {\b pt})
+    -- (#2) -- cycle;
+}}
+
+
+\begin{document}
+
+
+% JATOS DO TOP RESOLVIDOS
+\begin{tikzpicture}[scale=2.3]
+  \coordinate (O) at (0,0);
+  \coordinate (BJ) at ( 65:1.1); % jato b
+  \coordinate (J1) at ( 15:1.0); % jato q 1
+  \coordinate (J2) at (-20:1.0); % jato q 2
+  \jetcone[green!80!black]{O}{BJ}{14}{0.10}
+  \jetcone{O}{J1}{16}{0.08}
+  \jetcone{O}{J2}{16}{0.10}
+  \node[green!50!black] at (65:1.26) {b};
+  \node[blue!80!black,right] at (-5:1.00) {$\mathrm{W} \to qq$};
+\end{tikzpicture}
+
+
+% JATOS DO TOP COM BOOST, parcialmente fundidos
+\begin{tikzpicture}[scale=2.3]
+  \coordinate (O) at (0,0);
+  \coordinate (BJ) at ( 56:1.1); % jato b
+  \coordinate (J1) at ( 12:1.0); % jato q 1
+  \coordinate (J2) at (-12:1.0); % jato q 2
+  \coordinate (M) at (0:0.85); % fundido
+  
+  % FUNDO DO CONE GRANDE
+  \def\ang{28} % ângulo de abertura
+  \def\e{0.05} % excentricidade da abertura do cone
+  \tikzmath{
+    coordinate \C;
+    \C = (O)-(M);
+    \x = veclen(\Cx,\Cy)*\e*sin(\ang)^2; % coordenada x de P
+    \y = tan(\ang)*(veclen(\Cx,\Cy)-\x); % coordenada y de P
+    \a = veclen(\Cx,\Cy)*sqrt(\e)*sin(\ang); % raio vertical
+    \b = veclen(\Cx,\Cy)*tan(\ang)*sqrt(1-\e*sin(\ang)^2); % raio horizontal
+    \angb = acos(sqrt(\e)*sin(\ang)); % ângulo de P na elipse
+  }
+  \coordinate (ML) at ($(M)+(-180:\x pt)+(90:\y pt)$); % tangência
+  \draw[thin,red!40!black, %,fill=red!70!black!60
+        top color=red!70!black!60,bottom color=red!50!black!70] % base
+    (M) ellipse({\a pt} and {\b pt});
+  
+  % JATOS
+  \jetcone[green!80!black]{O}{BJ}{14}{0.10} % jato b
+  \jetcone{O}{J1}{16}{0.08}
+  \jetcone{O}{J2}{16}{0.10}
+  \node[green!50!black] at (56:1.26) {b};
+  \node[blue!80!black,right] at (0:1.05) {${\color{red!80!black}\mathrm{W} \to}\; qq$};
+  
+  % FRENTE DO CONE GRANDE
+  \draw[thin,red!40!black,fill opacity=0.9,rounded corners=0.001pt, %,fill=red!90!black!40
+        top color=red!90!black!40,bottom color=red!80!black!50]
+    (ML) arc(180-\angb:180+\angb:{\a pt} and {\b pt})
+    -- ($(O)-(0.0005,0)$) -- cycle;
+  
+\end{tikzpicture}
+
+
+% JATOS DO TOP COM BOOST, totalmente fundidos
+\begin{tikzpicture}[scale=2.3]
+  \coordinate (O) at (0,0);
+  \coordinate (BJ) at ( 29:1.15); % jato b
+  \coordinate (J1) at ( 11:1.00); % jato q 1
+  \coordinate (J2) at ( -8:1.00); % jato q 2
+  
+  % FUNDO DO CONE GRANDE
+  \def\ang{32} % ângulo de abertura
+  \def\e{0.05} % excentricidade da abertura do cone
+  \def\vang{10} % ângulo do cone grande
+  \coordinate (M) at (\vang:0.80); % fundido
+  \tikzmath{
+    coordinate \C;
+    \C = (O)-(M);
+    \x = veclen(\Cx,\Cy)*\e*sin(\ang)^2; % coordenada x de P
+    \y = tan(\ang)*(veclen(\Cx,\Cy)-\x); % coordenada y de P
+    \a = veclen(\Cx,\Cy)*sqrt(\e)*sin(\ang); % raio vertical
+    \b = veclen(\Cx,\Cy)*tan(\ang)*sqrt(1-\e*sin(\ang)^2); % raio horizontal
+    \angb = acos(sqrt(\e)*sin(\ang)); % ângulo de P na elipse
+  }
+  \coordinate (ML) at ($(M)+(\vang-180:\x pt)+(\vang+90:\y pt)$); % tangência
+  \draw[thin,red!40!black,rotate=\vang, %,fill=red!70!black!60
+        top color=red!70!black!60,bottom color=red!50!black!70,shading angle=\vang] % base
+    (M) ellipse({\a pt} and {\b pt});
+  
+  % JATOS
+  \jetcone[green!80!black]{O}{BJ}{12}{0.10} % jato b
+  \jetcone{O}{J1}{16}{0.08}
+  \jetcone{O}{J2}{16}{0.10}
+  \node[green!50!black] at (31:1.3) {b};
+  \node[blue!80!black,right] at (0:1.05) {$\mathrm{W} \to qq$};
+  
+  % FRENTE DO CONE GRANDE
+  \draw[thin,red!40!black,fill opacity=0.9,rotate=\vang,rounded corners=0.001pt, %,fill=red!90!black!40
+        top color=red!90!black!40,bottom color=red!80!black!50,shading angle=\vang]
+    (ML) arc(180-\angb:180+\angb:{\a pt} and {\b pt})
+    -- ($(O)-(0.0005,0)$) -- cycle;
+  
+\end{tikzpicture}
+
+
+\end{document}
