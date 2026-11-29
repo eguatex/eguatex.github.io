@@ -1,0 +1,82 @@
+% Lançamento oblíquo: trajetória, componentes da velocidade, altura máxima e alcance
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Sem resistência do ar, a componente horizontal v0 cos(theta) não muda e a
+% vertical diminui g a cada segundo. Altura máxima H = v0^2 sen^2(theta)/(2g),
+% alcance A = v0^2 sen(2 theta)/g (no chão).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc, angles, quotes}
+
+\colorlet{corV}{red!75!black}
+\colorlet{corComp}{blue!70!black}
+\colorlet{corTraj}{black!70}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth,
+  vel/.style={->, line width=1.2pt, corV},
+  comp/.style={->, line width=0.9pt, corComp}]
+
+% Mude estes números e a trajetória e os rótulos acompanham.
+\def\vo{10}     % velocidade inicial, em m/s
+\def\ang{35}    % ângulo de lançamento, em graus
+\def\ho{3}      % altura de lançamento, em m (0 = do chão)
+\def\g{9.8}     % gravidade, em m/s^2
+\def\esc{0.75}  % cm no desenho por metro
+\def\setas{0.22} % cm de seta por m/s
+
+\pgfmathsetmacro{\vx}{\vo*cos(\ang)}
+\pgfmathsetmacro{\vy}{\vo*sin(\ang)}
+\pgfmathsetmacro{\tH}{\vy/\g}
+\pgfmathsetmacro{\H}{\ho+\vy*\vy/(2*\g)}
+\pgfmathsetmacro{\tA}{(\vy+sqrt(\vy*\vy+2*\g*\ho))/\g}
+\pgfmathsetmacro{\A}{\vx*\tA}
+
+\begin{scope}[x=\esc cm, y=\esc cm]
+  % chão e eixos
+  \draw[->, line width=0.7pt] (-0.5,0) -- ({\A+1.2},0) node[below] {$x$};
+  \draw[->, line width=0.7pt] (0,-0.3) -- (0,{\H+1.5}) node[left] {$y$};
+  \ifdim\ho pt>0pt
+    \fill[black!10] (-0.5,0) rectangle (0,\ho);
+    \draw[line width=0.8pt] (-0.5,\ho) -- (0,\ho);
+    \draw[<->, black!60] (-0.25,0) -- node[left] {$h_0$} (-0.25,\ho);
+  \fi
+  % trajetória
+  \draw[corTraj, line width=1.2pt, dashed, domain=0:\tA, samples=80]
+    plot ({\vx*\x}, {\ho+\vy*\x-\g*\x*\x/2});
+  % altura máxima
+  \draw[black!50, dashed] ({\vx*\tH},0) -- ({\vx*\tH},\H);
+  \draw[<->, black!60] ({\vx*\tH+0.35},0) -- node[right] {$H$} ({\vx*\tH+0.35},\H);
+  % alcance
+  \draw[<->, black!60] (0,-0.75) -- node[below] {alcance $A$} (\A,-0.75);
+  \fill (\A,0) circle[radius=1.6pt];
+\end{scope}
+
+% velocidades em três pontos
+\foreach \t/\nome in {0/0, {\tH}/1, {0.82*\tA}/2} {
+  \pgfmathsetmacro{\px}{\esc*\vx*\t}
+  \pgfmathsetmacro{\py}{\esc*(\ho+\vy*\t-\g*\t*\t/2)}
+  \pgfmathsetmacro{\vyt}{\vy-\g*\t}
+  \fill (\px,\py) circle[radius=1.8pt];
+  \draw[comp] (\px,\py) -- ++({\setas*\vx},0);
+  \draw[comp] (\px,\py) -- ++(0,{\setas*\vyt});
+  \draw[vel] (\px,\py) -- ++({\setas*\vx},{\setas*\vyt});
+}
+% rótulos do lançamento
+\coordinate (O) at (0,{\esc*\ho});
+\coordinate (Vx) at ({\setas*\vx},{\esc*\ho});
+\coordinate (V) at ({\setas*\vx},{\esc*\ho+\setas*\vy});
+\node[corV, above left] at (V) {$\vec v_0$};
+\node[corComp, below] at (Vx) {$v_0\cos\theta$};
+\node[corComp, left] at (0,{\esc*\ho+\setas*\vy}) {$v_0\operatorname{sen}\theta$};
+\pic[draw, "$\theta$", angle eccentricity=1.4, angle radius=0.7cm] {angle=Vx--O--V};
+% no topo
+\node[corComp, above, font=\small] at ({\esc*\vx*\tH+\setas*\vx/2},{\esc*\H+0.08}) {só $v_x$};
+\end{tikzpicture}
+\end{document}

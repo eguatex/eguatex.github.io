@@ -1,0 +1,39 @@
+% Cone de luz no espaço-tempo
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Com c = 1, a luz anda a 45 graus. Dentro do cone ficam os eventos que
+% podem afetar ou ser afetados pelo evento na origem (tipo tempo); fora,
+% os que não têm ligação causal (tipo espaço).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\colorlet{corF}{orange!30}
+\colorlet{corP}{blue!20}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, line cap=round]
+
+% Mude estes números e o desenho acompanha.
+\def\h{2.4}     % altura de cada metade do cone, em cm
+\def\ex{0.35}   % achatamento da elipse (perspectiva)
+
+\fill[corP] (0,0) -- (-\h,-\h) arc[start angle=180, end angle=360, x radius=\h, y radius={\h*\ex}] -- cycle;
+\draw[corP!60!black, fill=corP!70] (0,-\h) ellipse[x radius=\h, y radius={\h*\ex}];
+\fill[corF] (0,0) -- (-\h,\h) arc[start angle=180, end angle=360, x radius=\h, y radius={\h*\ex}] -- cycle;
+\draw[->] (0,{-\h-0.9}) -- (0,{\h+1.1}) node[left] {$t$};
+\draw[->] ({-\h-1.1},0) -- ({\h+1.2},0) node[below] {$x$};
+\draw[->] ({0.7*\h},{0.35*\h}) -- ({-0.7*\h},{-0.35*\h}) node[below left] {$y$};
+\draw[orange!70!black, fill=corF!80] (0,\h) ellipse[x radius=\h, y radius={\h*\ex}];
+\draw[line width=0.9pt] (-\h,\h) -- (\h,-\h) (\h,\h) -- (-\h,-\h);
+\fill (0,0) circle[radius=2pt];
+\node[font=\small] at (0,{\h+0.05}) {futuro};
+\node[font=\small] at (0,{-\h-0.05}) {passado};
+\node[font=\small, align=center] at ({\h+0.6},{0.55*\h}) {tipo\\espaço};
+\node[font=\small, right] at ({0.55*\h},{0.75*\h}) {luz};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+% Polarização da luz: polarizador, analisador e lei de Malus
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% A luz natural vibra em todas as direções. O polarizador deixa passar só
+% uma direção e metade da intensidade. O analisador, girado de theta,
+% deixa passar I = I1 cos^2(theta) (lei de Malus).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corLuz}{orange!85!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth, x=1cm, y=1cm]
+
+% Mude estes números e o desenho acompanha.
+\def\th{40}     % ângulo entre o polarizador e o analisador, em graus
+\def\amp{0.9}   % tamanho das setas de vibração, em cm
+
+\pgfmathsetmacro{\fat}{cos(\th)}
+% feixe
+\draw[corLuz!60, line width=6pt, opacity=0.35] (0,0) -- (11.5,0);
+\draw[->, line width=1pt, corLuz] (0,0) -- (11.8,0) node[right, black] {$z$};
+% luz natural: várias direções
+\foreach \a in {0,30,...,150}
+  \draw[<->, corLuz, line width=0.8pt] (1.2,0) ++(\a:\amp) -- ++({\a+180}:{2*\amp});
+\node[below=1.1cm, font=\small, align=center] at (1.2,0) {luz natural\\$I_0$};
+% polarizador (vertical)
+\draw[line width=1pt, fill=black!6] (3.4,-1.5) rectangle (3.7,1.5);
+\foreach \y in {-1.2,-0.9,...,1.25} \draw[black!45] (3.4,\y) -- (3.7,\y);
+\node[above, font=\small] at (3.55,1.5) {polarizador};
+% luz polarizada
+\draw[<->, corLuz, line width=1pt] (5.3,{-\amp}) -- (5.3,\amp);
+\node[below=1.1cm, font=\small, align=center] at (5.3,0) {polarizada\\$I_1=\tfrac{1}{2}I_0$};
+% analisador girado
+\begin{scope}[shift={(7.4,0)}]
+  \draw[line width=1pt, fill=black!6] (0,-1.5) rectangle (0.3,1.5);
+  \draw[red!70!black, line width=1.1pt] (0.15,0) -- ++({90-\th}:1.4);
+  \draw[red!70!black, line width=1.1pt] (0.15,0) -- ++({270-\th}:1.4);
+  \draw[black!40, dashed] (0.15,-1.4) -- (0.15,1.4);
+  \draw[->, black!60] (0.15,1.1) arc[start angle=90, end angle={90-\th}, radius=1.1];
+  \node[font=\small] at ({0.15+0.45},1.45) {$\theta$};
+  \node[above, font=\small] at (0.15,1.6) {analisador};
+\end{scope}
+% luz depois do analisador
+\draw[<->, corLuz, line width=1pt] (9.6,0) ++({90-\th}:{\amp*\fat}) -- ++({270-\th}:{2*\amp*\fat});
+\node[below=1.1cm, font=\small, align=center] at (9.6,0) {$I=I_1\cos^2\theta$};
+\end{tikzpicture}
+\end{document}

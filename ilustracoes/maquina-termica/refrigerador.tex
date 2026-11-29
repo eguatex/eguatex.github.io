@@ -1,0 +1,39 @@
+% Refrigerador: esquema de fontes e trabalho
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Máquina: recebe Q_Q da fonte quente, faz o trabalho W e rejeita Q_F na fria
+% (Q_Q = W + Q_F). Refrigerador: o mesmo esquema com as setas ao contrário.
+% Mude \refrigerador para 1 e o desenho troca de sentido.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\colorlet{corQ}{red!70}
+\colorlet{corF}{blue!55}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\refrigerador{1} % 0 = máquina térmica, 1 = refrigerador
+\def\Qq{1.2}         % espessura da seta Q_Q, em mm (mostra o tamanho)
+\def\Qf{0.7}         % espessura da seta Q_F, em mm
+
+\ifnum\refrigerador=0 \def\sent{->}\def\nome{Máquina}\else \def\sent{<-}\def\nome{Refrigerador}\fi
+\node[draw, fill=corQ, text width=4.4cm, align=center, minimum height=0.9cm, rounded corners] (Q) at (0,2.6) {Fonte quente, $T_Q$};
+\node[draw, fill=corF, text width=4.4cm, align=center, minimum height=0.9cm, rounded corners] (F) at (0,-2.6) {Fonte fria, $T_F$};
+\node[draw, circle, fill=black!10, minimum size=1.7cm, line width=0.9pt] (M) at (0,0) {\nome};
+\draw[\sent, line width=\Qq mm, red!70!black] (Q) -- node[left] {$Q_Q$} (M);
+\draw[\sent, line width=\Qf mm, blue!70!black] (M) -- node[left] {$Q_F$} (F);
+\pgfmathsetmacro{\w}{\Qq-\Qf}
+\ifnum\refrigerador=0
+  \draw[->, line width=\w mm] (M) -- node[above] {$W$} (3,0);
+\else
+  \draw[<-, line width=\w mm] (M) -- node[above] {$W$} (3,0);
+\fi
+\end{tikzpicture}
+\end{document}

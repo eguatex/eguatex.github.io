@@ -1,0 +1,48 @@
+% Espectro eletromagnético: do rádio aos raios gama, com a faixa visível
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Todas são a mesma onda, com comprimentos diferentes. c = lambda f.
+% A luz visível vai de cerca de 380 nm (violeta) a 750 nm (vermelho).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude a largura e as faixas acompanham.
+\def\W{14}     % largura total, em cm (de 10^4 m a 10^-12 m)
+
+% posição na escala: x = W (4 - log10(lambda)) / 16
+\tikzset{declare function={px(\l)=\W*(4-\l)/16;}}
+\foreach \a/\b/\nome/\cor in {4/0/Rádio/orange!25, 0/-3/Micro-ondas/orange!40, -3/-6.12/Infravermelho/red!30,
+    -6.42/-8/Ultra-\\violeta/violet!25, -8/-11/Raios X/blue!25, -11/-12/Gama/blue!40} {
+  \fill[\cor] ({px(\a)},0) rectangle ({px(\b)},1);
+  \node[font=\footnotesize, align=center] at ({(px(\a)+px(\b))/2},0.5) {\nome};
+}
+% faixa visível
+\shade[left color=red, right color=violet, middle color=green!70!yellow] ({px(-6.12)},0) rectangle ({px(-6.42)},1);
+\draw (0,0) rectangle (\W,1);
+% escala
+\foreach \e in {4,2,...,-12} {
+  \draw ({px(\e)},0) -- ++(0,-0.15) node[below, font=\scriptsize] {$10^{\e}$};
+}
+\node[font=\small] at ({\W/2},-0.8) {comprimento de onda $\lambda$ (m)};
+\draw[->, black!70] (0,1.45) -- (\W,1.45) node[midway, above, font=\small] {frequência e energia maiores};
+% detalhe do visível
+\begin{scope}[shift={({\W/2-3},-2.6)}]
+  \shade[left color=red, right color=violet, middle color=green!70!yellow] (0,0) rectangle (6,0.7);
+  \draw (0,0) rectangle (6,0.7);
+  \node[below, font=\scriptsize] at (0,0) {750 nm};
+  \node[below, font=\scriptsize] at (6,0) {380 nm};
+  \node[below, font=\small] at (3,-0.05) {luz visível};
+  \draw[dashed, black!50] (0,0.7) -- ({px(-6.12)-\W/2+3},2.6);
+  \draw[dashed, black!50] (6,0.7) -- ({px(-6.42)-\W/2+3},2.6);
+\end{scope}
+\end{tikzpicture}
+\end{document}

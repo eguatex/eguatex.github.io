@@ -1,0 +1,58 @@
+% Torque: força aplicada a uma distância do eixo de rotação
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% tau = r F sen(theta). Só a componente da força perpendicular ao braço,
+% F sen(theta), faz girar. O braço de alavanca é d = r sen(theta).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc, angles, quotes}
+
+\colorlet{corF}{red!75!black}
+\colorlet{corComp}{red!75!black}
+\colorlet{corR}{blue!75!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth,
+  forca/.style={->, line width=1.4pt},
+  comp/.style={->, line width=0.9pt, dashed}]
+
+% Mude estes números e o desenho acompanha.
+\def\r{5}        % distância do eixo ao ponto da força, em cm
+\def\F{2.6}      % tamanho da seta da força, em cm
+\def\th{60}      % ângulo entre o braço e a força, em graus
+\def\largura{0.5} % largura da barra, em cm
+
+\coordinate (O) at (0,0);
+\coordinate (P) at (\r,0);
+% barra e eixo
+\draw[line width=0.8pt, fill=black!10, rounded corners=2pt] (-0.4,{-\largura/2}) rectangle ({\r+0.4},{\largura/2});
+\draw[line width=0.9pt, fill=white] (O) circle[radius=0.22];
+\fill (O) circle[radius=1.6pt];
+\node[below=8pt] at (O) {eixo};
+% braço r
+\draw[<->, corR, line width=0.9pt] (0,{-\largura/2-0.45}) -- node[below] {$r$} (\r,{-\largura/2-0.45});
+% força e componentes
+\coordinate (F) at ($(P)+(\th:\F)$);
+\draw[comp, corComp] (P) -- ($(P)+(90:{\F*sin(\th)})$) node[left] {$F\operatorname{sen}\theta$};
+\draw[comp, corComp] (P) -- ($(P)+(0:{\F*cos(\th)})$) node[below right] {$F\cos\theta$};
+\draw[black!35] ($(P)+(90:{\F*sin(\th)})$) -- (F) -- ($(P)+(0:{\F*cos(\th)})$);
+\draw[forca, corF] (P) -- (F) node[above right] {$\vec F$};
+\coordinate (X) at ($(P)+(1,0)$);
+\pic[draw, "$\theta$", angle eccentricity=1.45, angle radius=0.6cm] {angle=X--P--F};
+% braço de alavanca
+\draw[dashed, black!45] ($(P)!-1.6!(F)$) -- (F);
+\coordinate (H) at ($(P)!(O)!(F)$);
+\draw[black!45] (O) -- (H);
+\draw[<->, corR] ($(O)!0.12!(H)$) -- node[left, pos=0.6] {$d=r\operatorname{sen}\theta$} ($(O)!0.95!(H)$);
+% giro
+\draw[->, line width=1pt, black!60] (0.75,0.45) arc[start angle=30, end angle=150, radius=0.85];
+\node[black!70] at (0,1.15) {$\tau$};
+\node[anchor=west, font=\small] at ({\r+1},-1.3) {$\tau=rF\operatorname{sen}\theta=F\,d$};
+\end{tikzpicture}
+\end{document}

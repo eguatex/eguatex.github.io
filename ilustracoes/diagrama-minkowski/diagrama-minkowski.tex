@@ -1,0 +1,41 @@
+% Diagrama de Minkowski: eixos de um referencial em movimento
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Um referencial com velocidade v = beta c tem eixos inclinados: o eixo t'
+% faz ângulo arctan(beta) com t, e o eixo x' o mesmo ângulo com x. A linha
+% de luz (45 graus) fica no meio dos dois. Eventos na mesma linha paralela
+% a x' são simultâneos para o observador em movimento.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corL}{orange!80!black}
+\colorlet{corM}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, line cap=round]
+
+% Mude estes números e o desenho acompanha.
+\def\vel{0.5}  % velocidade do referencial, em unidades de c
+\def\L{4}       % tamanho dos eixos, em cm
+
+\pgfmathsetmacro{\th}{atan(\vel)}
+\draw[->, line width=0.9pt] (0,0) -- (\L,0) node[below] {$x$};
+\draw[->, line width=0.9pt] (0,0) -- (0,\L) node[left] {$ct$};
+\draw[corL, dashed, line width=1pt] (0,0) -- ({0.95*\L},{0.95*\L}) node[above right, font=\small] {luz};
+\draw[->, corM, line width=1.2pt] (0,0) -- ({90-\th}:\L) node[above] {$ct'$};
+\draw[->, corM, line width=1.2pt] (0,0) -- (\th:\L) node[right] {$x'$};
+% linhas de simultaneidade do referencial em movimento
+\foreach \k in {1,2,3} {
+  \draw[corM!45, line width=0.6pt] ({90-\th}:{\k*0.9}) -- ++(\th:{\L-0.9*\k-0.3});
+}
+\draw[black!60] (0,1.4) arc[start angle=90, end angle={90-\th}, radius=1.4];
+\node[font=\small] at ({90-\th/2}:1.65) {$\theta$};
+\node[font=\small, anchor=north west] at (0.1,-0.4) {$\tan\theta=\beta=\dfrac{v}{c}$};
+\end{tikzpicture}
+\end{document}

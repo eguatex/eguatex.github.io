@@ -1,0 +1,49 @@
+% Diagrama de Feynman: aniquilação e+ e- -> mu+ mu- (canal s)
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% O tempo corre da esquerda para a direita. Férmions são linhas com seta
+% (antipartícula: seta contra o tempo); o fóton é a linha ondulada.
+% Cada vértice vale um fator -i e gama^mu; o fóton interno, -i g_{mu nu}/q^2.
+% Os estilos fermion, foton, gluon e escalar abaixo servem para montar
+% qualquer outro diagrama: é só mudar os pontos e as partículas.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+
+\tikzset{
+  fermion/.style={line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{stealth}}}},
+  foton/.style={line width=1pt, decorate, decoration={snake, amplitude=1.6mm, segment length=3.5mm}},
+  gluon/.style={line width=1pt, decorate, decoration={coil, amplitude=1.6mm, segment length=2.2mm, aspect=0.9}},
+  escalar/.style={line width=1pt, dashed},
+  vertice/.style={circle, fill, inner sep=1.6pt},
+}
+\colorlet{corFoton}{blue!70!black}
+
+\begin{document}
+\begin{tikzpicture}
+
+% Mude estes números e o desenho acompanha.
+\def\L{2.2}   % distância horizontal das pernas externas, em cm
+\def\H{1.6}   % abertura vertical das pernas, em cm
+\def\P{2.4}   % comprimento do propagador, em cm
+
+\coordinate (v1) at (0,0);
+\coordinate (v2) at (\P,0);
+\coordinate (a) at (-\L,\H);  \coordinate (b) at (-\L,-\H);
+\coordinate (c) at ({\P+\L},\H); \coordinate (d) at ({\P+\L},-\H);
+\draw[fermion] (a) -- (v1);
+\draw[fermion] (v1) -- (b);
+\draw[foton, corFoton] (v1) -- node[above=3mm] {$\gamma$} (v2);
+\draw[fermion] (v2) -- (c);
+\draw[fermion] (d) -- (v2);
+\node[vertice] at (v1) {}; \node[vertice] at (v2) {};
+\node[left] at (a) {$e^-$}; \node[left] at (b) {$e^+$};
+\node[right] at (c) {$\mu^-$}; \node[right] at (d) {$\mu^+$};
+\draw[->, black!50] (-\L,{-\H-0.7}) -- ({\P+\L},{-\H-0.7}) node[right, font=\small] {tempo};
+\end{tikzpicture}
+\end{document}

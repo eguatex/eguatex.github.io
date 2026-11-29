@@ -1,0 +1,43 @@
+% Carga em campo magnético uniforme: trajetória circular
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% A força magnética F = q v x B é sempre perpendicular à velocidade, então
+% a carga faz um círculo de raio r = m v / (|q| B). Campo entrando na página.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+\colorlet{corV}{red!75!black}
+\colorlet{corF}{green!45!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\r{2.2}     % raio da trajetória, em cm
+\def\angs{90,210,330} % onde mostrar a carga, em graus
+
+% campo entrando na página
+\foreach \x in {-3.6,-2.8,...,3.7} \foreach \y in {-3.2,-2.4,...,3.3}
+  \node[black!45, font=\small] at (\x,\y) {$\times$};
+\node[black!70, anchor=south east] at (3.9,3.4) {$\vec B$ (entrando)};
+\draw[black!60, line width=1pt, dashed] (0,0) circle[radius=\r];
+\foreach \a in \angs {
+  \coordinate (P) at (\a:\r);
+  % carga positiva com B entrando gira no sentido anti-horário
+  \draw[->, corV, line width=1.3pt] (P) -- ++({\a+90}:1.3);
+  \draw[->, corF, line width=1.3pt] (P) -- ++({\a+180}:1.0);
+  \shade[ball color=red!70] (P) circle[radius=0.2];
+}
+\node[corV, above] at ($(90:\r)+(180:1.2)$) {$\vec v$};
+\node[corF, right] at ($(90:\r)+(270:0.95)$) {$\vec F$};
+\draw[<->, black!60] (0,0) -- node[above, sloped, font=\small] {$r$} (30:\r);
+\node[font=\small, fill=white] at (0,-\r-0.75) {$r=\dfrac{mv}{|q|B}$};
+\end{tikzpicture}
+\end{document}

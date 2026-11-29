@@ -1,0 +1,38 @@
+% Estrutura de bandas em 1D: modelo tight-binding com dois átomos na célula
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Cadeia com dois tipos de átomo (energias +Delta e -Delta) e salto t:
+% E(k) = +- sqrt(Delta^2 + 4 t^2 cos^2(k a / 2)). Aparece um gap de 2 Delta
+% na borda da zona de Brillouin (k = +- pi/a). Com Delta = 0 o gap fecha.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\colorlet{corC}{blue!70!black}
+\colorlet{corV}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, line cap=round, x=1.1cm, y=1cm]
+
+% Mude estes números e o desenho acompanha.
+\def\D{0.6}   % Delta, metade do gap
+\def\t{1}     % energia de salto t
+\def\EF{0}    % nível de Fermi (meio do gap: isolante)
+
+\draw[->] (-3.5,0) -- (3.7,0) node[below] {$k$};
+\draw[->] (0,{-sqrt(\D*\D+4*\t*\t)-0.6}) -- (0,{sqrt(\D*\D+4*\t*\t)+0.7}) node[left] {$E$};
+\fill[orange!15] (-pi,-\D) rectangle (pi,\D);
+\draw[corC, line width=1.4pt, domain=-pi:pi, samples=80] plot (\x,{sqrt(\D*\D+4*\t*\t*cos(\x*90/pi)^2)});
+\draw[corV, line width=1.4pt, domain=-pi:pi, samples=80] plot (\x,{-sqrt(\D*\D+4*\t*\t*cos(\x*90/pi)^2)});
+\draw[dashed, black!40] (-pi,-2.4) -- (-pi,2.4) (pi,-2.4) -- (pi,2.4);
+\node[below, font=\small] at (-pi,-2.4) {$-\pi/a$};
+\node[below, font=\small] at (pi,-2.4) {$\pi/a$};
+\node[corC, font=\small] at (1.6,{sqrt(\D*\D+4*\t*\t*cos(1.6*90/pi)^2)+0.35}) {banda de condução};
+\node[corV, font=\small] at (1.6,{-sqrt(\D*\D+4*\t*\t*cos(1.6*90/pi)^2)-0.35}) {banda de valência};
+\draw[<->] (-3.55,-\D) -- (-3.55,\D) node[midway, left, font=\small] {$2\Delta$};
+\end{tikzpicture}
+\end{document}

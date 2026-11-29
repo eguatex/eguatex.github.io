@@ -1,0 +1,59 @@
+% Empuxo: corpo mergulhado num líquido, com peso e empuxo
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Princípio de Arquimedes: o empuxo E = rho_liq V_sub g é o peso do líquido
+% deslocado. Se E > P o corpo sobe; se E < P, afunda; se E = P, fica parado.
+% A pressão cresce com a profundidade (p = p0 + rho g h), por isso a força
+% embaixo do corpo é maior que em cima.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+\colorlet{corP}{red!75!black}
+\colorlet{corE}{blue!75!black}
+\colorlet{corPress}{black!55}
+\colorlet{corAgua}{cyan!15}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth,
+  forca/.style={->, line width=1.4pt},
+  press/.style={->, line width=0.7pt, corPress}]
+
+% Mude estes números e o desenho acompanha.
+\def\larg{7}    % largura do recipiente, em cm
+\def\alt{5}     % altura da água, em cm
+\def\prof{2.6}  % profundidade do centro do corpo, em cm
+\def\lado{1.6}  % lado do corpo, em cm
+\def\P{1.6}     % tamanho da seta do peso, em cm
+\def\E{2.2}     % tamanho da seta do empuxo, em cm
+
+\fill[corAgua] (0,0) rectangle (\larg,\alt);
+\draw[line width=1.1pt] (0,{\alt+0.8}) -- (0,0) -- (\larg,0) -- (\larg,{\alt+0.8});
+\draw[blue!50, line width=0.8pt] (0,\alt) -- (\larg,\alt);
+\node[blue!60!black, anchor=south west, font=\small] at (0.1,\alt) {superfície};
+% corpo
+\coordinate (G) at ({\larg/2},{\alt-\prof});
+\draw[line width=0.9pt, fill=orange!30] ($(G)+({-\lado/2},{-\lado/2})$) rectangle ($(G)+({\lado/2},{\lado/2})$);
+\fill (G) circle[radius=1.5pt];
+% pressões em cima e embaixo
+\foreach \dx in {-0.5,0,0.5} {
+  \draw[press] ($(G)+(\dx,{\lado/2+0.55})$) -- ++(0,-0.5);
+  \draw[press] ($(G)+(\dx,{-\lado/2-0.95})$) -- ++(0,0.9);
+}
+\draw[press] ($(G)+({-\lado/2-0.75},0)$) -- ++(0.7,0);
+\draw[press] ($(G)+({\lado/2+0.75},0)$) -- ++(-0.7,0);
+% forças resultantes
+\draw[forca, corE] ($(G)+(0.12,0)$) -- ++(0,\E) node[above right=-2pt] {$\vec E$};
+\draw[forca, corP] ($(G)+(-0.12,0)$) -- ++(0,-\P) node[below left=-2pt] {$\vec P$};
+% profundidade
+\draw[<->, black!60] ({\larg-0.4},\alt) -- node[left] {$h$} ({\larg-0.4},{\alt-\prof});
+\node[anchor=west, font=\small, align=left] at ({\larg+0.4},{\alt/2})
+  {$E=\rho_{\text{líq}}\,V_{\text{sub}}\,g$\\[4pt] $p=p_0+\rho g h$};
+\end{tikzpicture}
+\end{document}

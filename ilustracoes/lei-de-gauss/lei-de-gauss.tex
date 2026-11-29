@@ -1,0 +1,47 @@
+% Lei de Gauss: superfície fechada em volta de uma carga
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% O fluxo do campo pela superfície fechada só depende da carga de dentro:
+% integral de E . dA = Q_int / epsilon_0. Para uma carga pontual e uma
+% esfera de raio r: E (4 pi r^2) = Q / epsilon_0.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corE}{blue!70!black}
+\colorlet{corA}{green!45!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\r{2.2}    % raio da superfície gaussiana, em cm
+\def\nl{12}    % número de linhas de campo
+
+% superfície gaussiana (esfera em perspectiva)
+\shade[ball color=cyan!10, opacity=0.6] (0,0) circle[radius=\r];
+\draw[line width=0.9pt, cyan!50!black] (0,0) circle[radius=\r];
+\draw[cyan!50!black, dashed] (\r,0) arc[start angle=0, end angle=180, x radius=\r, y radius={0.3*\r}];
+\draw[cyan!50!black] (-\r,0) arc[start angle=180, end angle=360, x radius=\r, y radius={0.3*\r}];
+% linhas de campo atravessando a superfície
+\foreach \i in {1,...,\nl} {
+  \pgfmathsetmacro{\a}{360*(\i-0.5)/\nl}
+  \draw[corE, line width=0.8pt, ->] (\a:0.35) -- (\a:{\r+1.3});
+}
+% elemento de área
+\pgfmathsetmacro{\a}{360*2.5/\nl}
+\draw[corA, line width=1.3pt, ->] (\a:\r) -- (\a:{\r+0.9}) node[above right=-2pt] {$d\vec A$};
+\node[corE, font=\small] at ({360*0.5/\nl}:{\r+1.6}) {$\vec E$};
+% carga
+\shade[ball color=red!70] (0,0) circle[radius=0.25];
+\node[white, font=\small] at (0,0) {$+$};
+\node[below=6pt, font=\small] at (0,-0.1) {$Q$};
+\draw[<->, black!60] (0,0) -- node[above, sloped, font=\small] {$r$} (200:\r);
+\node[anchor=west, font=\small] at ({\r+1.8},-1.6) {$\displaystyle\oint\vec E\cdot d\vec A=\frac{Q_{\text{int}}}{\varepsilon_0}$};
+\end{tikzpicture}
+\end{document}

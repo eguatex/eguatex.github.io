@@ -1,0 +1,48 @@
+% Esfera de Bloch: o estado de um qubit
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Todo estado puro de um qubit é |psi> = cos(theta/2)|0> + e^{i phi} sen(theta/2)|1>,
+% um ponto na esfera de raio 1. Polo norte |0>, polo sul |1>; no equador
+% ficam as superposições com pesos iguais, como |+> e |->.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\colorlet{corPsi}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth, line cap=round, x={(-0.38cm,-0.3cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+
+% Mude estes números e o desenho acompanha.
+\def\R{2.4}       % raio da esfera, em cm
+\def\angT{55}    % ângulo polar do estado, em graus
+\def\angF{60}      % ângulo azimutal (fase), em graus
+
+\begin{scope}[x={(1cm,0cm)}, y={(0cm,1cm)}]
+  \shade[ball color=blue!8, opacity=0.6] (0,0) circle[radius=\R];
+  \draw[black!60] (0,0) circle[radius=\R];
+\end{scope}
+% equador: metade da frente cheia, metade de trás tracejada
+\draw[black!50, domain=-90:90, samples=60] plot ({\R*cos(\x)},{\R*sin(\x)},0);
+\draw[black!35, dashed, domain=90:270, samples=60] plot ({\R*cos(\x)},{\R*sin(\x)},0);
+\draw[->] (0,0,0) -- ({\R+0.8},0,0) node[below left] {$x$};
+\draw[->] (0,0,0) -- (0,{\R+0.8},0) node[right] {$y$};
+\draw[->] (0,0,0) -- (0,0,{\R+0.7}) node[above] {$z$};
+\fill (0,0,\R) circle[radius=1.6pt] node[above left] {$|0\rangle$};
+\fill (0,0,-\R) circle[radius=1.6pt] node[below] {$|1\rangle$};
+\node[below right, font=\small] at (\R,0,0) {$|+\rangle$};
+% estado
+\coordinate (psi) at ({\R*sin(\angT)*cos(\angF)},{\R*sin(\angT)*sin(\angF)},{\R*cos(\angT)});
+\coordinate (proj) at ({\R*sin(\angT)*cos(\angF)},{\R*sin(\angT)*sin(\angF)},0);
+\draw[->, corPsi, line width=1.5pt] (0,0,0) -- (psi) node[above right] {$|\psi\rangle$};
+\draw[corPsi, dashed] (psi) -- (proj) (0,0,0) -- (proj);
+\draw[corPsi, domain=0:\angT, samples=20] plot ({0.8*sin(\x)*cos(\angF)},{0.8*sin(\x)*sin(\angF)},{0.8*cos(\x)});
+\node[corPsi, font=\small] at ({1.05*sin(\angT/2)*cos(\angF)},{1.05*sin(\angT/2)*sin(\angF)},{1.05*cos(\angT/2)}) {$\theta$};
+\draw[corPsi, domain=0:\angF, samples=20] plot ({0.7*cos(\x)},{0.7*sin(\x)},0);
+\node[corPsi, font=\small] at ({0.95*cos(\angF/2)},{0.95*sin(\angF/2)},0) {$\varphi$};
+\end{tikzpicture}
+\end{document}

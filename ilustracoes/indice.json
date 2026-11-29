@@ -6,6 +6,42 @@
       "nome": "Física"
     },
     {
+      "id": "mecanica",
+      "nome": "Mecânica"
+    },
+    {
+      "id": "ondas",
+      "nome": "Ondas e acústica"
+    },
+    {
+      "id": "optica",
+      "nome": "Óptica"
+    },
+    {
+      "id": "eletromagnetismo",
+      "nome": "Eletromagnetismo"
+    },
+    {
+      "id": "termodinamica",
+      "nome": "Termodinâmica"
+    },
+    {
+      "id": "quantica",
+      "nome": "Física quântica"
+    },
+    {
+      "id": "particulas",
+      "nome": "Partículas e campos"
+    },
+    {
+      "id": "relatividade",
+      "nome": "Relatividade e astronomia"
+    },
+    {
+      "id": "estado-solido",
+      "nome": "Estado sólido"
+    },
+    {
       "id": "matematica",
       "nome": "Matemática"
     },
@@ -477,6 +513,1556 @@
           "dimensoes": [
             634,
             586
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cinematica",
+      "publicado": true,
+      "nome": "Cinemática em uma dimensão",
+      "descricao": "Gráficos de posição, velocidade e aceleração no MRU e no MRUV.",
+      "texto": "Os três gráficos alinhados no tempo, com a área sob v(t) e a inclinação de x(t) marcadas. Mude a velocidade, a aceleração e o intervalo.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "mruv",
+      "inicial": "mruv",
+      "busca": "movimento retilineo uniforme variado grafico posicao velocidade aceleracao tempo",
+      "variantes": [
+        {
+          "id": "mru",
+          "nome": "MRU",
+          "alt": "Gráficos de posição e velocidade no movimento uniforme",
+          "tex": "ilustracoes/cinematica/cinematica-mru.tex",
+          "pdf": "ilustracoes/cinematica/cinematica-mru.pdf",
+          "imagem": "ilustracoes/cinematica/cinematica-mru.webp",
+          "dimensoes": [
+            343,
+            788
+          ]
+        },
+        {
+          "id": "mruv",
+          "nome": "MRUV",
+          "alt": "Gráficos de posição, velocidade e aceleração no movimento uniformemente variado",
+          "tex": "ilustracoes/cinematica/cinematica-mruv.tex",
+          "pdf": "ilustracoes/cinematica/cinematica-mruv.pdf",
+          "imagem": "ilustracoes/cinematica/cinematica-mruv.webp",
+          "dimensoes": [
+            343,
+            797
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lancamento-de-projetil",
+      "publicado": true,
+      "nome": "Lançamento de projétil",
+      "descricao": "Trajetória parabólica com velocidade decomposta, alcance e altura máxima.",
+      "texto": "A trajetória é calculada pelo TeX a partir da velocidade inicial, do ângulo e da gravidade. A segunda versão lança de uma altura.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, angles, quotes",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "obliquo",
+      "inicial": "obliquo",
+      "busca": "projetil parabola alcance altura maxima lancamento obliquo horizontal balistica",
+      "variantes": [
+        {
+          "id": "obliquo",
+          "nome": "Lançamento oblíquo",
+          "alt": "Trajetória parabólica de um projétil lançado do chão",
+          "tex": "ilustracoes/lancamento-de-projetil/lancamento-obliquo.tex",
+          "pdf": "ilustracoes/lancamento-de-projetil/lancamento-obliquo.pdf",
+          "imagem": "ilustracoes/lancamento-de-projetil/lancamento-obliquo.webp",
+          "dimensoes": [
+            588,
+            310
+          ]
+        },
+        {
+          "id": "altura",
+          "nome": "De uma altura",
+          "alt": "Projétil lançado do alto de uma plataforma",
+          "tex": "ilustracoes/lancamento-de-projetil/lancamento-de-uma-altura.tex",
+          "pdf": "ilustracoes/lancamento-de-projetil/lancamento-de-uma-altura.pdf",
+          "imagem": "ilustracoes/lancamento-de-projetil/lancamento-de-uma-altura.webp",
+          "dimensoes": [
+            730,
+            366
+          ]
+        }
+      ]
+    },
+    {
+      "id": "movimento-circular",
+      "publicado": true,
+      "nome": "Movimento circular",
+      "descricao": "Velocidade tangente e aceleração centrípeta numa trajetória circular.",
+      "texto": "Mostra o raio, o ângulo percorrido, a velocidade e a aceleração centrípeta. Mude o raio e a posição.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, angles, quotes",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "movimento circular uniforme centripeta velocidade angular periodo frequencia",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Movimento circular",
+          "alt": "Partícula em trajetória circular com velocidade e aceleração centrípeta",
+          "tex": "ilustracoes/movimento-circular/movimento-circular.tex",
+          "pdf": "ilustracoes/movimento-circular/movimento-circular.pdf",
+          "imagem": "ilustracoes/movimento-circular/movimento-circular.webp",
+          "dimensoes": [
+            542,
+            381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polias",
+      "publicado": true,
+      "nome": "Polias e blocos",
+      "descricao": "Máquina de Atwood e bloco na mesa puxado por outro pendurado.",
+      "texto": "Diagramas com tração, peso e normal em cada bloco. Mude as massas e as posições.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, patterns.meta",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "atwood",
+      "inicial": "atwood",
+      "busca": "polia atwood tracao bloco mesa corda peso leis de newton dinamica",
+      "variantes": [
+        {
+          "id": "atwood",
+          "nome": "Máquina de Atwood",
+          "alt": "Dois blocos pendurados numa polia com as forças marcadas",
+          "tex": "ilustracoes/polias/polias-atwood.tex",
+          "pdf": "ilustracoes/polias/polias-atwood.pdf",
+          "imagem": "ilustracoes/polias/polias-atwood.webp",
+          "dimensoes": [
+            462,
+            544
+          ]
+        },
+        {
+          "id": "mesa",
+          "nome": "Bloco na mesa",
+          "alt": "Bloco sobre a mesa ligado por uma polia a um bloco pendurado",
+          "tex": "ilustracoes/polias/polias-mesa.tex",
+          "pdf": "ilustracoes/polias/polias-mesa.pdf",
+          "imagem": "ilustracoes/polias/polias-mesa.webp",
+          "dimensoes": [
+            499,
+            491
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torque",
+      "publicado": true,
+      "nome": "Torque",
+      "descricao": "Força aplicada a uma chave, com braço de alavanca e ângulo.",
+      "texto": "tau = r F sen(theta), com o braço de alavanca desenhado. Mude a força e o ângulo.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, angles, quotes",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "torque momento de uma forca alavanca chave rotacao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Torque",
+          "alt": "Força aplicada na ponta de uma chave com o braço de alavanca",
+          "tex": "ilustracoes/torque/torque.tex",
+          "pdf": "ilustracoes/torque/torque.pdf",
+          "imagem": "ilustracoes/torque/torque.webp",
+          "dimensoes": [
+            586,
+            399
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colisao",
+      "publicado": true,
+      "nome": "Colisão em duas dimensões",
+      "descricao": "Antes e depois de uma colisão, com conservação do momento.",
+      "texto": "Duas esferas antes e depois do choque, com os vetores de momento. Mude massas e velocidades.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "colisao choque momento linear quantidade de movimento conservacao elastica",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Colisão",
+          "alt": "Duas esferas antes e depois de uma colisão com vetores de momento",
+          "tex": "ilustracoes/colisao/colisao.tex",
+          "pdf": "ilustracoes/colisao/colisao.pdf",
+          "imagem": "ilustracoes/colisao/colisao.webp",
+          "dimensoes": [
+            653,
+            419
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conservacao-energia",
+      "publicado": true,
+      "nome": "Conservação da energia",
+      "descricao": "Bola numa rampa com energias cinética e potencial em barras.",
+      "texto": "Em cada ponto as barras mostram a energia cinética e a potencial somando sempre o mesmo total.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "energia mecanica cinetica potencial gravitacional conservacao rampa montanha russa",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Conservação da energia",
+          "alt": "Bola descendo uma rampa com barras de energia cinética e potencial",
+          "tex": "ilustracoes/conservacao-energia/conservacao-energia.tex",
+          "pdf": "ilustracoes/conservacao-energia/conservacao-energia.pdf",
+          "imagem": "ilustracoes/conservacao-energia/conservacao-energia.webp",
+          "dimensoes": [
+            935,
+            311
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empuxo",
+      "publicado": true,
+      "nome": "Empuxo",
+      "descricao": "Corpo imerso num líquido com peso e empuxo.",
+      "texto": "Princípio de Arquimedes: o empuxo é o peso do líquido deslocado. Mude as densidades e o tamanho.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "empuxo arquimedes fluido densidade flutuacao hidrostatica",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Empuxo",
+          "alt": "Bloco imerso num recipiente com peso e empuxo",
+          "tex": "ilustracoes/empuxo/empuxo.tex",
+          "pdf": "ilustracoes/empuxo/empuxo.pdf",
+          "imagem": "ilustracoes/empuxo/empuxo.webp",
+          "dimensoes": [
+            589,
+            362
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prensa-hidraulica",
+      "publicado": true,
+      "nome": "Prensa hidráulica",
+      "descricao": "Dois pistões ligados por um fluido, princípio de Pascal.",
+      "texto": "A mesma pressão nos dois lados: F1/A1 = F2/A2. Mude as áreas e as forças.",
+      "areas": [
+        "fisica",
+        "mecanica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "prensa hidraulica pascal pressao pistao fluido",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Prensa hidráulica",
+          "alt": "Prensa hidráulica com dois pistões de áreas diferentes",
+          "tex": "ilustracoes/prensa-hidraulica/prensa-hidraulica.tex",
+          "pdf": "ilustracoes/prensa-hidraulica/prensa-hidraulica.pdf",
+          "imagem": "ilustracoes/prensa-hidraulica/prensa-hidraulica.webp",
+          "dimensoes": [
+            528,
+            398
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbita-kepler",
+      "publicado": true,
+      "nome": "Órbita elíptica e leis de Kepler",
+      "descricao": "Planeta em órbita elíptica, com focos e áreas iguais em tempos iguais.",
+      "texto": "A elipse e as áreas varridas são calculadas a partir da excentricidade. Mude a excentricidade e os intervalos.",
+      "areas": [
+        "fisica",
+        "mecanica",
+        "relatividade"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "kepler orbita eliptica planeta sol foco area gravitacao astronomia",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Órbita de Kepler",
+          "alt": "Órbita elíptica com o Sol num foco e duas áreas iguais varridas",
+          "tex": "ilustracoes/orbita-kepler/orbita-kepler.tex",
+          "pdf": "ilustracoes/orbita-kepler/orbita-kepler.pdf",
+          "imagem": "ilustracoes/orbita-kepler/orbita-kepler.webp",
+          "dimensoes": [
+            647,
+            515
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ondas",
+      "publicado": true,
+      "nome": "Ondas transversais e longitudinais",
+      "descricao": "Comprimento de onda e amplitude numa onda transversal e numa longitudinal.",
+      "texto": "A onda transversal com lambda e A marcados; a longitudinal com compressões e rarefações.",
+      "areas": [
+        "fisica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "transversal",
+      "inicial": "transversal",
+      "busca": "onda transversal longitudinal comprimento de onda amplitude compressao rarefacao som",
+      "variantes": [
+        {
+          "id": "transversal",
+          "nome": "Transversal",
+          "alt": "Onda senoidal com comprimento de onda e amplitude marcados",
+          "tex": "ilustracoes/ondas/onda-transversal.tex",
+          "pdf": "ilustracoes/ondas/onda-transversal.pdf",
+          "imagem": "ilustracoes/ondas/onda-transversal.webp",
+          "dimensoes": [
+            699,
+            301
+          ]
+        },
+        {
+          "id": "longitudinal",
+          "nome": "Longitudinal",
+          "alt": "Onda longitudinal com compressões e rarefações",
+          "tex": "ilustracoes/ondas/onda-longitudinal.tex",
+          "pdf": "ilustracoes/ondas/onda-longitudinal.pdf",
+          "imagem": "ilustracoes/ondas/onda-longitudinal.webp",
+          "dimensoes": [
+            645,
+            381
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interferencia-duas-fontes",
+      "publicado": true,
+      "nome": "Interferência de duas fontes",
+      "descricao": "Frentes de onda de duas fontes com as linhas de interferência construtiva.",
+      "texto": "As cristas de cada fonte em círculos e as direções de máximo calculadas. Mude a distância entre as fontes e o comprimento de onda.",
+      "areas": [
+        "fisica",
+        "ondas",
+        "optica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "interferencia construtiva destrutiva duas fontes frente de onda cuba de ondas",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Interferência",
+          "alt": "Frentes de onda circulares de duas fontes se cruzando",
+          "tex": "ilustracoes/interferencia-duas-fontes/interferencia-duas-fontes.tex",
+          "pdf": "ilustracoes/interferencia-duas-fontes/interferencia-duas-fontes.pdf",
+          "imagem": "ilustracoes/interferencia-duas-fontes/interferencia-duas-fontes.webp",
+          "dimensoes": [
+            874,
+            379
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refracao",
+      "publicado": true,
+      "nome": "Refração e reflexão total",
+      "descricao": "Lei de Snell e reflexão total depois do ângulo crítico.",
+      "texto": "O raio refratado é calculado pelo TeX a partir dos índices. Acima do ângulo crítico o raio volta todo.",
+      "areas": [
+        "fisica",
+        "optica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas calc, angles, quotes, decorations.markings",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "snell",
+      "inicial": "snell",
+      "busca": "refracao snell indice de refracao angulo critico reflexao total interna fibra optica",
+      "variantes": [
+        {
+          "id": "snell",
+          "nome": "Lei de Snell",
+          "alt": "Raio de luz mudando de direção ao passar de um meio para outro",
+          "tex": "ilustracoes/refracao/refracao-snell.tex",
+          "pdf": "ilustracoes/refracao/refracao-snell.pdf",
+          "imagem": "ilustracoes/refracao/refracao-snell.webp",
+          "dimensoes": [
+            714,
+            471
+          ]
+        },
+        {
+          "id": "total",
+          "nome": "Reflexão total",
+          "alt": "Raio de luz voltando todo para dentro do meio acima do ângulo crítico",
+          "tex": "ilustracoes/refracao/reflexao-total.tex",
+          "pdf": "ilustracoes/refracao/reflexao-total.pdf",
+          "imagem": "ilustracoes/refracao/reflexao-total.webp",
+          "dimensoes": [
+            895,
+            413
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polarizacao-malus",
+      "publicado": true,
+      "nome": "Polarização e lei de Malus",
+      "descricao": "Luz passando por polarizador e analisador.",
+      "texto": "I = I0 cos² theta. Mude o ângulo entre os dois filtros.",
+      "areas": [
+        "fisica",
+        "optica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "polarizacao polarizador analisador malus intensidade luz",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Lei de Malus",
+          "alt": "Luz atravessando dois polarizadores com ângulo entre eles",
+          "tex": "ilustracoes/polarizacao-malus/polarizacao-malus.tex",
+          "pdf": "ilustracoes/polarizacao-malus/polarizacao-malus.pdf",
+          "imagem": "ilustracoes/polarizacao-malus/polarizacao-malus.webp",
+          "dimensoes": [
+            746,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "id": "difracao-fenda",
+      "publicado": true,
+      "nome": "Difração em fenda simples",
+      "descricao": "Padrão de intensidade de uma fenda, com os mínimos marcados.",
+      "texto": "A curva de intensidade sinc² é calculada pelo TeX. Mude a largura da fenda e o comprimento de onda.",
+      "areas": [
+        "fisica",
+        "optica",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "difracao fenda simples intensidade minimo sinc padrao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Difração",
+          "alt": "Curva de intensidade da difração por uma fenda",
+          "tex": "ilustracoes/difracao-fenda/difracao-fenda.tex",
+          "pdf": "ilustracoes/difracao-fenda/difracao-fenda.pdf",
+          "imagem": "ilustracoes/difracao-fenda/difracao-fenda.webp",
+          "dimensoes": [
+            561,
+            342
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arco-iris",
+      "publicado": true,
+      "nome": "Arco-íris numa gota",
+      "descricao": "Caminho da luz numa gota de chuva, com dispersão das cores.",
+      "texto": "Refração, reflexão interna e nova refração, com o ângulo de cada cor calculado. A dispersão está exagerada para dar para ver.",
+      "areas": [
+        "fisica",
+        "optica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "arco iris gota dispersao refracao reflexao cores luz branca",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Arco-íris",
+          "alt": "Raio de luz dentro de uma gota se separando em cores",
+          "tex": "ilustracoes/arco-iris/arco-iris.tex",
+          "pdf": "ilustracoes/arco-iris/arco-iris.pdf",
+          "imagem": "ilustracoes/arco-iris/arco-iris.webp",
+          "dimensoes": [
+            534,
+            433
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linhas-de-campo-eletrico",
+      "publicado": true,
+      "nome": "Linhas de campo elétrico",
+      "descricao": "Linhas de campo de uma carga, de um dipolo e de duas cargas iguais.",
+      "texto": "As linhas são calculadas pelo próprio TeX a partir das cargas. Mude o valor e a posição das cargas e o desenho acompanha.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca arrows.meta",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "dipolo",
+      "inicial": "dipolo",
+      "busca": "campo eletrico linhas de campo carga dipolo coulomb eletrostatica",
+      "variantes": [
+        {
+          "id": "dipolo",
+          "nome": "Dipolo",
+          "alt": "Linhas de campo saindo da carga positiva e chegando na negativa",
+          "tex": "ilustracoes/linhas-de-campo-eletrico/campo-dipolo.tex",
+          "pdf": "ilustracoes/linhas-de-campo-eletrico/campo-dipolo.pdf",
+          "imagem": "ilustracoes/linhas-de-campo-eletrico/campo-dipolo.webp",
+          "dimensoes": [
+            537,
+            395
+          ]
+        },
+        {
+          "id": "iguais",
+          "nome": "Duas cargas iguais",
+          "alt": "Linhas de campo de duas cargas positivas se repelindo",
+          "tex": "ilustracoes/linhas-de-campo-eletrico/campo-cargas-iguais.tex",
+          "pdf": "ilustracoes/linhas-de-campo-eletrico/campo-cargas-iguais.pdf",
+          "imagem": "ilustracoes/linhas-de-campo-eletrico/campo-cargas-iguais.webp",
+          "dimensoes": [
+            537,
+            395
+          ]
+        },
+        {
+          "id": "pontual",
+          "nome": "Carga pontual",
+          "alt": "Linhas de campo radiais de uma carga positiva",
+          "tex": "ilustracoes/linhas-de-campo-eletrico/campo-carga-pontual.tex",
+          "pdf": "ilustracoes/linhas-de-campo-eletrico/campo-carga-pontual.pdf",
+          "imagem": "ilustracoes/linhas-de-campo-eletrico/campo-carga-pontual.webp",
+          "dimensoes": [
+            537,
+            395
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capacitor-placas",
+      "publicado": true,
+      "nome": "Capacitor de placas paralelas",
+      "descricao": "Campo uniforme entre as placas e efeito de borda.",
+      "texto": "E = V/d e C = epsilon0 A/d. Mude a distância, a largura e o número de linhas.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "capacitor placas paralelas campo uniforme capacitancia tensao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Capacitor",
+          "alt": "Duas placas carregadas com linhas de campo entre elas",
+          "tex": "ilustracoes/capacitor-placas/capacitor-placas.tex",
+          "pdf": "ilustracoes/capacitor-placas/capacitor-placas.pdf",
+          "imagem": "ilustracoes/capacitor-placas/capacitor-placas.webp",
+          "dimensoes": [
+            612,
+            247
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lei-de-gauss",
+      "publicado": true,
+      "nome": "Lei de Gauss",
+      "descricao": "Superfície gaussiana esférica em volta de uma carga.",
+      "texto": "Fluxo do campo pela superfície fechada, com dA e E marcados.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "lei de gauss fluxo superficie gaussiana carga campo eletrico",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Lei de Gauss",
+          "alt": "Esfera em volta de uma carga com o campo atravessando a superfície",
+          "tex": "ilustracoes/lei-de-gauss/lei-de-gauss.tex",
+          "pdf": "ilustracoes/lei-de-gauss/lei-de-gauss.pdf",
+          "imagem": "ilustracoes/lei-de-gauss/lei-de-gauss.webp",
+          "dimensoes": [
+            611,
+            426
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solenoide",
+      "publicado": true,
+      "nome": "Solenoide",
+      "descricao": "Campo magnético de uma bobina, uniforme dentro e fraco fora.",
+      "texto": "B = mu0 n I. Mude o número de espiras e o comprimento.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "solenoide bobina campo magnetico espira corrente indutor",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Solenoide",
+          "alt": "Bobina com linhas de campo magnético por dentro e por fora",
+          "tex": "ilustracoes/solenoide/solenoide.tex",
+          "pdf": "ilustracoes/solenoide/solenoide.pdf",
+          "imagem": "ilustracoes/solenoide/solenoide.webp",
+          "dimensoes": [
+            727,
+            358
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onda-eletromagnetica",
+      "publicado": true,
+      "nome": "Onda eletromagnética",
+      "descricao": "Campos elétrico e magnético perpendiculares se propagando.",
+      "texto": "E e B em fase, perpendiculares entre si e à direção de propagação. Mude o comprimento de onda e o número de ciclos.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo",
+        "ondas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "onda eletromagnetica campo eletrico magnetico luz propagacao maxwell",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Onda eletromagnética",
+          "alt": "Campos elétrico e magnético oscilando perpendiculares",
+          "tex": "ilustracoes/onda-eletromagnetica/onda-eletromagnetica.tex",
+          "pdf": "ilustracoes/onda-eletromagnetica/onda-eletromagnetica.pdf",
+          "imagem": "ilustracoes/onda-eletromagnetica/onda-eletromagnetica.webp",
+          "dimensoes": [
+            663,
+            295
+          ]
+        }
+      ]
+    },
+    {
+      "id": "espectro-eletromagnetico",
+      "publicado": true,
+      "nome": "Espectro eletromagnético",
+      "descricao": "Do rádio aos raios gama, com a faixa visível ampliada.",
+      "texto": "Escala de comprimento de onda em potências de dez, com a luz visível aberta em cores.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo",
+        "optica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "espectro eletromagnetico radio micro-ondas infravermelho visivel ultravioleta raios x gama",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Espectro",
+          "alt": "Faixas do espectro eletromagnético com a luz visível ampliada",
+          "tex": "ilustracoes/espectro-eletromagnetico/espectro-eletromagnetico.tex",
+          "pdf": "ilustracoes/espectro-eletromagnetico/espectro-eletromagnetico.pdf",
+          "imagem": "ilustracoes/espectro-eletromagnetico/espectro-eletromagnetico.webp",
+          "dimensoes": [
+            892,
+            317
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transformador",
+      "publicado": true,
+      "nome": "Transformador",
+      "descricao": "Dois enrolamentos num núcleo de ferro, com o fluxo magnético.",
+      "texto": "V2/V1 = N2/N1. Mude o número de espiras de cada lado.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "transformador espira primario secundario nucleo fluxo tensao inducao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Transformador",
+          "alt": "Transformador com primário, secundário e núcleo de ferro",
+          "tex": "ilustracoes/transformador/transformador.tex",
+          "pdf": "ilustracoes/transformador/transformador.pdf",
+          "imagem": "ilustracoes/transformador/transformador.webp",
+          "dimensoes": [
+            653,
+            372
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forca-magnetica",
+      "publicado": true,
+      "nome": "Carga em campo magnético",
+      "descricao": "Trajetória circular de uma carga num campo uniforme.",
+      "texto": "A força q v x B aponta para o centro e o raio é r = mv/|q|B. Mude o raio e as posições mostradas.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "forca magnetica lorentz carga campo uniforme trajetoria circular raio ciclotron",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Carga em campo B",
+          "alt": "Carga positiva fazendo círculo num campo magnético entrando na página",
+          "tex": "ilustracoes/forca-magnetica/forca-magnetica-trajetoria.tex",
+          "pdf": "ilustracoes/forca-magnetica/forca-magnetica-trajetoria.pdf",
+          "imagem": "ilustracoes/forca-magnetica/forca-magnetica-trajetoria.webp",
+          "dimensoes": [
+            474,
+            460
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inducao-lenz",
+      "publicado": true,
+      "nome": "Indução e lei de Lenz",
+      "descricao": "Ímã se aproximando de uma espira e a corrente induzida.",
+      "texto": "O campo induzido se opõe ao aumento do fluxo: epsilon = - dPhi/dt.",
+      "areas": [
+        "fisica",
+        "eletromagnetismo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com a biblioteca arrows.meta",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "inducao eletromagnetica faraday lenz ima espira corrente induzida fluxo",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Lei de Lenz",
+          "alt": "Ímã se aproximando de uma espira com a corrente e o campo induzidos",
+          "tex": "ilustracoes/inducao-lenz/inducao-lenz.tex",
+          "pdf": "ilustracoes/inducao-lenz/inducao-lenz.pdf",
+          "imagem": "ilustracoes/inducao-lenz/inducao-lenz.webp",
+          "dimensoes": [
+            752,
+            270
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processos-pv",
+      "publicado": true,
+      "nome": "Processos no diagrama pV",
+      "descricao": "Isobárico, isocórico, isotérmico e adiabático a partir do mesmo estado.",
+      "texto": "As curvas são calculadas a partir de p0, V0 e gama. Mude o gás e o volume final.",
+      "areas": [
+        "fisica",
+        "termodinamica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "diagrama pv isobarico isocorico isotermico adiabatico gas ideal transformacao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Processos pV",
+          "alt": "Quatro processos de um gás ideal no diagrama pressão por volume",
+          "tex": "ilustracoes/processos-pv/processos-pv.tex",
+          "pdf": "ilustracoes/processos-pv/processos-pv.pdf",
+          "imagem": "ilustracoes/processos-pv/processos-pv.webp",
+          "dimensoes": [
+            477,
+            357
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciclo-carnot",
+      "publicado": true,
+      "nome": "Ciclo de Carnot",
+      "descricao": "Duas isotermas e duas adiabáticas, com o trabalho em área.",
+      "texto": "Os pontos do ciclo são calculados pelas adiabáticas. Mude as temperaturas e os volumes.",
+      "areas": [
+        "fisica",
+        "termodinamica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "ciclo de carnot rendimento isoterma adiabatica maquina termica trabalho",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Ciclo de Carnot",
+          "alt": "Ciclo de Carnot no diagrama pV com a área do trabalho",
+          "tex": "ilustracoes/ciclo-carnot/ciclo-carnot.tex",
+          "pdf": "ilustracoes/ciclo-carnot/ciclo-carnot.pdf",
+          "imagem": "ilustracoes/ciclo-carnot/ciclo-carnot.webp",
+          "dimensoes": [
+            445,
+            423
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maxwell-boltzmann",
+      "publicado": true,
+      "nome": "Distribuição de velocidades de Maxwell-Boltzmann",
+      "descricao": "Curvas em três temperaturas com a velocidade mais provável.",
+      "texto": "Mostra como a curva alarga e o pico anda para a direita quando a temperatura sobe.",
+      "areas": [
+        "fisica",
+        "termodinamica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "maxwell boltzmann distribuicao velocidade gas temperatura cinetica",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Maxwell-Boltzmann",
+          "alt": "Três curvas de distribuição de velocidades em temperaturas diferentes",
+          "tex": "ilustracoes/maxwell-boltzmann/maxwell-boltzmann.tex",
+          "pdf": "ilustracoes/maxwell-boltzmann/maxwell-boltzmann.pdf",
+          "imagem": "ilustracoes/maxwell-boltzmann/maxwell-boltzmann.webp",
+          "dimensoes": [
+            678,
+            353
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maquina-termica",
+      "publicado": true,
+      "nome": "Máquina térmica e refrigerador",
+      "descricao": "Esquema com fonte quente, fonte fria e trabalho.",
+      "texto": "Q_Q = W + Q_F. O mesmo arquivo vira refrigerador trocando um número.",
+      "areas": [
+        "fisica",
+        "termodinamica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "maquina",
+      "inicial": "maquina",
+      "busca": "maquina termica refrigerador fonte quente fria calor trabalho segunda lei",
+      "variantes": [
+        {
+          "id": "maquina",
+          "nome": "Máquina térmica",
+          "alt": "Máquina térmica entre uma fonte quente e uma fria",
+          "tex": "ilustracoes/maquina-termica/maquina-termica.tex",
+          "pdf": "ilustracoes/maquina-termica/maquina-termica.pdf",
+          "imagem": "ilustracoes/maquina-termica/maquina-termica.webp",
+          "dimensoes": [
+            333,
+            378
+          ]
+        },
+        {
+          "id": "refrigerador",
+          "nome": "Refrigerador",
+          "alt": "Refrigerador levando calor da fonte fria para a quente",
+          "tex": "ilustracoes/maquina-termica/refrigerador.tex",
+          "pdf": "ilustracoes/maquina-termica/refrigerador.pdf",
+          "imagem": "ilustracoes/maquina-termica/refrigerador.webp",
+          "dimensoes": [
+            333,
+            378
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagramas-de-feynman",
+      "publicado": true,
+      "nome": "Diagramas de Feynman",
+      "descricao": "Aniquilação e+e-, polarização do vácuo e troca de glúon.",
+      "texto": "Estilos prontos para férmion, fóton, glúon e escalar: troque os pontos e as partículas para montar outros diagramas.",
+      "areas": [
+        "fisica",
+        "particulas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz, com as bibliotecas decorations.pathmorphing, decorations.markings",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "aniquilacao",
+      "inicial": "aniquilacao",
+      "busca": "diagrama de feynman qed qcd foton gluon vertice propagador laco loop",
+      "variantes": [
+        {
+          "id": "aniquilacao",
+          "nome": "Aniquilação",
+          "alt": "Elétron e pósitron se aniquilando num fóton que vira um par de múons",
+          "tex": "ilustracoes/diagramas-de-feynman/feynman-aniquilacao.tex",
+          "pdf": "ilustracoes/diagramas-de-feynman/feynman-aniquilacao.pdf",
+          "imagem": "ilustracoes/diagramas-de-feynman/feynman-aniquilacao.webp",
+          "dimensoes": [
+            524,
+            279
+          ]
+        },
+        {
+          "id": "laco",
+          "nome": "Laço",
+          "alt": "Fóton com um laço de elétron e pósitron virtuais",
+          "tex": "ilustracoes/diagramas-de-feynman/feynman-laco.tex",
+          "pdf": "ilustracoes/diagramas-de-feynman/feynman-laco.pdf",
+          "imagem": "ilustracoes/diagramas-de-feynman/feynman-laco.webp",
+          "dimensoes": [
+            460,
+            209
+          ]
+        },
+        {
+          "id": "qcd",
+          "nome": "Troca de glúon",
+          "alt": "Dois quarks trocando um glúon",
+          "tex": "ilustracoes/diagramas-de-feynman/feynman-qcd.tex",
+          "pdf": "ilustracoes/diagramas-de-feynman/feynman-qcd.pdf",
+          "imagem": "ilustracoes/diagramas-de-feynman/feynman-qcd.webp",
+          "dimensoes": [
+            291,
+            283
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modelo-padrao",
+      "publicado": true,
+      "nome": "Modelo Padrão",
+      "descricao": "Quarks, léptons, bósons de calibre e Higgs com massa, carga e spin.",
+      "texto": "Cada partícula é um cartão feito por um comando só, fácil de mudar ou acrescentar.",
+      "areas": [
+        "fisica",
+        "particulas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "modelo padrao particulas elementares quark lepton boson higgs geracao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Modelo Padrão",
+          "alt": "Tabela das partículas do Modelo Padrão em cartões coloridos",
+          "tex": "ilustracoes/modelo-padrao/modelo-padrao.tex",
+          "pdf": "ilustracoes/modelo-padrao/modelo-padrao.pdf",
+          "imagem": "ilustracoes/modelo-padrao/modelo-padrao.webp",
+          "dimensoes": [
+            720,
+            583
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detector-camadas",
+      "publicado": true,
+      "nome": "Detector de partículas em camadas",
+      "descricao": "Corte transversal com rastreador, calorímetros, ímã e câmaras de múons.",
+      "texto": "Cada partícula deixa um sinal diferente. Mude os raios das camadas.",
+      "areas": [
+        "fisica",
+        "particulas"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "detector particulas calorimetro rastreador muon lhc atlas cms camadas",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Detector",
+          "alt": "Corte de um detector com as trajetórias de várias partículas",
+          "tex": "ilustracoes/detector-camadas/detector-camadas.tex",
+          "pdf": "ilustracoes/detector-camadas/detector-camadas.pdf",
+          "imagem": "ilustracoes/detector-camadas/detector-camadas.webp",
+          "dimensoes": [
+            765,
+            515
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chapeu-mexicano",
+      "publicado": true,
+      "nome": "Potencial chapéu mexicano",
+      "descricao": "Quebra espontânea de simetria e o círculo de mínimos.",
+      "texto": "Superfície 3D feita no pgfplots, com o vácuo escolhido marcado. Mude o raio dos mínimos e o ponto.",
+      "areas": [
+        "fisica",
+        "particulas",
+        "matematica"
+      ],
+      "ferramenta": "pgfplots",
+      "pacotes": "pgfplots",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "chapeu mexicano higgs quebra espontanea de simetria potencial landau",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Chapéu mexicano",
+          "alt": "Superfície do potencial chapéu mexicano com um ponto no círculo de mínimos",
+          "tex": "ilustracoes/chapeu-mexicano/chapeu-mexicano.tex",
+          "pdf": "ilustracoes/chapeu-mexicano/chapeu-mexicano.pdf",
+          "imagem": "ilustracoes/chapeu-mexicano/chapeu-mexicano.webp",
+          "dimensoes": [
+            391,
+            374
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contornos-plano-complexo",
+      "publicado": true,
+      "nome": "Contornos no plano complexo",
+      "descricao": "Semicírculo com polos e buraco de fechadura em volta de um corte.",
+      "texto": "Para integrais por resíduos. Mude o raio e a posição dos polos.",
+      "areas": [
+        "matematica",
+        "calculo"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz, com a biblioteca decorations.markings; tikz, com as bibliotecas decorations.markings, decorations.pathmorphing",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "semicirculo",
+      "inicial": "semicirculo",
+      "busca": "plano complexo contorno residuo polo corte de ramificacao integral analise complexa",
+      "variantes": [
+        {
+          "id": "semicirculo",
+          "nome": "Semicírculo",
+          "alt": "Contorno em semicírculo no plano complexo com polos dentro e fora",
+          "tex": "ilustracoes/contornos-plano-complexo/contorno-semicirculo.tex",
+          "pdf": "ilustracoes/contornos-plano-complexo/contorno-semicirculo.pdf",
+          "imagem": "ilustracoes/contornos-plano-complexo/contorno-semicirculo.webp",
+          "dimensoes": [
+            445,
+            333
+          ]
+        },
+        {
+          "id": "fechadura",
+          "nome": "Buraco de fechadura",
+          "alt": "Contorno em buraco de fechadura contornando um corte de ramificação",
+          "tex": "ilustracoes/contornos-plano-complexo/contorno-buraco-de-fechadura.tex",
+          "pdf": "ilustracoes/contornos-plano-complexo/contorno-buraco-de-fechadura.pdf",
+          "imagem": "ilustracoes/contornos-plano-complexo/contorno-buraco-de-fechadura.webp",
+          "dimensoes": [
+            445,
+            410
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cone-de-luz",
+      "publicado": true,
+      "nome": "Cone de luz",
+      "descricao": "Futuro, passado e região tipo espaço de um evento.",
+      "texto": "A luz a 45 graus separa os eventos com ligação causal dos sem ligação.",
+      "areas": [
+        "fisica",
+        "relatividade"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "cone de luz espaco tempo causalidade relatividade especial evento",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Cone de luz",
+          "alt": "Cone de luz com futuro em cima e passado embaixo",
+          "tex": "ilustracoes/cone-de-luz/cone-de-luz.tex",
+          "pdf": "ilustracoes/cone-de-luz/cone-de-luz.pdf",
+          "imagem": "ilustracoes/cone-de-luz/cone-de-luz.webp",
+          "dimensoes": [
+            450,
+            432
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagrama-minkowski",
+      "publicado": true,
+      "nome": "Diagrama de Minkowski",
+      "descricao": "Eixos inclinados de um referencial em movimento.",
+      "texto": "tan theta = v/c, com linhas de simultaneidade. Mude a velocidade.",
+      "areas": [
+        "fisica",
+        "relatividade"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "minkowski diagrama espaco tempo transformacao de lorentz simultaneidade referencial",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Minkowski",
+          "alt": "Eixos x e ct com os eixos inclinados de outro referencial",
+          "tex": "ilustracoes/diagrama-minkowski/diagrama-minkowski.tex",
+          "pdf": "ilustracoes/diagrama-minkowski/diagrama-minkowski.pdf",
+          "imagem": "ilustracoes/diagrama-minkowski/diagrama-minkowski.webp",
+          "dimensoes": [
+            312,
+            340
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagrama-de-penrose",
+      "publicado": true,
+      "nome": "Diagrama de Penrose",
+      "descricao": "O espaço-tempo de Minkowski compactado, com os infinitos marcados.",
+      "texto": "As curvas de t e r constantes são calculadas pela transformação conforme.",
+      "areas": [
+        "fisica",
+        "relatividade"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e mathrsfs",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "penrose diagrama conforme infinito scri espaco tempo relatividade geral",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Penrose",
+          "alt": "Triângulo de Penrose com curvas de tempo e raio constantes",
+          "tex": "ilustracoes/diagrama-de-penrose/diagrama-de-penrose.tex",
+          "pdf": "ilustracoes/diagrama-de-penrose/diagrama-de-penrose.pdf",
+          "imagem": "ilustracoes/diagrama-de-penrose/diagrama-de-penrose.webp",
+          "dimensoes": [
+            380,
+            433
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esfera-de-bloch",
+      "publicado": true,
+      "nome": "Esfera de Bloch",
+      "descricao": "O estado de um qubit como ponto numa esfera.",
+      "texto": "Mude os ângulos theta e phi e o vetor do estado acompanha.",
+      "areas": [
+        "fisica",
+        "quantica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "esfera de bloch qubit estado quantico computacao quantica superposicao",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Esfera de Bloch",
+          "alt": "Esfera com o vetor de estado de um qubit e os ângulos marcados",
+          "tex": "ilustracoes/esfera-de-bloch/esfera-de-bloch.tex",
+          "pdf": "ilustracoes/esfera-de-bloch/esfera-de-bloch.pdf",
+          "imagem": "ilustracoes/esfera-de-bloch/esfera-de-bloch.webp",
+          "dimensoes": [
+            383,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribuicoes-quanticas",
+      "publicado": true,
+      "nome": "Fermi-Dirac, Bose-Einstein e Maxwell-Boltzmann",
+      "descricao": "As três estatísticas no mesmo gráfico.",
+      "texto": "Ocupação média em função de (E - mu)/kT. Em energias altas as três se encontram.",
+      "areas": [
+        "fisica",
+        "quantica",
+        "termodinamica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "fermi dirac bose einstein maxwell boltzmann estatistica ocupacao potencial quimico",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Distribuições",
+          "alt": "Curvas de ocupação de Fermi-Dirac, Bose-Einstein e Maxwell-Boltzmann",
+          "tex": "ilustracoes/distribuicoes-quanticas/distribuicoes-quanticas.tex",
+          "pdf": "ilustracoes/distribuicoes-quanticas/distribuicoes-quanticas.pdf",
+          "imagem": "ilustracoes/distribuicoes-quanticas/distribuicoes-quanticas.webp",
+          "dimensoes": [
+            564,
+            355
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poco-infinito",
+      "publicado": true,
+      "nome": "Poço de potencial infinito",
+      "descricao": "Níveis de energia e funções de onda de uma partícula numa caixa.",
+      "texto": "E_n cresce com n². Mude quantos níveis aparecem ou desenhe a densidade de probabilidade.",
+      "areas": [
+        "fisica",
+        "quantica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "poco infinito particula na caixa funcao de onda nivel de energia schrodinger",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Poço infinito",
+          "alt": "Quatro funções de onda desenhadas na altura de seus níveis de energia",
+          "tex": "ilustracoes/poco-infinito/poco-infinito.tex",
+          "pdf": "ilustracoes/poco-infinito/poco-infinito.pdf",
+          "imagem": "ilustracoes/poco-infinito/poco-infinito.webp",
+          "dimensoes": [
+            409,
+            424
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corpo-negro",
+      "publicado": true,
+      "nome": "Radiação de corpo negro",
+      "descricao": "Lei de Planck em três temperaturas, com a faixa visível.",
+      "texto": "O pico anda para a esquerda quando a temperatura sobe (lei de Wien).",
+      "areas": [
+        "fisica",
+        "quantica",
+        "termodinamica"
+      ],
+      "ferramenta": "pgfplots",
+      "pacotes": "pgfplots",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "corpo negro planck wien radiacao termica espectro temperatura",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Corpo negro",
+          "alt": "Curvas de Planck em três temperaturas com a faixa visível colorida",
+          "tex": "ilustracoes/corpo-negro/corpo-negro.tex",
+          "pdf": "ilustracoes/corpo-negro/corpo-negro.pdf",
+          "imagem": "ilustracoes/corpo-negro/corpo-negro.webp",
+          "dimensoes": [
+            555,
+            371
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rede-cristalina",
+      "publicado": true,
+      "nome": "Rede cristalina e célula de Wigner-Seitz",
+      "descricao": "Rede 2D com vetores primitivos e a célula em azul.",
+      "texto": "Mude o ângulo e o tamanho dos vetores para ter rede hexagonal, quadrada, retangular ou oblíqua.",
+      "areas": [
+        "fisica",
+        "estado-solido"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz, com a biblioteca calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "rede cristalina bravais vetores primitivos wigner seitz celula unitaria cristal",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Rede cristalina",
+          "alt": "Rede hexagonal com vetores primitivos e a célula de Wigner-Seitz",
+          "tex": "ilustracoes/rede-cristalina/rede-cristalina.tex",
+          "pdf": "ilustracoes/rede-cristalina/rede-cristalina.pdf",
+          "imagem": "ilustracoes/rede-cristalina/rede-cristalina.webp",
+          "dimensoes": [
+            466,
+            407
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bandas-tight-binding",
+      "publicado": true,
+      "nome": "Estrutura de bandas",
+      "descricao": "Banda de valência, de condução e o gap no modelo tight-binding.",
+      "texto": "Cadeia com dois átomos por célula. Mude o gap e a energia de salto.",
+      "areas": [
+        "fisica",
+        "estado-solido",
+        "quantica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "estrutura de bandas tight binding gap banda de valencia conducao zona de brillouin semicondutor",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Bandas",
+          "alt": "Duas bandas de energia separadas por um gap na zona de Brillouin",
+          "tex": "ilustracoes/bandas-tight-binding/bandas-tight-binding.tex",
+          "pdf": "ilustracoes/bandas-tight-binding/bandas-tight-binding.pdf",
+          "imagem": "ilustracoes/bandas-tight-binding/bandas-tight-binding.webp",
+          "dimensoes": [
+            541,
+            370
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciclo-kohn-sham",
+      "publicado": true,
+      "nome": "Ciclo autoconsistente de Kohn-Sham",
+      "descricao": "Fluxograma do cálculo de DFT.",
+      "texto": "Da densidade inicial até a convergência, com as equações em cada passo. Serve de modelo para outros métodos iterativos.",
+      "areas": [
+        "fisica",
+        "estado-solido",
+        "quantica"
+      ],
+      "ferramenta": "TikZ",
+      "pacotes": "tikz e amsmath, com as bibliotecas positioning, shapes.geometric, calc",
+      "motores": "pdfLaTeX, XeLaTeX ou LuaLaTeX",
+      "licenca": "CC0-1.0",
+      "capa": "principal",
+      "inicial": "principal",
+      "busca": "dft kohn sham densidade funcional autoconsistente scf fluxograma",
+      "variantes": [
+        {
+          "id": "principal",
+          "nome": "Kohn-Sham",
+          "alt": "Fluxograma do ciclo autoconsistente de Kohn-Sham",
+          "tex": "ilustracoes/ciclo-kohn-sham/ciclo-kohn-sham.tex",
+          "pdf": "ilustracoes/ciclo-kohn-sham/ciclo-kohn-sham.pdf",
+          "imagem": "ilustracoes/ciclo-kohn-sham/ciclo-kohn-sham.webp",
+          "dimensoes": [
+            598,
+            559
           ]
         }
       ]

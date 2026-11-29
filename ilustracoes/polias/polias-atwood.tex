@@ -1,0 +1,57 @@
+% Máquina de Atwood: duas massas presas por uma corda numa polia
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Com polia e corda ideais, a tração T é a mesma dos dois lados e a
+% aceleração é a = (m2 - m1) g / (m1 + m2). A massa maior desce.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc, patterns.meta}
+
+\colorlet{corP}{red!75!black}
+\colorlet{corT}{blue!75!black}
+\colorlet{corA}{green!45!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth,
+  forca/.style={->, line width=1.3pt}]
+
+% Mude estes números e o desenho acompanha.
+\def\r{0.8}      % raio da polia, em cm
+\def\ya{-3.2}    % altura da massa 1, em cm
+\def\yb{-4.6}    % altura da massa 2, em cm
+\def\la{1.0}     % lado da massa 1, em cm
+\def\lb{1.3}     % lado da massa 2, em cm
+
+% suporte e polia
+\fill[pattern={Lines[angle=45, distance=4pt, line width=0.4pt]}, pattern color=black!40] (-1.6,1.2) rectangle (1.6,1.5);
+\draw[line width=0.9pt] (-1.6,1.2) -- (1.6,1.2);
+\draw[line width=0.9pt] (0,1.2) -- (0,0);
+\draw[line width=1pt, fill=black!8] (0,0) circle[radius=\r];
+\fill (0,0) circle[radius=1.6pt];
+% corda
+\draw[line width=0.9pt] (-\r,0) arc[start angle=180, end angle=0, radius=\r];
+\draw[line width=0.9pt] (-\r,0) -- (-\r,\ya);
+\draw[line width=0.9pt] (\r,0) -- (\r,\yb);
+% massas
+\draw[line width=0.9pt, fill=blue!8] ({-\r-\la/2},{\ya-\la}) rectangle ({-\r+\la/2},\ya);
+\node at (-\r,{\ya-\la/2}) {$m_1$};
+\draw[line width=0.9pt, fill=red!8] ({\r-\lb/2},{\yb-\lb}) rectangle ({\r+\lb/2},\yb);
+\node at (\r,{\yb-\lb/2}) {$m_2$};
+% forças
+\draw[forca, corT] ({-\r-\la/2-0.25},{\ya-\la/2}) -- ++(0,1.3) node[above] {$\vec T$};
+\draw[forca, corP] ({-\r-\la/2-0.25},{\ya-\la/2}) -- ++(0,-1.0) node[below] {$m_1\vec g$};
+\draw[forca, corT] ({\r+\lb/2+0.25},{\yb-\lb/2}) -- ++(0,1.3) node[above] {$\vec T$};
+\draw[forca, corP] ({\r+\lb/2+0.25},{\yb-\lb/2}) -- ++(0,-1.6) node[below] {$m_2\vec g$};
+% acelerações
+\draw[forca, corA] ({-\r-\la/2-1.05},{\ya-0.9}) -- ++(0,0.9) node[above] {$\vec a$};
+\draw[forca, corA] ({\r+\lb/2+1.05},{\yb-0.4}) -- ++(0,-0.9) node[below] {$\vec a$};
+\node[anchor=west, font=\small] at (2.3,-1.4) {$a=\dfrac{(m_2-m_1)\,g}{m_1+m_2}$};
+\node[anchor=west, font=\small] at (2.3,-2.6) {$T=\dfrac{2m_1m_2\,g}{m_1+m_2}$};
+\end{tikzpicture}
+\end{document}

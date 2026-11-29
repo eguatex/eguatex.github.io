@@ -1,0 +1,47 @@
+% Capacitor de placas paralelas: campo uniforme entre as placas
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Entre as placas o campo é quase uniforme: E = sigma/epsilon_0 = V/d.
+% Capacitância: C = epsilon_0 A / d. Nas bordas o campo se espalha.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corE}{blue!70!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\L{5}      % comprimento das placas, em cm
+\def\d{2.6}    % distância entre as placas, em cm
+\def\nl{9}     % número de linhas de campo
+
+\fill[red!70!black] ({-\L/2},{\d/2}) rectangle ({\L/2},{\d/2+0.18});
+\fill[blue!70!black] ({-\L/2},{-\d/2-0.18}) rectangle ({\L/2},{-\d/2});
+\foreach \i in {1,...,\nl} {
+  \pgfmathsetmacro{\x}{-\L/2+\L*(\i-0.5)/\nl}
+  \node[red!70!black, font=\small] at (\x,{\d/2+0.42}) {$+$};
+  \node[blue!70!black, font=\small] at (\x,{-\d/2-0.42}) {$-$};
+}
+% linhas do meio: retas
+\foreach \i in {2,...,\numexpr\nl-1\relax} {
+  \pgfmathsetmacro{\x}{-\L/2+\L*(\i-0.5)/\nl}
+  \draw[corE, line width=0.9pt, ->] (\x,{\d/2}) -- (\x,0);
+  \draw[corE, line width=0.9pt] (\x,0) -- (\x,{-\d/2});
+}
+% bordas: o campo se espalha
+\foreach \s in {-1,1} {
+  \draw[corE, line width=0.9pt] ({\s*(\L/2-\L/(2*\nl))},{\d/2}) .. controls ({\s*(\L/2+0.3)},0.4) and ({\s*(\L/2+0.3)},-0.4) .. ({\s*(\L/2-\L/(2*\nl))},{-\d/2});
+  \draw[corE!60, line width=0.8pt] ({\s*\L/2},{\d/2}) .. controls ({\s*(\L/2+1.2)},0.8) and ({\s*(\L/2+1.2)},-0.8) .. ({\s*\L/2},{-\d/2});
+}
+\draw[<->, black!60] ({\L/2+1.6},{\d/2}) -- node[right] {$d$} ({\L/2+1.6},{-\d/2});
+\node[corE] at (0.35,0.3) {$\vec E$};
+\node[anchor=west, font=\small, align=left] at ({\L/2+2.3},0) {$E=\dfrac{V}{d}$\\[6pt] $C=\dfrac{\varepsilon_0A}{d}$};
+\end{tikzpicture}
+\end{document}

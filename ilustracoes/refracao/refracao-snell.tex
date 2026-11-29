@@ -1,0 +1,53 @@
+% Refração e reflexão da luz: lei de Snell
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% n1 sen(theta1) = n2 sen(theta2). Ao entrar num meio de índice maior, o raio
+% se aproxima da normal. O raio refletido sai com o mesmo ângulo do incidente.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usetikzlibrary{calc, angles, quotes, decorations.markings}
+
+\colorlet{corRaio}{red!80!black}
+\colorlet{corMeio}{cyan!12}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth,
+  raio/.style={line width=1.3pt, corRaio, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}}]
+
+% Mude estes números e os ângulos acompanham.
+\def\na{1.00}  % índice de refração do meio 1 (ar)
+\def\nb{1.50}  % índice de refração do meio 2 (vidro)
+\def\ti{50}    % ângulo de incidência, em graus
+\def\L{3.4}    % comprimento dos raios, em cm
+
+\pgfmathsetmacro{\st}{\na*sin(\ti)/\nb}
+\pgfmathsetmacro{\tr}{asin(\st)}
+\coordinate (O) at (0,0);
+\fill[corMeio] (-4.2,0) rectangle (4.2,-3.6);
+\draw[line width=0.9pt] (-4.2,0) -- (4.2,0);
+\node[anchor=north west] at (-4.1,-0.1) {$n_2=\nb$};
+\node[anchor=south west] at (-4.1,0.1) {$n_1=\na$};
+\draw[dashed, black!50] (0,3.6) -- (0,-3.6) node[below] {normal};
+\coordinate (I) at ({90+\ti}:\L);
+\coordinate (R) at ({90-\ti}:\L);
+\coordinate (T) at ({-90+\tr}:\L);
+\draw[raio] (I) -- (O);
+\draw[raio, corRaio!55] (O) -- (R);
+\draw[raio] (O) -- (T);
+\coordinate (N1) at (0,1); \coordinate (N2) at (0,-1);
+\pic[draw, "$\theta_1$", angle eccentricity=1.4, angle radius=1cm] {angle=N1--O--I};
+\pic[draw, "$\theta_1$", angle eccentricity=1.4, angle radius=1cm] {angle=R--O--N1};
+\pic[draw, "$\theta_2$", angle eccentricity=1.4, angle radius=1.1cm] {angle=N2--O--T};
+\node[corRaio, above left] at (I) {incidente};
+\node[corRaio!70, above right] at (R) {refletido};
+\node[corRaio, below right] at (T) {refratado};
+\node[anchor=west, font=\small] at (4.5,0) {$n_1\operatorname{sen}\theta_1=n_2\operatorname{sen}\theta_2$};
+\end{tikzpicture}
+\end{document}

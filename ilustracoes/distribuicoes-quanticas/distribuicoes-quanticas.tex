@@ -1,0 +1,37 @@
+% Distribuições de Fermi-Dirac, Bose-Einstein e Maxwell-Boltzmann
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Número médio de partículas num estado de energia E:
+%   n = 1 / (e^{(E-mu)/kT} + a), com a = +1 (férmions), -1 (bósons), 0 (clássico).
+% Em energias altas as três se encontram. O eixo é x = (E - mu)/kT.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\colorlet{corFD}{red!75!black}
+\colorlet{corBE}{blue!70!black}
+\colorlet{corMB}{green!45!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth, x=1cm, y=2.2cm]
+
+% Mude estes números e o desenho acompanha.
+\def\xmin{-3}
+\def\xmax{4}
+\def\ymax{2}
+
+\draw[->] (\xmin,0) -- ({\xmax+0.4},0) node[below] {$(E-\mu)/kT$};
+\draw[->] (0,0) -- (0,{\ymax+0.2}) node[left] {$\langle n\rangle$};
+\draw[dashed, black!40] (\xmin,1) node[left] {$1$} -- (\xmax,1);
+\draw[corFD, line width=1.4pt, domain=\xmin:\xmax, samples=80] plot (\x,{1/(exp(\x)+1)});
+\draw[corBE, line width=1.4pt, domain=0.41:\xmax, samples=80] plot (\x,{1/(exp(\x)-1)});
+\draw[corMB, line width=1.4pt, domain=-0.69:\xmax, samples=80] plot (\x,{exp(-\x)});
+\node[corFD, font=\small, anchor=east] at (-0.6,1.12) {Fermi-Dirac};
+\node[corBE, font=\small, anchor=west] at (0.55,1.85) {Bose-Einstein};
+\node[corMB, font=\small, anchor=east] at (-0.75,1.85) {Maxwell-Boltzmann};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,46 @@
+% Solenoide: campo magnético quase uniforme no interior
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Dentro de um solenoide longo, B = mu_0 n I, com n espiras por metro.
+% Fora o campo é fraco. O sentido de B segue a regra da mão direita.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corB}{blue!70!black}
+\colorlet{corFio}{orange!70!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\L{6}      % comprimento do solenoide, em cm
+\def\R{1.0}    % raio, em cm
+\def\N{12}     % número de espiras desenhadas
+
+\pgfmathsetmacro{\p}{\L/\N}
+% linhas de campo
+\foreach \y in {-0.6,0,0.6}
+  \draw[corB, line width=0.9pt, ->] ({-\L/2-1},\y) -- ({\L/2+1},\y);
+\foreach \s in {1,-1} {
+  \draw[corB!70, line width=0.8pt] ({\L/2+1},{\s*0.6}) .. controls ({\L/2+3},{\s*2.6}) and ({-\L/2-3},{\s*2.6}) .. ({-\L/2-1},{\s*0.6});
+}
+\draw[corB!70, ->] (0,{2.0}) -- (-0.1,{2.0});
+\draw[corB!70, ->] (0,{-2.0}) -- (-0.1,{-2.0});
+% espiras: a parte de trás clara e a da frente escura
+\foreach \i in {0,...,\numexpr\N-1\relax} {
+  \pgfmathsetmacro{\x}{-\L/2+\i*\p}
+  \draw[corFio!50, line width=1.2pt] (\x,\R) -- ({\x+\p/2},{-\R});
+  \draw[corFio, line width=1.4pt] ({\x+\p/2},{-\R}) -- ({\x+\p},\R);
+}
+\draw[corFio, line width=1.4pt, ->] ({-\L/2-1.2},{-\R-0.3}) -- ({-\L/2},{-\R}) node[pos=0, left] {$I$};
+\draw[corFio, line width=1.4pt] ({\L/2},\R) -- ({\L/2+1.2},{\R+0.3});
+\node[corB] at (0.4,0.3) {$\vec B$};
+\node[font=\small] at (0,{-\R-1.9}) {$B=\mu_0\,n\,I$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+% Diagrama de Feynman da QCD: espalhamento quark-quark com troca de glúon
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Canal t: os quarks trocam um glúon (linha em mola). O glúon carrega cor,
+% por isso a QCD também tem vértices de três e quatro glúons.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+
+\tikzset{
+  fermion/.style={line width=1pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{stealth}}}},
+  gluon/.style={line width=1pt, decorate, decoration={coil, amplitude=1.6mm, segment length=2.2mm, aspect=0.9}},
+  vertice/.style={circle, fill, inner sep=1.6pt},
+}
+\colorlet{corGluon}{green!45!black}
+
+\begin{document}
+\begin{tikzpicture}
+
+% Mude estes números e o desenho acompanha.
+\def\L{3.6}   % largura do diagrama, em cm
+\def\G{2.4}   % comprimento do glúon (distância entre os quarks), em cm
+
+\coordinate (v1) at ({\L/2},{\G/2}); \coordinate (v2) at ({\L/2},{-\G/2});
+\draw[fermion] (0,{\G/2+0.8}) node[left] {$q$} -- (v1);
+\draw[fermion] (v1) -- (\L,{\G/2+0.8}) node[right] {$q$};
+\draw[fermion] (0,{-\G/2-0.8}) node[left] {$q'$} -- (v2);
+\draw[fermion] (v2) -- (\L,{-\G/2-0.8}) node[right] {$q'$};
+\draw[gluon, corGluon] (v1) -- node[right=3mm] {$g$} (v2);
+\node[vertice] at (v1) {}; \node[vertice] at (v2) {};
+\end{tikzpicture}
+\end{document}

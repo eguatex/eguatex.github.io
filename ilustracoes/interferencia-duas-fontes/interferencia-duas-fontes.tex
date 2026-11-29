@@ -1,0 +1,61 @@
+% Interferência de duas fontes: cristas, linhas de reforço e de cancelamento
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Cada fonte emite cristas circulares (linhas cheias) e vales (tracejadas).
+% Onde crista encontra crista a onda reforça; onde crista encontra vale,
+% cancela. A diferença de caminho decide: reforço se d1 - d2 = m lambda.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corA}{blue!70!black}
+\colorlet{corB}{red!70!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e o desenho acompanha.
+\def\d{1.6}     % distância entre as fontes, em cm
+\def\lam{0.8}   % comprimento de onda, em cm
+\def\R{5.6}     % até onde desenhar as ondas, em cm
+\def\ncr{7}     % número de cristas
+
+\begin{scope}
+\clip (-\R,-0.2) rectangle (\R,\R);
+\foreach \k in {1,...,\ncr} {
+  \draw[corA!70, line width=0.7pt] ({-\d/2},0) circle[radius={\k*\lam}];
+  \draw[corB!70, line width=0.7pt] ({\d/2},0) circle[radius={\k*\lam}];
+  \draw[corA!40, dashed, line width=0.5pt] ({-\d/2},0) circle[radius={(\k-0.5)*\lam}];
+  \draw[corB!40, dashed, line width=0.5pt] ({\d/2},0) circle[radius={(\k-0.5)*\lam}];
+}
+% linhas de reforço (d1 - d2 = m lambda): hipérboles, aqui desenhadas como retas assintóticas
+\pgfmathsetmacro{\mmax}{floor(\d/\lam)}
+\foreach \m in {-\mmax,...,\mmax} {
+  \pgfmathsetmacro{\s}{\m*\lam/\d}
+  \ifdim \s pt<1pt \ifdim \s pt>-1pt
+    \draw[green!45!black, line width=1.2pt] (0,0) -- ({\R*\s},{\R*sqrt(1-\s*\s)});
+  \fi\fi
+}
+\foreach \m in {-\mmax,...,\mmax} {
+  \pgfmathsetmacro{\s}{(\m+0.5)*\lam/\d}
+  \ifdim \s pt<1pt \ifdim \s pt>-1pt
+    \draw[black!55, dashed, line width=1pt] (0,0) -- ({\R*\s},{\R*sqrt(1-\s*\s)});
+  \fi\fi
+}
+\end{scope}
+\fill[corA] ({-\d/2},0) circle[radius=2.5pt];
+\fill[corB] ({\d/2},0) circle[radius=2.5pt];
+\node[below, corA] at ({-\d/2},0) {$F_1$};
+\node[below, corB] at ({\d/2},0) {$F_2$};
+% legenda
+\draw[green!45!black, line width=1.2pt] ({\R+0.3},{\R-0.5}) -- ++(0.7,0) node[right, black] {reforço};
+\draw[black!55, dashed, line width=1pt] ({\R+0.3},{\R-1.1}) -- ++(0.7,0) node[right, black] {cancelamento};
+\draw[black!60, line width=0.7pt] ({\R+0.3},{\R-1.7}) -- ++(0.7,0) node[right, black] {crista};
+\draw[black!40, dashed, line width=0.5pt] ({\R+0.3},{\R-2.3}) -- ++(0.7,0) node[right, black] {vale};
+\end{tikzpicture}
+\end{document}

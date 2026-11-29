@@ -1,0 +1,50 @@
+% Conservação da energia mecânica numa montanha-russa sem atrito
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% E = Ec + Ep = m v^2/2 + m g h fica constante. Onde o carrinho está mais
+% baixo ele vai mais rápido. As barras mostram como a energia se divide.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corEp}{blue!70!black}
+\colorlet{corEc}{red!75!black}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth]
+
+% Mude estes números e as barras acompanham.
+\def\hA{4}     % altura do ponto A (partida, parado), em m
+\def\hB{0.6}   % altura do ponto B, em m
+\def\hC{2.4}   % altura do ponto C, em m
+\def\esc{0.7}  % cm por metro
+
+% trilho
+\draw[line width=1.6pt, black!75] plot[smooth, tension=0.7] coordinates
+  {(0,{\esc*\hA}) (1.2,{\esc*\hA-0.1}) (3,{\esc*\hB}) (5.2,{\esc*\hC}) (7,{\esc*\hB+0.3}) (9,{\esc*\hB+0.25})};
+\draw[line width=0.8pt] (-0.3,0) -- (9.3,0);
+\foreach \x/\h/\n in {0.6/\hA/A, 3/\hB/B, 5.2/\hC/C} {
+  \fill[black!70] (\x,{\esc*\h+0.12}) circle[radius=0.14];
+  \node[above=4pt] at (\x,{\esc*\h+0.12}) {$\n$};
+  \draw[dashed, black!35] (\x,0) -- (\x,{\esc*\h});
+}
+\draw[<->, black!60] (-0.25,0) -- node[left] {$h_A$} (-0.25,{\esc*\hA});
+% barras de energia
+\foreach \x/\h/\n [count=\i] in {0/\hA/A, 1/\hB/B, 2/\hC/C} {
+  \begin{scope}[shift={({10.4+1.3*\x},0)}]
+    \fill[corEp] (0,0) rectangle (0.45,{0.75*\h});
+    \fill[corEc] (0,{0.75*\h}) rectangle (0.45,{0.75*\hA});
+    \draw (0,0) rectangle (0.45,{0.75*\hA});
+    \node[below] at (0.22,0) {$\n$};
+  \end{scope}
+}
+\fill[corEp] (10.4,-1.1) rectangle ++(0.3,0.3); \node[anchor=west, font=\small] at (10.75,-0.95) {$E_p=mgh$};
+\fill[corEc] (12.4,-1.1) rectangle ++(0.3,0.3); \node[anchor=west, font=\small] at (12.75,-0.95) {$E_c=\tfrac12mv^2$};
+\node[font=\small] at (11.7,{0.75*\hA+0.45}) {$E=E_c+E_p$ constante};
+\end{tikzpicture}
+\end{document}

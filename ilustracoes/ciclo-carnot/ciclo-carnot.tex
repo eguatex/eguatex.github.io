@@ -1,0 +1,54 @@
+% Ciclo de Carnot no diagrama pV
+% Feito para o ÉguaTeX (eguatex.com.br). Uso livre (CC0 1.0).
+%
+% Compile e pronto: sai só a figura, em PDF.
+% Para pôr no seu trabalho, use o PDF com \includegraphics ou copie
+% o bloco tikzpicture para dentro de uma figure.
+%
+% Duas isotermas (TQ e TF) e duas adiabáticas. A área dentro do ciclo é o
+% trabalho por ciclo. Rendimento: eta = 1 - TF/TQ.
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+
+\colorlet{corQ}{red!75!black}
+\colorlet{corF}{blue!70!black}
+\colorlet{corW}{orange!25}
+
+\begin{document}
+\begin{tikzpicture}[line cap=round, >=stealth, x=1.3cm, y=1.1cm]
+
+% Mude estes números e o desenho acompanha.
+\def\TQ{5}     % temperatura quente (nR TQ, unidades do desenho)
+\def\TF{3.5}   % temperatura fria
+\def\Va{1}     % volume no ponto 1
+\def\Vb{2.5}   % volume no ponto 2
+\def\gama{1.67}
+
+% volumes dos pontos 3 e 4 pelas adiabáticas: T V^(gama-1) constante
+\pgfmathsetmacro{\Vc}{\Vb*(\TQ/\TF)^(1/(\gama-1))}
+\pgfmathsetmacro{\Vd}{\Va*(\TQ/\TF)^(1/(\gama-1))}
+\pgfmathsetmacro{\k}{\TQ*\Va^(\gama-1)}
+\pgfmathsetmacro{\kk}{\TQ*\Vb^(\gama-1)}
+
+\fill[corW] plot[domain=\Va:\Vb, samples=40] (\x,{\TQ/\x})
+  -- plot[domain=\Vb:\Vc, samples=40] (\x,{\kk/\x^\gama})
+  -- plot[domain=\Vc:\Vd, samples=40] (\x,{\TF/\x})
+  -- plot[domain=\Vd:\Va, samples=40] (\x,{\k/\x^\gama}) -- cycle;
+\pgfmathsetmacro{\xm}{(\Vb+\Vc)/2-0.6}
+\node[font=\small] at (\xm,{(\TF/\xm+\kk/\xm^\gama)/2}) {$W$};
+
+\draw[->] (0,0) -- ({\Vc+0.8},0) node[below] {$V$};
+\draw[->] (0,0) -- (0,{\TQ/\Va+0.6}) node[left] {$p$};
+\draw[corQ, line width=1.4pt, ->] plot[domain=\Va:\Vb, samples=40] (\x,{\TQ/\x});
+\draw[black!70, line width=1.4pt, ->] plot[domain=\Vb:\Vc, samples=40] (\x,{\kk/\x^\gama});
+\draw[corF, line width=1.4pt, ->] plot[domain=\Vc:\Vd, samples=40] (\x,{\TF/\x});
+\draw[black!70, line width=1.4pt, ->] plot[domain=\Vd:\Va, samples=40] (\x,{\k/\x^\gama});
+\foreach \v/\p/\n/\pos in {\Va/{\TQ/\Va}/1/above left, \Vb/{\TQ/\Vb}/2/above right, \Vc/{\TF/\Vc}/3/below right, \Vd/{\TF/\Vd}/4/below left}
+  \fill (\v,\p) circle[radius=2.2pt] node[\pos, font=\small] {\n};
+\node[corQ, font=\small, above right] at ({(\Va+\Vb)/2},{\TQ/((\Va+\Vb)/2)}) {$Q_Q$ entra, $T_Q$};
+\node[corF, font=\small, below left] at ({(\Vc+\Vd)/2},{\TF/((\Vc+\Vd)/2)}) {$Q_F$ sai, $T_F$};
+\node[font=\small, anchor=north east] at ({\Vc+0.8},{\TQ/\Va+0.5}) {$\eta=1-\dfrac{T_F}{T_Q}$};
+\end{tikzpicture}
+\end{document}
