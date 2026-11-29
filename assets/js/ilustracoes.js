@@ -5,10 +5,7 @@
   const INDICE = "ilustracoes/indice.json";
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-  const LICENCAS = {
-    "CC0-1.0": ["CC0 1.0 (domínio público)", "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br"],
-    "CC-BY-SA-4.0": ["CC BY-SA 4.0 (cite o autor)", "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br"],
-  };
+  const LICENCAS = { "CC0-1.0": ["CC0 1.0 (domínio público)", "https://creativecommons.org/publicdomain/zero/1.0/deed.pt-br"] };
   const contar = (caminho) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: caminho, event: true }); };
 
   const carregar = () => fetch(INDICE, { cache: "no-cache" }).then((r) => {
@@ -53,7 +50,7 @@
           <div class="cat-rodape">${versoes}<code class="cat-classe">${esc(i.ferramenta)}</code></div>
         </li>`;
       };
-      const textoBusca = (i) => semAcento([i.nome, i.descricao, i.texto, i.busca, i.ferramenta, i.autor,
+      const textoBusca = (i) => semAcento([i.nome, i.descricao, i.texto, i.busca, i.ferramenta,
         ...i.areas.map((a) => nomeArea(indice, a)), ...i.variantes.map((v) => v.nome)].join(" "));
 
       const desenhar = () => {
@@ -170,9 +167,7 @@
           <h2 class="modelo-subtitulo">Como usar</h2>
           <ol class="ilus-passos">
             <li><b>Abra no ÉguaTeX.</b> Cole o código num projeto novo ou abra o arquivo .tex baixado.</li>
-            ${il.autor
-              ? `<li><b>Ajuste o desenho.</b> Coordenadas, cores e rótulos estão no código, comentados em português.</li>`
-              : `<li><b>Mude os números.</b> O bloco marcado no código controla o tamanho e a posição do desenho. Os rótulos acompanham.</li>`}
+            <li><b>Mude os números.</b> O bloco marcado no código controla o tamanho e a posição do desenho. Os rótulos acompanham.</li>
             <li><b>Compile.</b> Sai só a figura, em PDF, pronta para o seu trabalho.</li>
           </ol>
           <dl class="modelo-dados">
@@ -180,8 +175,6 @@
             <div><dt>Pacotes</dt><dd>${esc(il.pacotes)}</dd></div>
             <div><dt>Feito com</dt><dd>${esc(il.ferramenta)}</dd></div>
             <div><dt>Licença</dt><dd>${linkLicenca ? `<a href="${linkLicenca}" rel="license noopener" target="_blank">${esc(licenca)}</a>` : esc(licenca)}</dd></div>
-            ${il.autor ? `<div><dt>Autor</dt><dd>${il.fonte ? `<a href="${esc(il.fonte)}" rel="noopener" target="_blank">${esc(il.autor)}</a>` : esc(il.autor)}</dd></div>` : ""}
-            ${il.traducao ? `<div><dt>Tradução</dt><dd>${esc(il.traducao)}</dd></div>` : ""}
           </dl>
         </div>
       </div>
