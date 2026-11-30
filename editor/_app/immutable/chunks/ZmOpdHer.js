@@ -1,1 +1,0 @@
-export{i as invoke}from"./D73Zjymb.js";
