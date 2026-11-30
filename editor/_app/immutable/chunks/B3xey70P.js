@@ -1,1 +1,0 @@
-export{i as invoke}from"./Cwuk04nL.js";
