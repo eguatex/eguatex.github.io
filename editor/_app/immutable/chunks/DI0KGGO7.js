@@ -1,0 +1,1 @@
+export{c as lerSynctex,l as textoDoSynctex}from"./BwAn-OYJ.js";
