@@ -1,0 +1,1 @@
+import{At as e}from"./BmJxr6ap.js";var t=e({emit:()=>a,listen:()=>i}),n=new Map,r=1;async function i(e,t){let r=n.get(e)??new Set;return r.add(t),n.set(e,r),()=>r.delete(t)}async function a(e,t){for(let i of n.get(e)??[])i({event:e,id:r++,payload:t})}export{t as n,i as r,a as t};

@@ -1,0 +1,1 @@
+import{A as e,D as t,j as n,p as r}from"./Dta1bizm.js";async function i(t={}){let i=t.filters?.flatMap(e=>e.extensions).filter(e=>e!==`*`),a=await e({multiplos:t.multiple,pasta:t.directory,extensoes:i});if(!a)return null;if(t.directory)return r(a);let o=a.map(n);return t.multiple?o:o[0]}async function a(e={}){return t(e.defaultPath||`arquivo`)}export{i as open,a as save};
