@@ -1,1 +1,0 @@
-export{i as invoke}from"./C7f71s_o.js";
