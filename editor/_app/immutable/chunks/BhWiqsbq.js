@@ -1,0 +1,1 @@
+import{I as e,L as t,N as n,p as r}from"./kiXzH_43.js";async function i(n={}){let i=n.filters?.flatMap(e=>e.extensions).filter(e=>e!==`*`),a=await e({multiplos:n.multiple,pasta:n.directory,extensoes:i});if(!a)return null;if(n.directory)return r(a);let o=a.map(t);return n.multiple?o:o[0]}async function a(e={}){return n(e.defaultPath||`arquivo`)}export{i as open,a as save};

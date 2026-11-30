@@ -1,1 +1,0 @@
-export{i as invoke}from"./Bc4PpAgW.js";
