@@ -1,1 +1,0 @@
-export{c as lerSynctex,l as textoDoSynctex}from"./m3eRELuE.js";
