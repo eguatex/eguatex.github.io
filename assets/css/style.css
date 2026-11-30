@@ -73,6 +73,8 @@ code { font-family: var(--fonte-codigo); font-size: 0.9em; color: var(--verde-cl
 .topo nav a { color: var(--texto-suave); text-decoration: none; font-size: 0.98rem; }
 .topo nav a:hover { color: var(--texto); }
 .topo nav .nav-baixar { color: var(--chama); font-weight: 700; }
+/* editor web (eguatex.com.br/editor), em verde para se diferenciar do Baixar */
+.topo nav .nav-editor { color: var(--verde-claro); font-weight: 700; }
 @media (max-width: 640px) {
   .topo nav a:not(.nav-baixar) { display: none; }
 }
@@ -347,6 +349,7 @@ button.botao { cursor: pointer; }
     border-bottom: 1px solid var(--noite-3);
   }
   .topo.tem-menu nav a:last-child { border-bottom: 0; color: var(--chama); }
+  .topo.tem-menu nav a.nav-editor { color: var(--verde-claro); font-weight: 700; }
 }
 
 /* ---------- tela de carregamento (página lenta e troca de aba) ---------- */
