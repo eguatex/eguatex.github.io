@@ -1,0 +1,1 @@
+export{i as invoke}from"./DIKp4l6q.js";
