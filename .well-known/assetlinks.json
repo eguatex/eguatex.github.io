@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.ufpa.eguatex",
+      "sha256_cert_fingerprints": [
+        "99:F7:05:09:48:7D:5C:BB:C1:BE:C6:E0:15:2A:CB:9A:59:DF:04:8F:45:8E:1C:E6:30:AC:3E:AF:07:08:F6:11"
+      ]
+    }
+  }
+]
